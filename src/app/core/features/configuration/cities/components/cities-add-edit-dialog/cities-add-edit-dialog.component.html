@@ -1,0 +1,114 @@
+<div>
+  <div mat-dialog-title class="p-3 d-flex justify-content-between">
+    <h4 class="mb-0 modal-title">
+      {{ dialogTitle }}
+    </h4>
+    <button type="button" class="btn-close" mat-dialog-close></button>
+  </div>
+
+  @if (dialogTitle) {
+    <div mat-dialog-content class="overflow-hidden">
+      <form>
+        @for (field of fields; track field) {
+          <div>
+            <div
+              class="row"
+                    [ngClass]="{
+                        'greyed-out': addEditForm?.controls[field.field]?.disabled,
+                        'error-cell': field | hasCellError: formErrors : addEditForm
+                    }"
+              >
+              <div class="d-flex col-4 align-items-end pb-1">
+                <div class="d-flex pe-2" [matTooltip]="field.tooltip" matTooltipPosition="above">
+                  <mat-icon class="info-icon">info</mat-icon>
+                </div>
+                <span class="font-size-14">
+                  {{ field.label }}
+                  @if (field.mandatory) {
+                    <span class="red">*</span>
+                  }
+                </span>
+              </div>
+              <div class="col-8 align-self-center">
+                @switch (field.inputType) {
+                  @case ('autocomplete') {
+                    <mat-form-field class="w-100">
+                      <input
+                        id="{{ field.formControlName }}"
+                        matInput
+                        jhiLMPreventUnwantedKeys
+                        placeholder="Type to Search"
+                        [matAutocomplete]="generalAutocomplete"
+                        [formControl]="field.formControl"
+                        (focus)="onAutocompleteSearch(field, $event)"
+                        (keyup)="onAutocompleteSearch(field, $event)"
+                        (blur)="onFieldBlur(field, $event, field.formControl.value)"
+                        />
+                        <mat-autocomplete
+                          #generalAutocomplete="matAutocomplete"
+                          [displayWith]="configurationFormService.searchDisplayFn"
+                          class="overflow-auto"
+                          >
+                          @for (option of this[field.options]; track locationManagementTrackByService.trackByVariousProperties($index, option)) {
+                            <mat-option
+                              [value]="option"
+                              >
+                              {{ field.labelToDisplay ? option[field.labelToDisplay] : option }}
+                            </mat-option>
+                          }
+                        </mat-autocomplete>
+                        @if (field?.formControl?.value && !addEditForm?.controls[field.field]?.disabled) {
+                          <button
+                            matSuffix
+                            mat-icon-button
+                            aria-label="Clear"
+                            (click)="clearField(field, $event); $event.preventDefault(); $event.stopPropagation()"
+                            >
+                            <mat-icon class="close-icon">close</mat-icon>
+                          </button>
+                        }
+                      </mat-form-field>
+                    }
+                    @case ('text') {
+                      <mat-form-field class="w-100" floatLabel="never">
+                        <input
+                          id="text_{{ field.formControlName }}"
+                          matInput
+                          type="text"
+                          [name]="field.formControlName"
+                          placeholder="Type..."
+                          [formControl]="field.formControl"
+                          (blur)="onFieldBlur(field, $event)"
+                          />
+                        </mat-form-field>
+                      }
+                    }
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-4 error-message">
+                    @if (!addEditForm?.controls[field.field]?.disabled) {
+                      <p class="red my-auto">
+                        {{ field | getFieldError: formErrors : !!city?.id : addEditForm }}
+                      </p>
+                    }
+                  </div>
+                </div>
+              </div>
+            }
+          </form>
+        </div>
+      }
+
+      <div mat-dialog-actions class="p-3 pb-0 justify-content-between">
+        <button mat-button color="accent" mat-dialog-close>
+          Cancel
+        </button>
+
+        <span [matTooltip]="FIELDS_CORRECTLY_FILLED_IN" matTooltipPosition="above" [matTooltipDisabled]="addEditForm?.valid">
+          <button (click)="save()" [disabled]="addEditForm.pristine || !addEditForm?.valid" color="primary" mat-button>
+            Save
+          </button>
+        </span>
+      </div>
+    </div>

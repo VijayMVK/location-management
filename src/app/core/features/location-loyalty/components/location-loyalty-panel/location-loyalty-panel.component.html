@@ -1,0 +1,14 @@
+@if (rightPanelInfo) {
+  <div>
+    <jhi-location-loyalty-panel-header [rightPanelData]="rightPanelInfo"
+    [isView]="!isEditMode"></jhi-location-loyalty-panel-header>
+    @if (isEditMode) {
+      <app-location-loyalty-panel-edit-mode [rightPanelInfo]="rightPanelInfo">
+      </app-location-loyalty-panel-edit-mode>
+    } @else {
+      <app-location-loyalty-panel-view-mode [rightPanelInfo]="rightPanelInfo">
+      </app-location-loyalty-panel-view-mode>
+    }
+    <jhi-location-loyalty-panel-footer [rightPanelData]="rightPanelInfo" [isView]="!isEditMode"></jhi-location-loyalty-panel-footer>
+  </div>
+}

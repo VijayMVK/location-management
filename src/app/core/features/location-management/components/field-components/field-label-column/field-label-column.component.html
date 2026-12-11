@@ -1,0 +1,37 @@
+@if (store.isHistoryVisible()) {
+	<span
+		class="d-flex pe-3"
+		[ngClass]="field | locationHistoryClass"
+		matTooltip="Show Field History"
+		matTooltipPosition="above"
+		(keydown)="
+			($event.key === 'Enter' || $event.key === ' ') &&
+				openHistoryPopUp.emit(field)
+		"
+		(click)="openHistoryPopUp.emit(field)"
+	>
+		<mat-icon class="info-icon">history</mat-icon>
+	</span>
+}
+
+<div
+	class="d-flex pe-3"
+	[matTooltip]="field.tooltip"
+	matTooltipPosition="above"
+>
+    <div class="d-flex">
+        <mat-icon class="info-icon">info</mat-icon>
+    </div>
+</div>
+
+<!-- Optional content between the info icon and the label (e.g. shop-size icon) -->
+<ng-content select="[fieldLabelBefore]"></ng-content>
+
+@if (store.isMandatoryStarDisplayed(field)) {
+	<span [innerHTML]="field | fieldLabelWithMandatoryStar"></span>
+} @else {
+	{{ field.label }}
+}
+
+<!-- Optional content after the label (e.g. recommendation warning icon) -->
+<ng-content select="[fieldLabelAfter]"></ng-content>

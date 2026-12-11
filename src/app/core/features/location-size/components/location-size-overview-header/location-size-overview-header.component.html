@@ -1,0 +1,46 @@
+<p-overlayPanel #operationalSizeHelpOverlay appendTo="body">
+    <div class="font-size-12">
+        @for (operationalSizeTooltip of TOTAL_OPERATIONAL_SIZE_TOOLTIP; track operationalSizeTooltip) {
+        <p>{{ operationalSizeTooltip }}</p>
+        }
+    </div>
+</p-overlayPanel>
+<div class="location-details-section px-2 py-1">
+    <div class="row">
+        <span class="col-4">Local Site Code:&nbsp;</span>
+        <span class="fw-700 col-2">{{ locationSqmData?.location?.localShopCode || '-' }}</span>
+        <span class="col-4">Location Status:&nbsp;</span>
+        <span class="fw-700 col-2">{{ locationSqmData?.location?.locationStatus || '-' }}</span>
+    </div>
+    <div class="row">
+        <span class="col-4">CFIN Site Code:&nbsp;</span>
+        <span class="fw-700 col-2">{{ locationSqmData?.location?.hfmShopCode || '-' }}</span>
+        <span class="col-4">Location Type:&nbsp;</span>
+        <span class="fw-700 col-2">{{ locationSqmData?.location?.locationType || '-' }}</span>
+    </div>
+</div>
+
+<div class="d-flex justify-content-between align-items-center pt-2">
+    <div class="d-flex">
+        <h5>
+            Location Size Details:
+        </h5>
+        <jhi-location-size-status-indicator [dataAccuracyStatus]="selectedLocation.dataAccuracyStatus"
+            [dataAccuracyStatusClass]="selectedLocation.determinedClass">
+        </jhi-location-size-status-indicator>
+    </div>
+    <div class="d-flex">
+        <mat-icon (click)="operationalSizeHelpOverlay?.toggle($event)"
+            (keypress)="operationalSizeHelpOverlay?.toggle($event)" class="yellow-color me-1 info-icon cursor-help">help
+        </mat-icon>
+        <div class="d-flex fw-700 font-size-14">
+            <div class="red">
+                <span>Total Operational Size:</span>
+                <span>{{ totalOperationalDisplay | number: '1.2-2' }}
+                    <span [innerHTML]="'m<sup>2</sup>' | unitSymbol: currentUnitOfMeasure"></span>
+                </span>
+            </div>
+            <span [ngClass]="displayedDifferenceClass"> &nbsp;&nbsp;{{ displayedDifference }} </span>
+        </div>
+    </div>
+</div>

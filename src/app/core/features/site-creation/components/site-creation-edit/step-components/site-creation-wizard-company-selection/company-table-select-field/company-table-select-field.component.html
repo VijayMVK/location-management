@@ -1,0 +1,56 @@
+@if (!confirmedValue()) {
+	<av-alert
+		#alertRef
+		severity="info"
+		icon="info"
+		class="mb-3"
+		(dismissed)="alertRef.elementRef.nativeElement.style.display = 'none'"
+	>
+		{{ infoMessage }}
+	</av-alert>
+}
+
+<av-fieldset title="Section 1 - Select company">
+	@if (confirmedValue(); as company) {
+		<div class="candidate-selection">
+			<div class="confirmed-company">
+				<av-icon icon="check_circle"></av-icon>
+				<span class="confirmed-company__label">
+					{{ company.code }} - {{ company.name }}
+				</span>
+			</div>
+			<div class="reference-site-actions">
+				<av-button
+					typeSeverity="secondary"
+					label="Change company"
+					(click)="changeValue()"
+				></av-button>
+			</div>
+		</div>
+	} @else if (selectionState() === 'confirmed') {
+		<av-button
+			label="Select company"
+			(click)="selectValue()"
+		></av-button>
+	} @else {
+		<div class="table-selection">
+			<app-company-selection-grid
+				[companiesPage]="companiesPage()"
+				[selectedCompanyId]="candidateValue()?.id ?? null"
+				[loading]="loading()"
+				(companySelected)="onSelected($event)"
+				(queryChange)="onQueryChange($event)"
+			></app-company-selection-grid>
+
+			<div class="reference-site-actions">
+				<div></div>
+				<av-button
+					#confirmButton
+					label="Confirm company"
+					[disabled]="!candidateValue()"
+					(click)="onConfirm()"
+				></av-button>
+			</div>
+		</div>
+	}
+</av-fieldset>

@@ -1,0 +1,21 @@
+<div class="tight-container mx-3">
+  <jhi-organic-growth-header></jhi-organic-growth-header>
+  <div class="d-flex mt-2">
+    <app-general-search>
+    </app-general-search>
+
+    <jhi-organic-growth-overview-actions>
+    </jhi-organic-growth-overview-actions>
+  </div>
+  <div class="row mt-3">
+    <div [ngClass]="!!panelData ? 'col-8':'col-12'">
+      <jhi-organic-growth-overview-table (rightPanelOpened)="togglePanel($event)" (rightPanelClosed)="togglePanel(null)"></jhi-organic-growth-overview-table>
+    </div>
+    @if (!!panelData) {
+      <div class="col-4 ps-2">
+        <jhi-organic-growth-overview-right-panel [panelData]="panelData"
+        (rightPanelClosed)="togglePanel(null)"></jhi-organic-growth-overview-right-panel>
+      </div>
+    }
+  </div>
+</div>

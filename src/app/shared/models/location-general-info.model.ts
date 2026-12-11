@@ -1,0 +1,80 @@
+import { ICompany } from 'app/shared/models/company.model';
+import { ICurrency } from 'app/shared/models/currency.model';
+import { IRegion } from 'app/shared/models/region.model'
+import { ICountry } from 'app/shared/models/country.model';
+import { IDivision } from 'app/shared/models/division.model';
+import { IAirport } from './airport.model';
+import { IOperation } from './operation.model';
+import { ITerminal } from './terminal.model';
+import { IBackOffice } from './back-office.model';
+import { IBranch } from './branch.model';
+import { ICity } from './city.model';
+import { ICluster } from './cluster.model';
+import { ILookup } from 'app/shared/models/lookup.model';
+import { ITableRow } from 'app/shared/models/generic-table-row.model';
+import { ILocationRelationsObject } from './location-relation-object.model';
+
+
+import { Is24HoursValue } from 'app/shared/constants/binary-options.constants';
+
+export interface ILocationGeneralInfo extends ITableRow {
+    // fields that are also present in the grid
+    locationId?: number;
+    locationStatus?: string | ILookup;
+    globalName?: string;
+    locationType?: string;
+    globalCode?: string;
+    localShopCode?: string;
+    sapSiteCode?: string;
+    sapSiteCodeUnknown?: boolean;
+    localSiteCodeUnknown?: boolean;
+    groupName?: string;
+    businessType?: string;
+    businessTypeLvl2?: string | ILookup;
+    localStoreName?: string;
+    hfmShopCode?: string;
+    cfinUnknown?: boolean;
+    region?: IRegion;
+    subregion?: IRegion;
+    businessUnit?: ILookup;
+    cluster?: ICluster;
+    division?: IDivision;
+    company?: ICompany;
+    country?: ICountry;
+    city?: ICity;
+    operation?: IOperation;
+    airport?: IAirport;
+    terminal?: ITerminal;
+    supplyChainRegion?: string;
+    branch?: IBranch;
+    backOffice?: IBackOffice;
+    salesType?: string;
+    channel?: ILookup;
+    terminalPassengerType?: string | ILookup;
+    shopType?: string | ILookup;
+    financialShopType?: ILookup;
+    shopGrade?: string | ILookup;
+    hybridFlag?: boolean;
+    hybridType?: string | ILookup;
+    taxationType?: string;
+    erpType?: string;
+    posTech?: ILookup;
+    localSellingCurrency?: ICurrency;
+    localReportingCurrency?: ICurrency;
+    is24HoursValue?: Is24HoursValue;
+    wsrl1?: string;
+    wsrl2?: string;
+    locationMisCode?: string;
+    countryMisCode?: string;
+    branchMisCode?: string;
+    backofficeMisCode?: string;
+    requestStatus?: string;
+    lastModifiedDate?: Date;
+    lastModifiedBy?: string;
+    shopStatus?: number;
+    totalCommercialSpace?: number;
+    totalContractualSpace?: number;
+    totalSqm?: number;
+    wasCopied?: boolean | string;
+    locationRelations?: ILocationRelationsObject;
+}

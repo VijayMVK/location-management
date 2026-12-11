@@ -1,0 +1,42 @@
+<div class="d-flex py-1">
+    <div
+        class="yellow-box me-3 selectable d-flex flex-column justify-content-between"
+        [ngClass]="{ 'selected-kpi': isKPISelected(locationsWithWarningsKpi) }"
+        (keydown)="($event.key === 'Enter' || $event.key === ' ') && getLocationsWithWarnings()"
+        (click)="getLocationsWithWarnings()"
+    >
+        <p>Shops With Size Warning</p>
+        <p class="text-end">{{ kpiInfo?.locationsWithSizeWarnings }}</p>
+    </div>
+    <div class="red-box me-3 d-flex flex-column justify-content-between">
+        <p>Total Active Locations</p>
+        <p class="text-end">{{ kpiInfo?.totalActiveLocations }}</p>
+    </div>
+
+    <div class="red-box me-3 d-flex flex-column justify-content-between">
+        <p [innerHTML]="'Total Active m<sup>2</sup>' | unitSymbol: unitOfMeasure"></p>
+        <p class="text-end">
+            {{ kpiInfo?.totalActiveSqm | unitConversion: SQM_VALUE:unitOfMeasure | number: '1.2-2' }}
+        </p>
+    </div>
+
+    <div class="red-box me-3 d-flex flex-column justify-content-between">
+        <p [innerHTML]="'Total Active m<sup>2</sup> FoH' | unitSymbol: unitOfMeasure"></p>
+        <p class="text-end">{{ kpiInfo?.totalActiveSqmFoh | unitConversion: SQM_VALUE:unitOfMeasure | number: '1.2-2' }}</p>
+    </div>
+
+    <div class="red-box me-3 d-flex flex-column justify-content-between">
+        <p [innerHTML]="'Total Active m<sup>2</sup> BoH' | unitSymbol: unitOfMeasure"></p>
+        <p class="text-end">{{ kpiInfo?.totalActiveSqmBoh | unitConversion: SQM_VALUE:unitOfMeasure | number: '1.2-2' }}</p>
+    </div>
+
+    <div
+        class="red-box me-1 selectable d-flex flex-column justify-content-between"
+        [ngClass]="{ 'selected-kpi': isKPISelected(noSqmKpi) }"
+        (keydown)="($event.key === 'Enter' || $event.key === ' ') && getLocationsWithNoSqm()"
+        (click)="getLocationsWithNoSqm()"
+    >
+        <p [innerHTML]="'Locations Without m<sup>2</sup>' | unitSymbol: unitOfMeasure"></p>
+        <p class="text-end">{{ kpiInfo?.locationsWithoutSqm }}</p>
+    </div>
+</div>

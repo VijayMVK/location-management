@@ -1,0 +1,171 @@
+<form [formGroup]="operationalDetailsForm">
+	<av-fieldset title="Mandatory operational fields">
+		<div class="classification-fields">
+			<div class="classification-fields__column">
+				<div
+					class="classification-field"
+					avTooltip
+					tooltipType="black_night"
+					[tooltipText]="reportingCurrencyFieldTooltip"
+					tooltipPosition="top"
+				>
+					<av-form-field
+						label="Reporting Currency"
+						required
+					>
+						<av-single-select
+							formControlName="reportingCurrency"
+							[items]="reportingCurrencyOptions()"
+							placeholder="Select a Currency"
+						></av-single-select>
+						<av-error>Reporting Currency is required.</av-error>
+					</av-form-field>
+				</div>
+
+				<div
+					class="classification-field"
+					avTooltip
+					tooltipType="black_night"
+					[tooltipText]="totalOperationalSpaceFieldTooltip"
+					tooltipPosition="top"
+				>
+					<av-form-field
+						label="Total Operational Space"
+						required
+					>
+						<input
+							avInputNumber
+							id="operational-schedule-total-operational-space"
+							aria-label="Total Operational Space"
+							formControlName="totalOperationalSpace"
+							[min]="0"
+							[max]="maximumSpaceSqm"
+							[minFractionDigits]="0"
+							[maxFractionDigits]="2"
+							suffix=" m²"
+							placeholder="Enter the operational space"
+						/>
+						<av-error>
+							Enter an operational space from 0 to 9,200 m² with
+							up to 2 decimal places.
+						</av-error>
+					</av-form-field>
+				</div>
+
+				<av-form-field
+					label="PEX"
+					avTooltip
+					tooltipType="black_night"
+					[tooltipText]="pexFieldTooltip"
+					tooltipPosition="top"
+					required
+				>
+					<av-single-select
+						formControlName="pex"
+						[items]="pexOptions()"
+						placeholder="Select whether PEX applies"
+					></av-single-select>
+					<av-error>PEX is required.</av-error>
+				</av-form-field>
+			</div>
+
+			<div
+				class="classification-fields__column classification-fields__column--derived"
+			></div>
+		</div>
+	</av-fieldset>
+
+	<av-fieldset title="Initial location status">
+		<div class="classification-fields">
+			<div class="classification-fields__column">
+				<av-form-field
+					label="Site Status"
+					avTooltip
+					tooltipType="black_night"
+					[tooltipText]="locationStatusFieldTooltip"
+					tooltipPosition="top"
+					required
+				>
+					<av-single-select
+						formControlName="locationStatus"
+						[items]="locationStatusOptions()"
+						placeholder="Select a Location Status"
+					></av-single-select>
+					<av-error>Location Status is required.</av-error>
+				</av-form-field>
+
+				<div
+					class="classification-field"
+					avTooltip
+					tooltipType="black_night"
+					[tooltipText]="reportingActiveStatusFieldTooltip"
+					tooltipPosition="top"
+				>
+					<av-form-field
+						label="Reporting Active Status"
+						required
+					>
+						<av-single-select
+							formControlName="reportingActiveStatus"
+							[items]="reportingActiveStatusOptions()"
+							placeholder="Select a Reporting Active Status"
+						></av-single-select>
+						<av-error>
+							Reporting Active Status is required.
+						</av-error>
+					</av-form-field>
+				</div>
+			</div>
+
+			<div
+				class="classification-fields__column classification-fields__column--derived"
+			>
+				<av-form-field
+					label="Opening Date"
+					avTooltip
+					tooltipType="black_night"
+					[tooltipText]="openingDateFieldTooltip"
+					tooltipPosition="top"
+					[attr.required]="isOpeningDateRequired() ? '' : null"
+				>
+					<av-datepicker
+						formControlName="openingDate"
+						placeholder="Select the Opening Date"
+					></av-datepicker>
+					<av-error>
+						Opening Date is required when Location Status is Open.
+					</av-error>
+				</av-form-field>
+
+				<av-form-field
+					label="Projected Opening Date"
+					avTooltip
+					tooltipType="black_night"
+					[tooltipText]="projectedOpeningDateFieldTooltip"
+					tooltipPosition="top"
+					[attr.required]="
+						isProjectedOpeningDateRequired() ? '' : null
+					"
+				>
+					<av-datepicker
+						formControlName="projectedOpeningDate"
+						[minSelectableDay]="minimumProjectedOpeningDate"
+						placeholder="Select the Projected Opening Date"
+					></av-datepicker>
+					<av-error>
+						@if (
+							operationalDetailsForm.controls.projectedOpeningDate.hasError(
+								'projectedOpeningDateNotFuture'
+							)
+						) {
+							Projected Opening Date must be tomorrow or later.
+						} @else {
+							Projected Opening Date is required when Location
+							Status is Planned.
+						}
+					</av-error>
+				</av-form-field>
+			</div>
+		</div>
+	</av-fieldset>
+</form>

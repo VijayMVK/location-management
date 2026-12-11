@@ -1,0 +1,128 @@
+@if (wasFetched) {
+  <div class="card widget-card">
+    @if (hasVersions) {
+      <div class="pb-2">Configuration version:</div>
+      <p-table
+        #versionsTable
+        [value]="rows"
+        [columns]="tableColumns"
+        [scrollable]="true"
+        scrollHeight="331px"
+        [resizableColumns]="true"
+        [reorderableColumns]="true"
+        [class.has-orizontal-scrollbar]="(versionsTable | paxScrollbar:true)"
+        [class.has-vertical-scrollbar]="(versionsTable | paxScrollbar:false)"
+        [paginator]="!!rows.length"
+        [rows]="rowsPerPage"
+        [totalRecords]="totalRecords"
+        [rowTrackBy]="rowTrackById"
+        [lazy]="true"
+        (onLazyLoad)="lazyLoad($event)"
+        [rowsPerPageOptions]="[10, 20, 50]"
+        paginatorDropdownAppendTo="body"
+        [loading]="loading$ | async"
+        >
+        <ng-template pTemplate="colgroup" let-columns>
+          <colgroup>
+          @for (col of columns; track locationManagementTrackByService.trackByField($index, col)) {
+            <col
+              [ngStyle]="{ 'width.px': col.columnSize || 200 }"
+              />
+          }
+        </colgroup>
+      </ng-template>
+      <ng-template pTemplate="header" let-columns>
+        <tr class="header-labels-row">
+          @for (col of columns; track locationManagementTrackByService.trackByVariousProperties($index, col)) {
+            <th
+              class="wrapper-column" scope="col"
+              [pSortableColumn]="col.sortableKey || col.field"
+              [pSortableColumnDisabled]="!col.sortable"
+              pReorderableColumn
+              [pReorderableColumnDisabled]="!col.reorderable"
+              pResizableColumn
+              [pResizableColumnDisabled]="!col.resizable"
+              >
+              <div class="d-flex justify-content-between align-items-center header-wrapper">
+                <div class="header-text">{{ col.header }}</div>
+                @if (col.sortable) {
+                  <p-sortIcon class="float-end" [field]="col.sortableKey || col.field"> </p-sortIcon>
+                }
+              </div>
+            </th>
+          }
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-columns="columns" let-version>
+        <tr class="row-height" [ngClass]="{ 'fw-700': selectedVersion?.id === version?.id }">
+          @for (col of columns; track locationManagementTrackByService.trackByField($index, col)) {
+            <td
+              [ngClass]="{ 'p-resizable-column': col.resizable, 'text-end': col.type === 'date' }"
+              >
+              @switch (col.type) {
+                @case ('string') {
+                  <span [matTooltip]="version[col.field]" matTooltipPosition="above">
+                    {{ version[col.field] }}
+                  </span>
+                }
+                @case ('date') {
+                  <span
+                    [matTooltip]="version[col.field] | date: 'MM/yyyy'"
+                    matTooltipPosition="above"
+                    >
+                    {{ version[col.field] | date: 'MM/yyyy' }}
+                  </span>
+                }
+                @case ('actions') {
+                  <div class="d-flex justify-content-center">
+                    <button
+                      mat-raised-button
+                      color="primary"
+                      class="inner-grid-btn"
+                      (click)="conditionallySelectVersion(version)"
+                      [disabled]="selectedVersion?.id === version?.id"
+                      >
+                      View
+                    </button>
+                  </div>
+                }
+              }
+            </td>
+          }
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="emptymessage" let-frozen="frozen">
+        <tr>
+          @if (!totalRecords) {
+            <td [attr.colspan]="tableColumns.length">
+              <span class="no-record-text">
+                No requests found.
+              </span>
+            </td>
+          }
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="paginatorright">
+        @if (rows && rows.length) {
+          <div>
+            <b>{{ firstRecord }} - {{ lastRecord }}</b> out of <b>{{ totalRecords }}</b>
+            records
+          </div>
+        }
+      </ng-template>
+    </p-table>
+  } @else {
+    <div class="d-flex justify-content-center" [ngClass]="{ 'pb-2': isPaxContributorOrSupervisor }">
+      No versions for specified configuration.
+    </div>
+    @if (isPaxContributorOrSupervisor) {
+      <div class="d-flex justify-content-center">
+        <button mat-raised-button color="primary" (click)="addFirstVersion()" [disabled]="isEditorOpen">
+          <fa-icon icon="plus" class="icon-size"> </fa-icon>
+          &nbsp; Add 1st version
+        </button>
+      </div>
+    }
+  }
+</div>
+}

@@ -1,0 +1,21 @@
+<span matTooltip="Download Excel" matTooltipPosition="above">
+    <button
+        id="downloadMenuCompanies"
+        mat-raised-button
+        color="primary"
+        [matMenuTriggerFor]="exportMenu"
+        class="me-2 icon-button"
+        [disabled]="!gridHasRows"
+    >
+        <fa-icon icon="download" class="icon-size"></fa-icon>
+    </button>
+    <mat-menu #exportMenu="matMenu" class="actions-menu">
+        <button id="exportStandard" mat-menu-item (click)="exportStandardExcel()">
+            <fa-icon icon="file-excel" class="primary icon-size pe-2"></fa-icon>Standard View
+        </button>
+        <button id="exportDetailed" mat-menu-item (click)="exportDetailedExcel()">
+            <fa-icon icon="file-excel" class="primary icon-size pe-2"></fa-icon>Detailed View
+        </button>
+    </mat-menu>
+</span>
+

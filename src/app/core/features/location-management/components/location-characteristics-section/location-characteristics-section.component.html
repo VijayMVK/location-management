@@ -1,0 +1,203 @@
+@for (
+	field of fields;
+	track locationManagementTrackByService.trackByField(i, field);
+	let i = $index
+) {
+	<div>
+		@if (
+			locationManagementVisibilityService.isFieldVisible(
+				field,
+				store.requestData(),
+				store.isFormInFinalStatus(),
+				addEditForm
+			)
+		) {
+			<div
+				class="row"
+				[ngClass]="{
+					'error-cell':
+						field
+						| hasLocationCellError
+							: store.formErrors()
+							: addEditForm,
+					'warning-cell': field.warning,
+					'greyed-out': isFieldDisabled(field),
+					'align-items-baseline': field.saveType === 'object'
+				}"
+			>
+				<app-field-label-column
+					[field]="field"
+					(openHistoryPopUp)="openHistoryPopUp.emit($event)"
+				>
+					@if (field.field === 'shopSize') {
+						<span
+							fieldLabelBefore
+							class="pe-3"
+							matTooltip="View Detailed Location Size"
+							matTooltipPosition="above"
+							[matTooltipDisabled]="!store.isLocationExistent()"
+						>
+							<img
+								width="24px"
+								alt="Shop size icon"
+								[ngClass]="{
+									'cursor-pointer': store.isLocationExistent()
+								}"
+								(click)="openLocationSizeDataDialog()"
+								(keydown)="
+									($event.key === 'Enter' ||
+										$event.key === ' ') &&
+										openLocationSizeDataDialog()
+								"
+								src="/location-management/size-icons/location-size-icon.png"
+							/>
+						</span>
+					}
+				</app-field-label-column>
+
+				<div class="col-5 col-lg-5 col-xl-4 pe-2">
+					<div
+						class="d-flex tel-input-container"
+						[ngClass]="{ 'flex-column': !field.adjacentField }"
+						[matTooltipDisabled]="!isFieldDisabled(field)"
+						[matTooltip]="
+							field
+								| locationFieldTooltip
+									: store.requestData()
+									: addEditForm
+						"
+						matTooltipPosition="above"
+					>
+						@switch (field.inputType) {
+							@case ('phone-input') {
+								<app-phone-input-field
+									#phoneInputFieldRef
+									[field]="field"
+									[countryISO]="
+										store.requestData().countryISO!
+									"
+									(fieldChange)="onPhoneInputChange($event)"
+								></app-phone-input-field>
+							}
+							@case ('gps-information') {
+								<app-gps-information-field
+									[field]="field"
+									[unitOfMeasure]="unitOfMeasure"
+									[addEditForm]="addEditForm"
+									[isFieldDisabled]="isFieldDisabled"
+									(openHistoryPopUp)="
+										openHistoryPopUp.emit($event)
+									"
+									(removeZero)="
+										removeZero(
+											$event.event,
+											field,
+											$event.subfield
+										)
+									"
+									(fieldBlur)="
+										fieldBlur.emit({
+											field: $event.field,
+											event: $event.event
+										})
+									"
+									(fieldChange)="
+										subFieldChange.emit({
+											subfield: $event.subfield,
+											event: $event.event
+										})
+									"
+									(fieldPaste)="
+										fieldPaste.emit({
+											subfield: $event.subfield,
+											event: $event.event
+										})
+									"
+								></app-gps-information-field>
+							}
+							@case ('shop-size-input') {
+								<app-shop-size-field
+									#shopSizeFieldRef
+									[field]="field"
+									[unitOfMeasure]="unitOfMeasure"
+									[disableTotalOperationalSpace]="
+										disableTotalOperationalSpace
+									"
+									[addEditForm]="addEditForm"
+									[isFieldDisabled]="isFieldDisabled"
+									(openHistoryPopUp)="
+										openHistoryPopUp.emit($event)
+									"
+									(removeZero)="
+										removeZero(
+											$event.event,
+											field,
+											$event.subfield
+										)
+									"
+									(fieldChange)="
+										subFieldChange.emit({
+											subfield: $event.subfield,
+											event: $event.event
+										})
+									"
+									(fieldPaste)="
+										fieldPaste.emit({
+											subfield: $event.subfield,
+											event: $event.event
+										})
+									"
+									(openLocationSizeDataDialog)="
+										openLocationSizeDataDialog()
+									"
+									(openTotalOperationDialog)="
+										openTotalOperationDialog($event)
+									"
+								></app-shop-size-field>
+							}
+							@default {
+								<app-default-input-field
+									[field]="field"
+									(removeZero)="
+										removeZero($event, field, null)
+									"
+									(fieldBlur)="
+										fieldBlur.emit({
+											field: field,
+											event: $event
+										})
+									"
+									(fieldChange)="
+										fieldChange.emit({
+											field: field,
+											eventValue: $event
+										})
+									"
+									(fieldPaste)="
+										fieldPaste.emit({
+											subfield: field,
+											event: $event
+										})
+									"
+									(preventTypingOverMaxSize)="
+										preventTypingOverMaxSize($event, field)
+									"
+								></app-default-input-field>
+							}
+						}
+					</div>
+				</div>
+
+				<div class="col-1"></div>
+			</div>
+			@if (!isFieldDisabled(field)) {
+				<div class="col-lg-12 error-message d-flex ps-2 mt-2">
+					<app-field-error-message
+						[field]="field"
+						[addEditForm]="addEditForm"
+					></app-field-error-message>
+				</div>
+			}
+		}
+	</div>
+}

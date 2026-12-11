@@ -1,0 +1,92 @@
+<div class="table-ribbon">
+  <a (click)="toggleZeros()">{{hideZeros? 'Show' : 'Hide'}} zeros</a>
+</div>
+<p-table
+  #paxByDestinationTable
+  class="no-borders-small-text-table destination-table paginated-columns-table"
+  dataKey="id"
+  [value]="tableRows"
+  [columns]="visibleCols"
+  [ngClass]="{'has-more-than-one-page': this.scrollableColumns?.length > this.PAGE_SIZE_SCROLLABLE_COLUMNS}"
+  [scrollable]="true"
+  scrollHeight="500px"
+  [paginator]="!!tableRows?.length"
+  [rows]="rowsPerPage"
+  [totalRecords]="totalRecords"
+  [rowTrackBy]="rowTrackById"
+  [lazy]="true"
+  (onLazyLoad)="lazyLoad($event)"
+  paginatorDropdownAppendTo="body"
+  [rowsPerPageOptions]="[10,20,50]"
+  selectionMode="single"
+  [(selection)]="selectedRow"
+  [loading]="loading$ | async">
+
+  <ng-template pTemplate="header" let-columns>
+    @if (this.scrollableColumns?.length > this.PAGE_SIZE_SCROLLABLE_COLUMNS) {
+      <tr>
+        <th scope="colgroup" [attr.colSpan]="numberOfFrozenCols"></th>
+        <th scope="colgroup" [attr.colSpan]="numberOfScrollableColumns" class="p-0">
+          <p-paginator styleClass="pax-paginator" [rows]="PAGE_SIZE_SCROLLABLE_COLUMNS" [totalRecords]="scrollableColumns?.length" (onPageChange)="changeColumnsPage($event)"></p-paginator>
+        </th>
+      </tr>
+    }
+    <tr class="header-labels-row">
+      @for (col of columns; track locationManagementTrackByService.trackByVariousProperties($index, col)) {
+        <th scope="col" class="wrapper-column" [pSortableColumn]="col.sortField"
+          [pSortableColumnDisabled]="!col.sortable">
+          <div class="d-flex flex-column" [ngClass]="{'align-items-center': col.type === 'paxValue'}">
+            <div>
+              {{col.header}}
+              @if (!!col.sortable) {
+                <p-sortIcon [field]="col.sortField">
+                </p-sortIcon>
+              }
+            </div>
+          </div>
+        </th>
+      }
+    </tr>
+  </ng-template>
+
+  <ng-template pTemplate="body" let-columns="columns" let-row>
+    <tr class="row-height" [pSelectableRow]="row">
+      @for (col of columns; track locationManagementTrackByService.trackByVariousProperties($index, col)) {
+        <td [ngClass]="{'text-center': col.type === 'paxValue'}">
+          @switch (col.type) {
+            @case ('object') {
+              <span [matTooltip]="row[col.field] ? row[col.field][col.labelToDisplay] : ''" matTooltipPosition="above">
+                {{row[col.field] ? row[col.field][col.labelToDisplay] : ''}}
+              </span>
+            }
+            @case ('paxValue') {
+              <span [matTooltip]="(row | paxPeriodValue:col:granularity:true) | number" matTooltipPosition="above">
+                {{(row | paxPeriodValue:col:granularity:true) | number}}
+              </span>
+            }
+          }
+        </td>
+      }
+    </tr>
+  </ng-template>
+
+  <ng-template pTemplate="emptymessage">
+    <tr>
+      @if (!totalRecords) {
+        <td [attr.colspan]="visibleCols?.length">
+          <span class="no-record-text">
+            No requests found.
+          </span>
+        </td>
+      }
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="paginatorright">
+    @if (tableRows && tableRows.length) {
+      <div>
+        <b>{{firstRecord}} - {{lastRecord}}</b> out of <b>{{totalRecords}}</b>
+        records
+      </div>
+    }
+  </ng-template>
+</p-table>

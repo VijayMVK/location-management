@@ -1,0 +1,39 @@
+<av-modal-content>
+	<div class="site-creation-enter-code-dialog">
+		<form [formGroup]="form" class="site-creation-enter-code-dialog__form">
+			<av-form-field [label]="data.codeLabel" required>
+				<input
+					avInput
+					type="text"
+					[attr.aria-label]="data.codeLabel"
+					formControlName="code"
+					[attr.maxlength]="100"
+					[placeholder]="data.codePlaceholder || 'Enter code'"
+				/>
+				<av-error>{{ data.codeLabel }} is required.</av-error>
+			</av-form-field>
+
+			<av-form-field label="Entry date" [disabled]="true" [clearIcon]="false">
+				<input
+					avInput
+					type="text"
+					aria-label="Entry date"
+					formControlName="entryDate"
+				/>
+			</av-form-field>
+		</form>
+	</div>
+</av-modal-content>
+
+<av-modal-footer>
+	<div class="site-creation-enter-code-dialog__footer">
+		<av-button typeSeverity="tertiary" label="Cancel" (keydown.enter)="cancel()" (click)="cancel()"></av-button>
+		<av-button
+			typeSeverity="primary"
+			label="Enter Code"
+			[disabled]="form.invalid"
+			(keydown.enter)="confirm()"
+			(click)="confirm()"
+		></av-button>
+	</div>
+</av-modal-footer>

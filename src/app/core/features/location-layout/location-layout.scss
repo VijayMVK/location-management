@@ -1,0 +1,124 @@
+@import 'app/location-management.scss';
+
+.layout-edit-page {
+    height: calc(100vh - 148px);
+}
+
+.mat-drawer-container {
+    height: inherit;
+}
+
+.layout-action-bar {
+    background-color: #efefef;
+    border: 1px solid $dufry-grey;
+}
+
+.layout-view-mode {
+    ::ng-deep .ui-button {
+        width: 50px;
+
+        .ui-button-icon-left {
+            font-size: 30px;
+        }
+
+        .ui-button-text {
+            background-color: white !important;
+        }
+
+        &.ui-state-active {
+            .ui-button-text {
+                background-color: $yellow-golden-400 !important;
+                border: 1px solid $yellow-golden-400 !important;
+            }
+
+            .ui-button-icon-left {
+                color: #262626 !important;
+            }
+        }
+    }
+}
+
+.layout-higlight {
+    background-color: $yellow-golden-400 !important;
+    border: 1px solid $yellow-golden-400 !important;
+}
+
+.grid-menu {
+    height: 25px;
+}
+
+.current-version {
+    color: $dufry-grey;
+}
+
+.preview-icon {
+    font-size: 50px;
+}
+
+::ng-deep .mat-form-field-appearance-outline.mat-focused .mat-form-field-outline-thick {
+    color: $night-900;
+}
+
+.location-layout-thumbnail-wrap {
+    flex-flow: wrap;
+}
+
+.location-layout-thumbnail {
+    max-width: 110px;
+    max-height: 175px;
+    margin: 5px;
+}
+
+.thumbnail-checkbox {
+    vertical-align: super;
+    padding-bottom: 12px;
+}
+
+.thumbnail-selected {
+    background: $blue-sky-200;
+}
+
+.clipped-text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.disabled-button {
+    background-color: rgba(0, 0, 0, 0.12);
+    cursor: default;
+}
+
+.zoom-display {
+    border: 1px solid $night-900;
+    border-radius: 20%;
+}
+
+::ng-deep .ui-dialog {
+    .ui-dialog-titlebar {
+        font-size: 14px;
+    }
+    .ui-dialog-content {
+        height: 500px;
+    }
+    .ui-dialog-titlebar-icon {
+        span {
+            font-size: 30px;
+        }
+    }
+}
+
+.drawer-icon {
+    font-size: 35px;
+    height: 35px;
+    width: 35px;
+}
+
+.layout-details-close-icon {
+    height: 13px;
+}
+
+.fixed-size-text {
+    width: 75px;
+    display: block;
+}

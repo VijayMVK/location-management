@@ -1,0 +1,33 @@
+:host {
+	position: relative;
+	display: flex;
+	flex-direction: row;
+	justify-content: flex-end;
+	height: 0;
+}
+
+.feature-flag-notice {
+	display: flex;
+	flex-direction: row-reverse;
+	align-items: flex-start;
+	height: 32px;
+	width: 32px;
+	opacity: 0.64;
+	z-index: 99999;
+
+	button[mat-button] {
+		width: 32px;
+		height: 32px;
+		min-width: 32px;
+		padding: 0;
+		background-color: transparent !important;
+		display: flex;
+		justify-content: flex-end;
+		align-items: flex-start;
+		margin: 0;
+
+		.pi {
+			color: var(--dufry-red-600);
+		}
+	}
+}

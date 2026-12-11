@@ -1,0 +1,79 @@
+<div class="font-size-14 pb-4">
+  <form #configurationForm="ngForm">
+    <div class="row">
+      @for (field of section.fields; track locationManagementTrackByService.trackByField($index, field)) {
+        <div class="col-12 pb-3"
+          >
+          <div class="row" [ngClass]="{'greyed-out': field | IsSSRFieldDisabled:this}">
+            <div class="col-4 label">
+            {{field.label}} : </div>
+            <div class="col-8" [matTooltip]="field | ssrFieldTooltip:this"
+              matTooltipPosition="above">
+              @switch (field.inputType) {
+                @case ('checkbox') {
+                  <div>
+                    <mat-checkbox [(ngModel)]="field.formControl" name="{{field.field}}"
+                    (change)="this[field.onChange]($event)"></mat-checkbox>
+                  </div>
+                }
+                @case ('multiselect') {
+                  <div class="ng-select-alignment">
+                    <ng-select id="{{field.formControlName}}" #ngSelect class="reporting-ng-select" bindLabel="label"
+                      multiple="true" required="true" [placeholder]="!(field | IsSSRFieldDisabled:this) ? 'Select...' : null" [items]="this[field.options!]"
+                      name="{{field.field}}" [(ngModel)]="field.formControl"
+                      [disabled]="field | IsSSRFieldDisabled:this"
+                      [closeOnSelect]="false" [compareWith]="compareObjects" appendTo="body" [clearOnBackspace]="false"
+                      [clearSearchOnAdd]="true" (change)="this[field.onChange]()">
+                      <ng-template ng-header-tmp>
+                        <div class="mat-option" (click)="selectDeselectAll(field.options)" (keydown)="($event.key === 'Enter' || $event.key === ' ') && selectDeselectAll(field.options)">
+                          <mat-checkbox [checked]="this[field.allOptionSelected]" class="fw-700 select-all-checkbox">
+                          </mat-checkbox>
+                          <span class="ps-2 fw-700">{{this[field.allOptionSelected] ? 'Deselect All' : 'Select All'}}</span>
+                        </div>
+                      </ng-template>
+                      <ng-template ng-option-tmp let-item="item">
+                        <div class="mat-option">
+                          <mat-checkbox [checked]="this[field.optionSelected](item)">
+                          </mat-checkbox>
+                          <span class="ps-2">{{item.label}}</span>
+                        </div>
+                      </ng-template>
+                      <ng-template ng-multi-label-tmp let-items="items">
+                        <div class="ng-value">
+                          <span class="ng-value-label">{{items.length > 1 ? (items.length + ' ' + field.formControlName + '
+                            selected')
+                          : items[0].label}}</span>
+                        </div>
+                      </ng-template>
+                    </ng-select>
+                  </div>
+                }
+                @case ('date') {
+                  <p-calendar #dateCalendar class="reporting-calendar" panelStyleClass="self-service-reporting-panel"
+                    appendTo="body" readonlyInput="true" dateFormat="dd/mm/yy"
+                    [(ngModel)]="field.formControl" [minDate]="field.minField | ssrCalendarBoundary:this"
+                    [maxDate]="field.maxField | ssrCalendarBoundary:this" name="{{field.field}}"
+                    (onSelect)="this[field.onChange]($event, field)" monthNavigator="true" yearNavigator="true" yearRange="2018:2099" required="true"
+                    [disabled]="field | IsSSRFieldDisabled:this" (closed)="onClose(dateCalendar)"
+                  [placeholder]="!(field | IsSSRFieldDisabled:this) ? 'Select...' : null"></p-calendar>
+                }
+                @case ('month') {
+                  <p-calendar #monthCalendar class="reporting-calendar" panelStyleClass="monthly-picker-panel"
+                    appendTo="body" readonlyInput="true" dateFormat="MM/yy"
+                    [(ngModel)]="field.formControl" [minDate]="field.minField | ssrCalendarBoundary:this"
+                    [maxDate]="field.maxField | ssrCalendarBoundary:this"
+                    [disabledDates]="usesOgPeriodBoundaries() ? ogDisabledDates : []"
+                    name="{{field.field}}"
+                    (onSelect)="this[field.onChange]($event, field)" monthNavigator="true" yearNavigator="true" yearRange="2018:2099" view="month" required="true"
+                    [disabled]="field | IsSSRFieldDisabled:this" (closed)="onClose(monthCalendar)"
+                    [placeholder]="!(field | IsSSRFieldDisabled:this) ? 'Select...' : null">
+                  </p-calendar>
+                }
+              }
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </form>
+</div>

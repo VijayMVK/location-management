@@ -1,0 +1,21 @@
+.company-selection-grid {
+	display: block;
+
+	&__row {
+		cursor: pointer;
+	}
+
+	&__selected-row {
+		height: 24px;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	&__selected-indicator {
+		margin-inline-start: 1rem;
+		vertical-align: middle;
+		height: 24px;
+	}
+}

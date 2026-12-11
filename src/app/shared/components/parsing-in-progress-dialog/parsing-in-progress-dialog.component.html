@@ -1,0 +1,21 @@
+<div class="d-flex justify-content-center align-items-center pb-2">
+  <mat-spinner class="me-2" [diameter]="40"></mat-spinner>
+  <h5>
+    Processing Data...
+  </h5>
+</div>
+
+<ngb-carousel>
+  @for (item of items; track item) {
+    <ng-template ngbSlide>
+      <h5 class="text-center">{{ item.header | titlecase }}</h5>
+      <span>
+        {{ item.content }}
+      </span>
+    </ng-template>
+  }
+</ngb-carousel>
+
+<div class="d-flex justify-content-center">
+  <div class="pt-2">{{ time }}</div>
+</div>

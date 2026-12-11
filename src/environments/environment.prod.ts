@@ -1,0 +1,11 @@
+const MAIN_URL = 'https://masterdata.dufry.com/';
+
+export const environment = {
+    production: true,
+    debugInfoEnabled: true,
+    serverApiUrl: MAIN_URL,
+    MD_BE_URL: MAIN_URL,
+    MDLoginURL: `${MAIN_URL}#/login`,
+    azureInsightsKey: "InstrumentationKey=''",
+    azureInsightsSamplingPerc: '100'
+};

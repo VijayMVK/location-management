@@ -1,0 +1,25 @@
+<div mat-dialog-title class="p-3 d-flex justify-content-between">
+  <h4 class="modal-title">
+    Reasons
+  </h4>
+  <button type="button" class="btn-close" mat-dialog-close></button>
+</div>
+
+<div mat-dialog-content>
+  <div class="row">
+    <div class="col-12 align-items-start">
+      @for (reason of reasonsList; track reason) {
+        <p class="reason-line">
+          <span class="fw-700">{{reason.label}}: </span>
+          <span class="font-italic">{{reason.reasonMessage}}</span>
+        </p>
+      }
+    </div>
+  </div>
+</div>
+
+<div mat-dialog-actions class="p-3 justify-content-end">
+  <button mat-button color="primary" mat-dialog-close>
+    <fa-icon icon="check"></fa-icon>&nbsp;<span>OK</span>
+  </button>
+</div>

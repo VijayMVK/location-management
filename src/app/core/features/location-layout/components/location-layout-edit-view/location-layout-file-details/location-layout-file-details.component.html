@@ -1,0 +1,99 @@
+<div class="card widget-card tight-container">
+  <div class="d-flex justify-content-between">
+    <h4 class="red-border limited-text" [matTooltip]="fileDetails?.name" matTooltipPosition="above">
+      {{fileDetails?.name}}
+    </h4>
+  </div>
+  <p class="fw-700 pt-3 pb-1">Details</p>
+  <form #layoutFileForm="ngForm">
+    <div class="row">
+      <div class="row col-4 pb-1 align-items-end">
+        <span class="font-size-14 fw-700">
+          ID
+        </span>
+      </div>
+      <div class="col-8 align-self-center">
+        {{ fileDetails?.id }}
+      </div>
+    </div>
+    <div class="row">
+      <div class="row col-4 pb-1 align-items-end">
+        <span class="font-size-14 fw-700">
+          Name
+        </span>
+      </div>
+      <div class="col-8 align-self-center">
+        {{ fileDetails?.name }}
+      </div>
+    </div>
+    <div class="row">
+      <div class="row col-4 pb-1 align-items-end">
+        <span class="font-size-14 fw-700">
+          Description
+        </span>
+      </div>
+      @if (fileDetails.editMode) {
+        <div class="col-12 mb-3 align-self-center">
+          <mat-form-field class="w-100 font-size-14 mb-4"appearance="outline">
+            <textarea matInput name="fileDescription" [(ngModel)]="fileDetails.fileDescription"
+            maxlength="500"></textarea>
+          </mat-form-field>
+        </div>
+      } @else {
+        <div class="col-8 align-self-center">
+          {{ fileDetails?.fileDescription }}
+        </div>
+      }
+    </div>
+    <div class="row">
+      <div class="row col-4 pb-1 align-items-end">
+        <span class="font-size-14 fw-700">
+          Type
+        </span>
+      </div>
+      <div class="col-8 align-self-center">
+        {{ fileDetails?.fileType }}
+      </div>
+    </div>
+    <div class="row">
+      <div class="row col-4 pb-1 align-items-end">
+        <span class="font-size-14 fw-700">
+          Size
+        </span>
+      </div>
+      <div class="col-8 align-self-center">
+        {{ fileDetails?.fileSize | fileSizeConversion:BYTES:MEGA_BYTES}}
+      </div>
+    </div>
+    <div class="row">
+      <div class="row col-4 pb-1 align-items-end">
+        <span class="font-size-14 fw-700">
+          Updated By
+        </span>
+      </div>
+      <div class="col-8 align-self-center">
+        {{ fileDetails?.createdBy }}
+      </div>
+    </div>
+    <div class="row">
+      <div class="row col-4 pb-1 align-items-end">
+        <span class="font-size-14 fw-700">
+          Updated On
+        </span>
+      </div>
+      <div class="col-8 align-self-center">
+        {{ fileDetails?.createdDate | date : 'd MMM y'}}
+      </div>
+    </div>
+  </form>
+  <div class="d-flex pt-3" [ngClass]="fileDetails.editMode ? 'justify-content-between' : 'justify-content-center'">
+    <button mat-raised-button color="warn" (click)="close()">
+      <fa-icon icon="ban"></fa-icon>&nbsp;Close
+    </button>
+    @if (fileDetails.editMode) {
+      <button (click)="save()" [disabled]="layoutFileForm?.pristine" color="primary" mat-button>
+        <fa-icon icon="save"></fa-icon><span class="ps-2">Save</span>
+      </button>
+    }
+  </div>
+</div>

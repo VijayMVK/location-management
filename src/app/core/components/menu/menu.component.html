@@ -1,0 +1,74 @@
+<div class="d-flex flex-column flex-fill">
+	<div class="d-flex justify-content-between">
+		<nav
+			mat-tab-nav-bar
+			[tabPanel]="tabPanel"
+		>
+			@for (link of locationManagementLinks; track link) {
+				<div>
+					@if (link.tabs) {
+						<a
+							mat-tab-link
+							class="more-dots-tab-link"
+							[active]="link.path | moduleTabActive"
+							[hidden]="!hasLocationAuthority(link)"
+							[matMenuTriggerFor]="menu"
+							(click)="onTabClick(); $event.preventDefault()"
+						>
+							<span>{{ link.label }}</span>
+							<button
+								class="multi-op"
+								mat-icon-button
+								type="button"
+								[matMenuTriggerFor]="menu"
+								(click)="onTabClick(); $event.stopPropagation()"
+							>
+								<mat-icon>more_vert</mat-icon>
+							</button>
+						</a>
+						<mat-menu
+							#menu="matMenu"
+							xPosition="before"
+						>
+							@for (tab of link.tabs; track tab) {
+								<div>
+									<button
+										mat-menu-item
+										[routerLink]="tab.path"
+										routerLinkActive
+										(click)="onTabClick()"
+										[hidden]="!hasLocationAuthority(tab)"
+									>
+										<span>{{ tab.label }}</span>
+									</button>
+								</div>
+							}
+						</mat-menu>
+					} @else {
+						<a
+							mat-tab-link
+							[routerLink]="link.path"
+							routerLinkActive
+							[active]="link.path | moduleTabActive"
+							(click)="onTabClick()"
+							[hidden]="!hasLocationAuthority(link)"
+						>
+							{{ link.label }}
+							@if (showNotification(link)) {
+								<mat-icon class="yellow-bell ps-1">
+									notification_important
+								</mat-icon>
+							}
+						</a>
+					}
+				</div>
+			}
+		</nav>
+		<div class="bg-red-menu w-100 d-flex justify-content-end">
+			<jhi-units-of-measure
+				class="dark-background"
+			></jhi-units-of-measure>
+		</div>
+	</div>
+	<mat-tab-nav-panel #tabPanel></mat-tab-nav-panel>
+</div>

@@ -1,0 +1,125 @@
+@for (
+	field of fields;
+	track locationManagementTrackByService.trackByField(i, field);
+	let i = $index
+) {
+	<div>
+		@if (
+			locationManagementVisibilityService.isFieldVisible(
+				field,
+				store.requestData(),
+				store.isFormInFinalStatus(),
+				addEditForm
+			)
+		) {
+			<div
+				class="row"
+				[ngClass]="{
+					'error-cell':
+						field
+						| hasLocationCellError
+							: store.formErrors()
+							: addEditForm,
+					'warning-cell': field.warning,
+					'greyed-out': isFieldDisabled(field),
+					'align-items-baseline':
+						isFieldTable(field) || field.saveType === 'object'
+				}"
+			>
+				<app-field-label-column
+					[field]="field"
+					(openHistoryPopUp)="openHistoryPopUp.emit($event)"
+				></app-field-label-column>
+
+				<div
+					[ngClass]="{
+						'd-flex align-items-end pt-3':
+							field.inputType === 'radio'
+					}"
+					class="col-5 col-lg-5 col-xl-4 pe-2"
+				>
+					<div
+						class="d-flex tel-input-container"
+						[ngClass]="{ 'flex-column': !field.adjacentField }"
+						[matTooltipDisabled]="!isFieldDisabled(field)"
+						[matTooltip]="
+							field
+								| locationFieldTooltip
+									: store.requestData()
+									: addEditForm
+									: false
+						"
+						matTooltipPosition="above"
+					>
+						@switch (field.inputType) {
+							@case ('autocomplete') {
+								<app-autocomplete-field
+									[field]="field"
+									[options]="getFilteredOptions(field)"
+									[isFieldDisabled]="isFieldDisabled"
+									(autocompleteSearch)="
+										onAutocompleteSearch($event)
+									"
+									(clearField)="clearField.emit($event)"
+								></app-autocomplete-field>
+							}
+							@case ('date') {
+								<app-date-field
+									[field]="field"
+									[isDisabled]="
+										helperService.fieldHasValue(
+											field,
+											addEditForm
+										) && !isFieldDisabled(field)
+									"
+									[matDatepickerFilter]="
+										this[field.dateFilterMethod!]
+									"
+									(fieldChange)="fieldChange.emit($event)"
+									(clearField)="clearField.emit($event)"
+								></app-date-field>
+							}
+							@case ('radio') {
+								<div class="w-100">
+									<app-radio-group-field
+										[field]="field"
+										[options]="
+											locationManagementFormDataService[
+												field.options!
+											]
+										"
+										(fieldChange)="fieldChange.emit($event)"
+									></app-radio-group-field>
+								</div>
+							}
+							@case ('workingDaysTable') {
+								<app-working-days-table
+									#workingDaysTableRef
+									[field]="field"
+									[addEditForm]="addEditForm"
+									[workingDaysDataSource]="
+										workingDaysDataSource
+									"
+									[isFieldDisabled]="isFieldDisabled"
+									(fieldChange)="fieldChange.emit($event)"
+								></app-working-days-table>
+							}
+							@default {
+								We don't have a default for this input type on
+								Location Schedule Section
+							}
+						}
+					</div>
+				</div>
+			</div>
+			@if (!isFieldDisabled(field)) {
+				<div class="col-lg-12 error-message d-flex ps-2 mt-2">
+					<app-field-error-message
+						[field]="field"
+						[addEditForm]="addEditForm"
+					></app-field-error-message>
+				</div>
+			}
+		}
+	</div>
+}

@@ -1,0 +1,19 @@
+p-inputswitch {
+    .p-inputswitch.p-inputswitch-checked .p-inputswitch-slider {
+        background-color: $dufry-red;
+
+        &::before {
+            background-color: $white;
+        }
+    }
+    
+    .p-inputswitch .p-inputswitch-slider {
+        background-color: $dufry-light-grey;
+    }
+
+    .p-inputswitch.p-focus .p-inputswitch-slider {
+        box-shadow: none;
+        outline-offset: 2px;
+        outline: 1px solid $dufry-red;
+    }
+}

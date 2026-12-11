@@ -1,0 +1,183 @@
+.process-step-card {
+	display: flex;
+
+	> av-card {
+		flex: 1 1 0;
+		padding: 1.25rem 1.25rem 1.5rem;
+		border: 1px solid var(--avl-color-black-alpha-14, rgba(0, 0, 0, 0.14));
+		border-radius: 4px;
+		background: var(--avl-color-main-white, #fff);
+		box-shadow: none;
+	}
+
+	// Title (with tags) and step actions are rendered in the content, so the card's own title and footer stay empty.
+	> av-card > .av-card--title,
+	> av-card > .av-card--actions {
+		display: none;
+	}
+
+	&__header {
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: 1rem;
+		margin-bottom: 1rem;
+		padding-bottom: 0.85rem;
+		border-bottom: 1px solid var(--avl-color-black-alpha-14, rgba(0, 0, 0, 0.14));
+	}
+
+	&__title-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem 1rem;
+		min-width: 0;
+	}
+
+	&__title {
+		margin: 0;
+		font-family: Avolta-Saans-Regular, 'Noto Sans', sans-serif;
+		font-size: 0.9375rem;
+		font-weight: 600;
+		line-height: 1.35;
+		letter-spacing: 0.02em;
+		color: var(--avl-color-main-night, #1a1a1a);
+		text-transform: none;
+	}
+
+	&__tags {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem;
+	}
+
+	&__reorder {
+		display: inline-flex;
+		flex-shrink: 0;
+		align-items: center;
+		gap: 0.15rem;
+		padding: 0.15rem;
+		border: 1px solid var(--avl-color-black-alpha-14, rgba(0, 0, 0, 0.14));
+		border-radius: 4px;
+		background: var(--avl-color-black-alpha-5, rgba(0, 0, 0, 0.05));
+	}
+
+	&__settings {
+		display: grid;
+		grid-template-columns: minmax(160px, 220px) minmax(0, 1fr);
+		gap: 0.75rem 1.25rem;
+		margin: 0 0 1rem;
+		padding: 0.85rem 1rem;
+		border: 1px solid var(--avl-color-black-alpha-14, rgba(0, 0, 0, 0.14));
+		border-radius: 4px;
+		background: var(--avl-color-black-alpha-5, rgba(0, 0, 0, 0.05));
+	}
+
+	&__setting {
+		min-width: 0;
+
+		dt {
+			margin: 0;
+			font-family: Avolta-Saans-Regular, 'Noto Sans', sans-serif;
+			font-size: 0.6875rem;
+			font-weight: 500;
+			letter-spacing: 0.04em;
+			text-transform: uppercase;
+			color: var(--avl-color-text-secondary, #6b6b6b);
+			opacity: 0.85;
+		}
+
+		dd {
+			margin: 0.2rem 0 0;
+			font-family: Avolta-Saans-Regular, 'Noto Sans', sans-serif;
+			font-size: 0.875rem;
+			font-weight: 500;
+			line-height: 1.35;
+			color: var(--avl-color-main-night, #1a1a1a);
+			overflow-wrap: anywhere;
+		}
+	}
+
+	&__muted {
+		font-weight: 400;
+		font-size: 0.8125rem;
+		color: var(--avl-color-text-secondary, #6b6b6b);
+	}
+
+	&__tabs {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.75rem 1rem;
+		margin-bottom: 0.85rem;
+	}
+
+	&__tab-actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem;
+	}
+
+	&__divider {
+		align-self: stretch;
+		width: 1px;
+		margin: 0 0.25rem;
+		background: var(--avl-color-black-alpha-14);
+	}
+
+	&__empty {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+		padding: 1rem 1.25rem;
+		border: 1px dashed var(--avl-color-black-alpha-14);
+		border-radius: 4px;
+		background: var(--avl-color-black-alpha-5);
+	}
+
+	&__empty-icon {
+		display: inline-flex;
+		flex-shrink: 0;
+		align-items: center;
+		justify-content: center;
+		width: 2.75rem;
+		height: 2.75rem;
+		border: 1px solid var(--avl-color-black-alpha-14);
+		border-radius: 50%;
+		background: var(--avl-color-main-white);
+	}
+
+	&__empty-text {
+		display: flex;
+		flex-direction: column;
+		gap: 0.125rem;
+	}
+
+	&__empty-title {
+		margin: 0;
+		font-family: Avolta-Saans-Regular, 'Noto Sans', sans-serif;
+		font-size: 0.875rem;
+		font-weight: 500;
+		color: var(--avl-color-main-night);
+	}
+
+	&__empty-description {
+		margin: 0;
+		font-family: Avolta-Saans-Regular, 'Noto Sans', sans-serif;
+		font-size: 0.8125rem;
+		color: var(--avl-color-night-500, #6b6b6b);
+	}
+
+	@media (max-width: 720px) {
+		&__header {
+			flex-wrap: wrap;
+		}
+
+		&__settings {
+			grid-template-columns: 1fr;
+		}
+	}
+}

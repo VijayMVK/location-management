@@ -1,0 +1,18 @@
+<div class="input-group search-group">
+    <input class="form-control" #searchInput type="text" [(ngModel)]="currentSearch" placeholder="Search..."
+        (keyup.enter)="emitCurrentSearch()" />
+
+    <div class="d-flex">
+        <button mat-button color="primary" class="input-group-append icon-button" [disabled]="!currentSearch"
+            (click)="emitCurrentSearch()" matTooltipPosition="above" matTooltip="Search">
+            <fa-icon icon="search" class="icon-size"></fa-icon>
+        </button>
+
+        <span matTooltipPosition="above" matTooltip="Delete Current Search">
+            <button mat-button color="primary" class="ms-1 me-3 icon-button" [disabled]="!currentSearch"
+                (click)="clearSearch()">
+                <fa-icon icon="trash-alt" class="icon-size"></fa-icon>
+            </button>
+        </span>
+    </div>
+</div>

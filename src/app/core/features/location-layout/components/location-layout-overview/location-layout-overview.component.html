@@ -1,0 +1,29 @@
+<div class="tight-container mx-3">
+  <div class="d-flex justify-content-between pr-2 mt-3">
+    <div class="d-flex">
+      <div class="d-flex flex-column">
+        <div>
+          <h4 class="red-border mr-3">
+            Location Media Overview
+          </h4>
+        </div>
+        <app-general-search class="mt-3" [tableParams]="LAYOUT_TABLE_PARAMS">
+        </app-general-search>
+      </div>
+
+      <jhi-location-layout-overview-actions class="d-flex align-items-end"
+        [unitOfMeasure]="unitOfMeasure">
+      </jhi-location-layout-overview-actions>
+    </div>
+  </div>
+
+
+  <div class="card widget-card mr-2 mt-3">
+    <div class="row">
+      <div class="col-12">
+        <jhi-location-layout-overview-table>
+        </jhi-location-layout-overview-table>
+      </div>
+    </div>
+  </div>
+</div>

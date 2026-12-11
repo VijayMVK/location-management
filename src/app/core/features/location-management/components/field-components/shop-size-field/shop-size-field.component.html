@@ -1,0 +1,92 @@
+@for (
+	subfield of field.subFields;
+	track locationManagementTrackByService.trackByField(i, subfield);
+	let i = $index
+) {
+	<div
+		[ngClass]="{
+			'error-cell':
+				subfield
+				| hasLocationCellError: store.formErrors() : addEditForm : i,
+			'warning-cell': subfield.warning,
+			'greyed-out-cell-subfield': isFieldDisabled(subfield)
+		}"
+		[matTooltip]="
+			subfield | locationFieldTooltip: store.requestData() : addEditForm
+		"
+		matTooltipPosition="above"
+	>
+		@switch (subfield.inputType) {
+			@case ('label') {
+				<app-label-field
+					[field]="subfield"
+					[fc]="addEditForm?.get('shopSize')?.get(subfield.field!)!"
+					[unitOfMeasure]="unitOfMeasure"
+					[isMandatory]="store.isMandatoryStarDisplayed(subfield)"
+					[isOpenLocationSizeDisabled]="!store.isLocationExistent()"
+					(openLocationSizeDataDialog)="
+						openLocationSizeDataDialog.emit()
+					"
+				></app-label-field>
+			}
+			@case ('dialogInput') {
+				<app-dialog-label-input-field
+					[field]="subfield"
+					[unitOfMeasure]="unitOfMeasure"
+					[disableTotalOperationalSpace]="
+						disableTotalOperationalSpace
+					"
+					[isHistoryVisible]="store.isHistoryVisible()"
+					[isMandatory]="store.isMandatoryStarDisplayed(subfield)"
+					(removeZero)="
+						removeZero.emit({
+							event: $event,
+							subfield: subfield
+						})
+					"
+					(fieldPaste)="
+						fieldPaste.emit({
+							subfield,
+							event: $event
+						})
+					"
+					(openHistoryPopUp)="openHistoryPopUp.emit($event)"
+					(openTotalOperationDialog)="
+						openTotalOperationDialog.emit($event)
+					"
+				></app-dialog-label-input-field>
+			}
+			@case ('number') {
+				<app-label-input-field
+					[field]="subfield"
+					[unitOfMeasure]="unitOfMeasure"
+					[isHistoryVisible]="store.isHistoryVisible()"
+					[isMandatory]="store.isMandatoryStarDisplayed(subfield)"
+					(removeZero)="
+						removeZero.emit({
+							event: $event,
+							subfield: subfield
+						})
+					"
+					(fieldBlur)="onTotalContractualSpaceBlur()"
+					(fieldPaste)="
+						fieldPaste.emit({
+							subfield,
+							event: $event
+						})
+					"
+					(openHistoryPopUp)="openHistoryPopUp.emit($event)"
+				></app-label-input-field>
+			}
+		}
+	</div>
+
+	<div class="error-message">
+		@if (subfield.inputType !== 'dialogInput') {
+			<app-field-error-message
+				[field]="subfield"
+				[addEditForm]="addEditForm"
+			></app-field-error-message>
+		}
+	</div>
+}

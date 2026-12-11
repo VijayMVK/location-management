@@ -1,0 +1,36 @@
+<div class="row me-0 font-size-14">
+  <div class="d-flex flex-column col-md-4 col-12 pe-0 pe-md-2 gap-3">
+    
+    <jhi-configuration-selection (configurationChanged)="updateConfiguration($event)"></jhi-configuration-selection>
+    
+    @if (canViewPaxBreakoutFlags()) {
+        <app-pax-breakout-flags
+          [paxBreakoutFlags]="paxBreakoutFlags()"
+          (saveConfiguration)="savePaxBreakoutFlags($event)">
+        </app-pax-breakout-flags>
+    }
+
+    @if (!!this.paxConfiguration) {
+        <jhi-versions-overview
+          #versionsOverview
+          [paxConfiguration]="paxConfiguration"
+          (versionSelected)="updateVersion($event)"
+          (previousVersionDetected)="updatePreviousVersion($event)"
+          >
+        </jhi-versions-overview>
+    }
+  </div>
+
+  <div class="col-md-8 col-12 pe-0">
+    <lm-jhi-alert></lm-jhi-alert>
+    @if (!!this.version) {
+      <jhi-aggregation-rule-editor
+        [paxConfiguration]="paxConfiguration"
+        [version]="version"
+        [previousVersion]="previousVersion"
+        (editorClosed)="closeEditor($event)"
+        >
+      </jhi-aggregation-rule-editor>
+    }
+  </div>
+</div>

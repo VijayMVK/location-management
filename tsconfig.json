@@ -1,0 +1,32 @@
+{
+	"compileOnSave": false,
+	"compilerOptions": {
+		"baseUrl": "./",
+		"outDir": "./dist/out-tsc",
+		"sourceMap": true,
+		"declaration": false,
+		"module": "es2020",
+		"moduleResolution": "node",
+		"emitDecoratorMetadata": true,
+		"experimentalDecorators": true,
+		"importHelpers": true,
+		"target": "ES2022",
+		"paths": {
+			// "@angular/*": [
+			//   "node_modules/@angular/*"
+			// ],
+			"app/*": ["src/app/*"],
+			"primeng/*": ["node_modules/primeng/*"]
+		},
+		"typeRoots": ["node_modules/@types"],
+		"resolveJsonModule": true,
+		"removeComments": false,
+		"noImplicitAny": false,
+		"noImplicitOverride": true,
+		"skipLibCheck": true,
+		"lib": ["es7", "es2021.string", "dom"],
+		"allowJs": true,
+		"allowSyntheticDefaultImports": true,
+		"useDefineForClassFields": false
+	}
+}

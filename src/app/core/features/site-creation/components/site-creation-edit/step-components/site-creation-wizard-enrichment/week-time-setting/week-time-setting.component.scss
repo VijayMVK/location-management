@@ -1,0 +1,100 @@
+.week-time-setting {
+	display: block;
+
+	&__header {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 1.5rem;
+		padding: 0.75rem 1rem;
+		margin-bottom: 1rem;
+		border: 1px solid var(--avl-color-neutral-fog, #e0e0e0);
+		border-radius: 4px;
+		background-color: var(--avl-color-neutral-white, #ffffff);
+	}
+
+	&__title {
+		font-size: 1rem;
+		font-weight: 500;
+		color: var(--avl-color-main-night, #212121);
+	}
+
+	&__toggles {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 1.5rem;
+	}
+
+	h2 {
+		margin: 0 0 0.75rem;
+		font-size: 1.125rem;
+		font-weight: 600;
+	}
+
+	&__day {
+		font-weight: 600;
+	}
+
+	&__overnight-icon {
+		width: 1rem;
+		height: 1rem;
+		margin-inline-start: 0.4rem;
+		color: var(--avl-color-main-heat);
+		font-size: 1rem;
+		vertical-align: middle;
+	}
+
+	&__time {
+		display: flex;
+		align-items: center;
+
+		&--closed {
+			opacity: 0.6;
+		}
+		&--unified {
+			cursor: default;
+			opacity: 0.6;
+			pointer-events: none;
+		}
+
+		&:hover {
+			.week-time-setting__calendar-icon {
+				opacity: 1;
+			}
+		}
+	}
+
+	&__calendar-icon {
+		position: absolute;
+		left: 56px;
+		color: var(--avl-color-main-night);
+		opacity: 0.5;
+		pointer-events: none;
+	}
+
+	&__unified-hours {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+		margin-bottom: 1rem;
+
+		av-form-field {
+			flex: 0 1 12rem;
+		}
+	}
+
+	&__grid-container--disabled {
+		pointer-events: none;
+		opacity: 0.55;
+	}
+
+	&__total {
+		display: flex;
+		justify-content: flex-end;
+		gap: 1rem;
+		margin: 0;
+		padding: 1rem 1.25rem;
+		border-top: 1px solid var(--avl-color-neutral-300, #d6d6d6);
+	}
+}

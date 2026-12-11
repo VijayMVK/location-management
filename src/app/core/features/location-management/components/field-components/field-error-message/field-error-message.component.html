@@ -1,0 +1,12 @@
+@let errorMessage = (field | locationFieldError: store.formErrors() : store.isLocationExistent() : addEditForm : index);
+@if (errorMessage != null) {
+    <p class="red my-auto">
+        <strong>Error:</strong>&nbsp;{{ errorMessage }}
+    </p>
+} @else {
+    @if (field.warning) {
+        <p class="warning my-auto">
+            <strong>Warning:</strong>&nbsp;{{ field.warning }}
+        </p>
+    }
+}

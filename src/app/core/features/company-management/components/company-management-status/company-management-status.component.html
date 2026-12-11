@@ -1,0 +1,22 @@
+<div class="my-2 d-flex">
+    <div class="col-7">
+        @if(this.companyId) {
+        <div class="row dark-frozen-field">
+            <span class="p-2 col-md-3 text-center">Request Status</span>
+            <span class="p-2 col-md-9 d-flex justify-content-center">
+                {{ companyStatus | removeUnderscorePipe }}
+            </span>
+        </div>
+        }
+    </div>
+    <div class="col-5 d-flex align-self-center justify-content-end">
+        <button type="button" (click)="togglePanels(true)" mat-raised-button color="basic"
+            class="expand-collapse-button me-1">
+            Expand All
+        </button>
+        <button type="button" (click)="togglePanels(false)" mat-raised-button color="basic"
+            class="expand-collapse-button">
+            Collapse All
+        </button>
+    </div>
+</div>

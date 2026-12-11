@@ -1,0 +1,34 @@
+<av-form-field
+	[label]="label()"
+>
+	<av-multi-select
+		#select
+		[formControl]="control()"
+		[items]="options()"
+		selectionType="checkbox"
+		[selectAll]="false"
+		[infiniteScroll]="true"
+		[search]="true"
+		[pageSize]="pageSize"
+		[totalItems]="total()"
+		[loading]="loading()"
+		[searchDebounce]="300"
+		(infiniteScrollChanged)="onScroll($event)"
+		(searchTermChange)="onSearch($event)"
+		[placeholder]="placeholder()"
+	></av-multi-select>
+</av-form-field>
+@if (error()) {
+	<av-alert
+		severity="negative"
+		icon="error"
+	>
+		{{ error() }}
+		<button
+			type="button"
+			(click)="retry()"
+		>
+			Retry
+		</button>
+	</av-alert>
+}

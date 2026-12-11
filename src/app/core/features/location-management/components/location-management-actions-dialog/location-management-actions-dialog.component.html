@@ -1,0 +1,20 @@
+<h1 mat-dialog-title>
+  {{actionType | titlecase}} Request Confirmation
+</h1>
+<div mat-dialog-content class="mb-3">
+  <p class="mb-0"> Please add a {{actionType | locationActionName}} reason:</p>
+  <mat-form-field class="w-100" floatLabel="never">
+    <textarea matInput cdkTextareaAutosize [(ngModel)]="reason" maxlength="250" name="comment"
+      pattern=".*\S+.*"></textarea>
+  </mat-form-field>
+</div>
+
+<div mat-dialog-actions class="p-3 justify-content-between">
+  <button mat-stroked-button color="warn" mat-dialog-close>
+    <fa-icon icon="ban"></fa-icon>&nbsp;<span>Cancel</span>
+  </button>
+
+  <button mat-button color="primary" [mat-dialog-close]="reason" [disabled]="isSubmitDisabled()">
+    <fa-icon icon="save"></fa-icon>&nbsp;<span>Submit</span>
+  </button>
+</div>

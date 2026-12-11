@@ -1,0 +1,52 @@
+<mat-form-field class="w-100">
+	<input
+		matInput
+		id="default_{{ field.formControlName }}"
+		[type]="field.inputType!"
+		[readonly]="field?.readonly"
+		[name]="field.field!"
+		[formControl]="fc"
+		(focus)="removeZero.emit($event)"
+		(blur)="fieldBlur.emit($event)"
+		(keyup)="fieldChange.emit($event)"
+		(keydown)="
+			field.inputType === 'number'
+				? HelperService.preventTypingInvalidCharacters(field, $event)
+				: preventTypingOverMaxSize.emit($event)
+		"
+		(paste)="fieldPaste.emit($event)"
+		[placeholder]="field | placeholder"
+		[matTooltip]="field.inputTooltip"
+		matTooltipPosition="above"
+	/>
+	@if (field.prefix) {
+		<span
+			matTextPrefix
+			[matTooltip]="field.prefixTooltip"
+			matTooltipPosition="above"
+		>
+			{{ this[field.prefix] }}
+		</span>
+	}
+	@if (field.suffix) {
+		<span
+			matTextSuffix
+			[matTooltip]="field.suffixTooltip"
+			matTooltipPosition="above"
+		>
+			{{ this[field.suffix] }}
+		</span>
+	}
+	@if (canSwitchInputType) {
+		<button
+			matSuffix
+			mat-icon-button
+			aria-label="Switch"
+			[matTooltip]="'Select' | variableInputTooltip: field"
+			matTooltipPosition="above"
+			(click)="switchInputType.emit($event)"
+		>
+			<mat-icon>sync_alt</mat-icon>
+		</button>
+	}
+</mat-form-field>

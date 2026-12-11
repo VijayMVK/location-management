@@ -1,0 +1,16 @@
+<av-wizard
+	mode="interactive"
+	variant="small"
+	orientation="vertical"
+	[activeIndex]="activeIndex()"
+	(stepClick)="onStepClick($event)"
+>
+	@for (step of steps(); track step.label) {
+		<av-wizard-step
+			[label]="step.label"
+			[subLabel]="step.subLabel ?? null"
+			[status]="step.status!"
+			[icon]="step.stepIcon ?? null"
+		/>
+	}
+</av-wizard>

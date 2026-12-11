@@ -1,0 +1,48 @@
+<div class="card widget-card m-0 ">
+    <div class="upload-history-card">
+        <span class="upload-history-title">Upload History</span>
+        <div class="upload-history-content pt-3">
+            <p-table [value]="uploadHistory" [columns]="columns" styleClass="p-datatable-striped" paginator="false"
+                [lazy]="true" (onLazyLoad)="lazyLoad($event)" [loading]="loading$ | async">
+                <ng-template pTemplate="header" let-columns>
+                    <tr class="header-labels-row">
+                        @for (col of columns; track col.field) {
+                        <th class="wrapper-column" scope="col">
+                            <div class="header-wrapper">
+                                <div class="header-text">{{ col.header }}</div>
+                            </div>
+                        </th>
+                        }
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-uploadHistoryItem>
+                    <tr class="row-height">
+                        @for(col of columns; track col.field) {
+                        <td class="limited-text">
+                            @switch(col.type) {
+                                @case('text') {
+                                <div [matTooltip]="uploadHistoryItem[col.field]" matTooltipPosition="above">
+                                    {{ uploadHistoryItem[col.field] }}
+                                </div>
+                                }
+                                @case('date') {
+                                <div [matTooltip]="uploadHistoryItem[col.field] | date: 'dd/MM/yyyy hh:mm:ss a'" matTooltipPosition="above">
+                                    {{ uploadHistoryItem[col.field] | date: 'dd/MM/yyyy hh:mm:ss a' }}
+                                </div>
+                                }
+                            }
+                        </td>
+                        }
+                    </tr>
+                </ng-template>
+                <ng-template pTemplate="emptymessage">
+                    <tr class="row-height">
+                        <td [attr.colspan]="columns.length" class="text-center">
+                            <span class="no-record-text">No upload history found.</span>
+                        </td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>

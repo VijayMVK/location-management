@@ -1,0 +1,79 @@
+<div mat-dialog-title class="pt-0 pb-3 mb-0">
+  <div class="d-flex justify-content-between align-items-center w-100">
+    <h4 class="mb-0">
+      Please set the new value for Total Operational Space
+    </h4>
+  </div>
+</div>
+<div mat-dialog-content class="pt-0">
+  @switch (field.field) {
+    @case ('totalCommercialSpace') {
+      <form>
+        <div class="row">
+          <div class="d-flex col-4 align-items-end pb-1 font-size-14">
+            @if (isMandatoryStarDisplayed) {
+              <span [innerHTML]="field | fieldLabelWithMandatoryStar | unitSymbol: data.unitOfMeasure"></span>
+            } @else {
+              <span [innerHTML]="field.label! | unitSymbol: data.unitOfMeasure"></span>
+            }
+          </div>
+          <div class="col-8 align-self-center">
+            <mat-form-field class="w-100">
+              <div >
+                <input #totalCommercialSpaceInput matInput id="{{ field.formControlName }}"
+                  type="number" [formControl]="totalCommercialSpace"
+                  [placeholder]="field | placeholder" (focus)="removeZero($event)"
+                  (wheel)="$event.preventDefault()"
+                  (blur)="formatValue(totalCommercialSpaceInput.value)"
+                  (keydown)="helperService.preventTypingInvalidCharacters(field, $event)" />
+                </div>
+              </mat-form-field>
+            </div>
+            <div class="col-lg-12 error-message d-flex ps-2 mt-2">
+              @if (totalCommercialSpace?.errors) {
+                <p class="red my-auto font-size-14">
+                  <strong class="me-2">Error:</strong>{{ locationFormService.getFieldError(fieldForError, data.formErrors, data.isLocationExistent,
+                  dialogForm)}}
+                </p>
+              }
+            </div>
+          </div>
+        </form>
+        <div class="row">
+          <div class="row col-4 align-items-end pb-1">
+            <span class="font-size-14">
+              Effective Date
+              <span class="red">*</span>
+            </span>
+          </div>
+          <div class="col-8 align-self-center ms-4">
+            <mat-form-field class="w-100">
+              <input id="effectiveDate" matInput readonly type="text" [formControl]="effectiveDate"
+                [matDatepicker]="picker" (click)="picker.open()" />
+                <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                @if (effectiveDate.value) {
+                  <button matSuffix mat-icon-button aria-label="Clear"
+                    (click)="effectiveDate.setValue(null); $event.stopPropagation()">
+                    <mat-icon>close</mat-icon>
+                  </button>
+                }
+                <mat-datepicker #picker></mat-datepicker>
+              </mat-form-field>
+            </div>
+            <div class="col-lg-12 error-message d-flex ps-2 mt-2">
+              @if (effectiveDate?.errors?.required) {
+                <p class="red my-auto font-size-14">
+                  <strong class="me-2">Error:</strong>*) You must fill in the effective date from which the value applies.
+                </p>
+              }
+            </div>
+          </div>
+        }
+      }
+    </div>
+    <div mat-dialog-actions class="p-3 justify-content-between">
+      <button mat-button color="accent" mat-dialog-close>Close</button>
+      <button mat-button color="primary" (click)="save()" [disabled]="isSaveDisabled">
+        Save
+      </button>
+    </div>

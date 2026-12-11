@@ -1,0 +1,175 @@
+@if (!!organicGrowthData) {
+  <div class="card widget-card">
+    @if (isPanelInEditMode) {
+      <h5>
+        {{organicGrowthData?.location?.globalShopName}}
+      </h5>
+    } @else {
+      <span class="d-flex cursor-pointer" [matTooltip]="NAVIGATION_INFO" matTooltipPosition="above"
+        (click)="navigateToLocationView()" (keydown)="($event.key === 'Enter' || $event.key === ' ') && navigateToLocationView()">
+        <mat-icon class="shop-link shop-link-icon me-2">link</mat-icon>
+        <h5 class="shop-link-name fw-700">
+          {{organicGrowthData?.location?.globalShopName}}
+        </h5>
+      </span>
+    }
+    <div class="location-details-section px-2 py-1">
+      <div class="row">
+        <span class="col-6 fw-700">Global Shop Code</span>
+        <span class="col-6">{{organicGrowthData?.location?.globalShopCode || '-'}}
+          @if (organicGrowthData?.location?.globalShopCode && !isPanelInEditMode) {
+            <fa-icon icon="copy" id="copyCodeToClipboard" class="history-tooltip mx-1"
+              [matTooltip]="hasBeenCopied ? 'Copied!' : 'Copy To Clipboard'" matTooltipPosition="above"
+              (keydown)="$event.preventDefault()" (keypress)="$event.preventDefault()"(keyup)="$event.preventDefault()"
+            (click)="copyToClipboard(organicGrowthData.location.globalShopCode); $event.stopPropagation()"></fa-icon>
+          }
+        </span>
+        <span class="col-6 fw-700">Local Site Code</span>
+        <span class="col-6">{{organicGrowthData?.location?.localShopCode || '-'}}</span>
+        <span class="col-6 fw-700">CFIN Site Code</span>
+        <span class="col-6">{{organicGrowthData?.location?.hfmCode || '-'}}</span>
+        <span class="col-6 fw-700">Location Status</span>
+        <span class="col-6">{{organicGrowthData?.location?.locationStatus || '-'}}</span>
+      </div>
+    </div>
+    @if(relations | hasRelations ) {
+      <app-organic-growth-relations [relations]="relations" class="mt-2"></app-organic-growth-relations>
+    }
+    @if (isPanelInEditMode) {
+      <form [formGroup]="ogForm">
+        <div class="row">
+          <div class="col-4 pt-4 d-flex">
+            <mat-icon class="history-tooltip info-icon" (keypress)="$event.preventDefault()"
+              matTooltip="Show Field History" matTooltipPosition="above"
+            (click)="openHistoryPopUp('isIncluded', 'Included', id)">history</mat-icon>
+            <span class="font-size-14 fw-700 px-2 pt-1">
+              Included
+            </span>
+          </div>
+          <div class="col-8 pt-4">
+            <span>{{ ogFormControl.included.value | yesNo }}</span>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-4 pt-4 d-flex">
+            <mat-icon class="history-tooltip info-icon" (keypress)="$event.preventDefault()"
+              matTooltip="Show Field History" matTooltipPosition="above"
+            (click)="openHistoryPopUp('ogScope', 'OG Scope', id)">history</mat-icon>
+            <span class="font-size-14 fw-700 px-2 pt-1">
+              OG Scope<span class="red">*</span>
+            </span>
+          </div>
+          <div class="col-8">
+            <mat-form-field class="w-100">
+              <mat-select name="ogScope" formControlName="ogScope">
+                @for (scope of scopes; track scope) {
+                  <mat-option [value]="scope">{{scope}}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-4 pt-4 d-flex">
+            <mat-icon class="history-tooltip info-icon" (keypress)="$event.preventDefault()"
+              matTooltip="Show Field History" matTooltipPosition="above"
+            (click)="openHistoryPopUp('ogReason', 'Adjustment Reason', id)">history</mat-icon>
+            <span class="font-size-14 fw-700 px-2 pt-1">
+              Adjustment Reason
+              @if (ogFormControl.ogScope.value === ORGANIC_GROWTH_SCOPES.NOT_IN_SCOPE) {
+                <span class="red"
+                >*</span>
+              }
+            </span>
+          </div>
+          <div class="col-8 d-flex align-items-end">
+            <mat-icon class="form-icon me-2" (click)="openReasonsDialog()" (keypress)="openReasonsDialog()"
+              matTooltip="Select Adjustment Reason" matTooltipPosition="above">launch</mat-icon>
+            <mat-form-field class="w-100">
+              <mat-select class="reason-select" name="adjustmentReason" formControlName="adjustmentReason"
+                [compareWith]="compareObjects">
+                @for (reason of reasons; track reason) {
+                  <mat-option [value]="reason">
+                    {{ reason?.label }}
+                  </mat-option>
+                }
+              </mat-select>
+              @if (ogFormControl?.adjustmentReason?.value) {
+                <button id='clearAdjustmentReasonBtn' matSuffix
+                  mat-icon-button aria-label="Clear" (click)="clearAdjustmentReason(); $event.stopPropagation()">
+                  <mat-icon class="close-icon">close</mat-icon>
+                </button>
+              }
+            </mat-form-field>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-4 pt-4 d-flex">
+            <mat-icon class="history-tooltip info-icon" (keypress)="$event.preventDefault()"
+              matTooltip="Show Field History" matTooltipPosition="above"
+            (click)="openHistoryPopUp('ogComments', 'OG Comments', id)">history</mat-icon>
+            <span class="font-size-14 fw-700 px-2 pt-1">
+              OG Comments
+            </span>
+          </div>
+          <div class="col-8">
+            <mat-form-field class="w-100">
+              <textarea id="og-comments" matInput name="comments" formControlName="comments"></textarea>
+            </mat-form-field>
+          </div>
+          @if (ogFormControl.comments.errors?.maxlength) {
+            <p class="red pt-3 my-auto">
+              Length should be less than or equal to {{ogFormControl.comments.errors.maxlength.requiredLength}}
+              characters.
+            </p>
+          }
+        </div>
+      </form>
+    } @else {
+      <div class="row p-3">
+        <span class="col-6 fw-700 d-flex mb-2">
+          <mat-icon class="history-tooltip info-icon" (keypress)="$event.preventDefault()"
+            matTooltip="Show Field History" matTooltipPosition="above"
+          (click)="openHistoryPopUp('isIncluded', 'Included', id)">history</mat-icon>
+          <span class="px-2">Included</span>
+        </span>
+        <span class="col-6">{{ organicGrowthData?.isIncluded | yesNo }}</span>
+        <span class="col-6 fw-700 d-flex mb-2">
+          <mat-icon class="history-tooltip info-icon" (keypress)="$event.preventDefault()"
+            matTooltip="Show Field History" matTooltipPosition="above"
+          (click)="openHistoryPopUp('ogScope', 'OG Scope', id)">history</mat-icon>
+          <span class="px-2">OG Scope</span>
+        </span>
+        <span class="col-6">{{ organicGrowthData?.isInScope | scope }}</span>
+        <span class="col-6 fw-700 d-flex mb-2">
+          <mat-icon class="history-tooltip info-icon" (keypress)="$event.preventDefault()"
+            matTooltip="Show Field History" matTooltipPosition="above"
+          (click)="openHistoryPopUp('ogReason', 'Adjustment Reason', id)">history</mat-icon>
+          <span class="px-2">Adjustment Reason</span>
+        </span>
+        <span class="col-6">{{ adjustmentReason }}</span>
+        <span class="col-6 fw-700 d-flex mb-2">
+          <mat-icon class="history-tooltip info-icon" (keypress)="$event.preventDefault()"
+            matTooltip="Show Field History" matTooltipPosition="above"
+          (click)="openHistoryPopUp('ogComments', 'OG Comments', id)">history</mat-icon>
+          <span class="px-2">OG Comments</span>
+        </span>
+        <span class="col-6">{{ organicGrowthData?.ogComments }}</span>
+      </div>
+    }
+    <div class="d-flex pt-3" [ngClass]="isPanelInEditMode? 'justify-content-between' : 'justify-content-center'">
+      <button mat-raised-button color="warn" (click)="close()">
+        <fa-icon icon="ban"></fa-icon>&nbsp;
+        Close
+      </button>
+      @if (isPanelInEditMode) {
+        <div>
+          <button (click)="getImpactedLocations()" [disabled]="ogForm.pristine || ogForm.invalid" color="primary" mat-raised-button>
+            <fa-icon icon="save"></fa-icon>&nbsp;
+            Save
+          </button>
+        </div>
+      }
+    </div>
+  </div>
+}

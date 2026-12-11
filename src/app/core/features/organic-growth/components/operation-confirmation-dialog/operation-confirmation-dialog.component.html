@@ -1,0 +1,40 @@
+<h1 mat-dialog-title class="mb-0">
+    Operation {{ data?.isIncludeAction ? ' Inclusion ' : ' Exclusion ' }} Confirmation
+</h1>
+
+<mat-dialog-content>
+    <p>
+        @if (data?.isIncludeAction) {
+            You are about to Include the operation
+            <strong>{{ data?.row?.globalCode }} - {{ data?.row?.globalName }}</strong>
+            in the organic growth data. Are you sure you want to proceed?
+        } @else {
+            You are about to Exclude the operation
+            <strong>{{ data?.row?.globalCode }} - {{ data?.row?.globalName }}</strong>
+            from the organic growth data. Are you sure you want to proceed?
+        }
+    </p>
+
+    <form [formGroup]="form" class="pt-2">
+        <mat-checkbox formControlName="confirm">
+            {{ data?.isIncludeAction
+            ? 'I agree that by including the operation, the Organic Growth data will be exposed to DI, making it
+            available for
+            consumption and reporting.'
+            : 'I agree that by excluding the operation, the Organic Growth data associated will no longer be exposed to
+            DI, making it
+            unavailable for consumption and reporting.'
+            }}
+        </mat-checkbox>
+    </form>
+</mat-dialog-content>
+
+<mat-dialog-actions class="p-3 pb-0 justify-content-end">
+    <button mat-stroked-button color="warn" mat-dialog-close>
+        <fa-icon icon="ban" class="pe-2"></fa-icon><span>Cancel</span>
+    </button>
+
+    <button mat-button color="primary" [disabled]="form.invalid" [mat-dialog-close]="true">
+        <fa-icon icon="check" class="pe-2"></fa-icon><span>Confirm</span>
+    </button>
+</mat-dialog-actions>

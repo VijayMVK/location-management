@@ -1,0 +1,14 @@
+<div class="card widget-card">
+  <jhi-pax-tab-ribbon-base
+    [configuration]="configuration"
+    [paxDataType]="paxByDestination"
+    (gridRefreshed)="refreshGrid()"
+    (periodUpdated)="updatePeriod($event)"
+    (granularityUpdated)="updateGranularity($event)">
+  </jhi-pax-tab-ribbon-base>
+  @if (!updateInProgress && !!period) {
+    <jhi-pax-by-destination-grid #paxByDestinationGrid [configuration]="configuration"
+      [period]="period" [granularity]="granularity">
+    </jhi-pax-by-destination-grid>
+  }
+</div>

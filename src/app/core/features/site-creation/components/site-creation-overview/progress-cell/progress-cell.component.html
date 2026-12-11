@@ -1,0 +1,15 @@
+<div class="progress-cell-container">
+	@for (step of steps(); track $index; let last = $last) {
+		<div
+			class="progress-cell__step"
+			[style.flex-basis.px]="step.width ?? null"
+			[style.width.px]="step.width ?? null"
+			[attr.title]="step.tooltip || step.label"
+		>
+			<app-dashboard-progress-tag [data]="step" />
+		</div>
+		@if (!last) {
+			<span class="progress-cell__connector" aria-hidden="true"></span>
+		}
+	}
+</div>

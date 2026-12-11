@@ -1,0 +1,82 @@
+<av-grid
+	[dataKey]="'globalShopCode'"
+	[columns]="columns"
+	[data]="rows()"
+	[filterOptions]="filterOptions()"
+	[pageSizeOptions]="pageSizeOptions"
+	[(pageSize)]="pageSize"
+	[autoFillEmptySpace]="false"
+	[headerToolbarActions]="false"
+	[pagination]="true"
+	[showRowFilters]="true"
+	[virtualScrolling]="false"
+	ariaLabel="Reference sites"
+	noDataMessage="No reference sites available."
+>
+	<ng-template
+		avGridBodyRowTpl
+		let-visibleColumns="visibleColumns"
+		let-visibleRows="visibleRows"
+		let-dataKey="dataKey"
+		let-isValueDefined="isValueDefined"
+		let-shouldAutoFillEmptySpace="shouldAutoFillEmptySpace"
+		let-emptySpaceWidth="emptySpaceWidth"
+	>
+		@for (rowWrapper of visibleRows; track rowWrapper.key; let rowIndex = $index) {
+			@let row = rowWrapper.data;
+			@let rowKey = row[dataKey];
+
+			<div
+				avGridBodyRow
+				class="reference-site-grid__row"
+				[index]="rowIndex"
+				[rowKey]="rowKey"
+				[depth]="rowWrapper.depth"
+				[selected]="rowKey === selectedReferenceSiteKey()"
+				tabindex="0"
+				(click)="selectRow(row)"
+				(keydown.enter)="selectRow(row)"
+				(keydown.space)="$event.preventDefault(); selectRow(row)"
+			>
+				@for (column of visibleColumns; track column.field; let columnIndex = $index) {
+					@let value = row[column.field];
+
+					<div
+						avGridBodyCell
+						[rowKey]="rowKey"
+						[index]="columnIndex"
+						[field]="column.field"
+						[width]="column.width"
+						[valueIsDefined]="isValueDefined(value)"
+						[horizontalAlign]="column.horizontalAlign"
+						[isFirstInGroup]="column.isFirstInGroup"
+						[tooltip]="column.tooltip"
+					>
+						@if (column.field === '_codeName' && rowKey === selectedReferenceSiteKey()) {
+							<div class="reference-site-grid__selected-row">
+								<span>{{ value }}</span>
+								<span class="reference-site-grid__selected-indicator">
+									<av-icon icon="check_circle" size="m" color="var(--avl-color-main-heat)" />
+								</span>
+							</div>
+						} @else {
+							<span
+								avTooltip
+								tooltipType="black_night"
+								[tooltipText]="row.globalShopName"
+								tooltipPosition="top">
+							{{ value }}
+							</span>
+						}
+					</div>
+				}
+				@if (shouldAutoFillEmptySpace) {
+					<div
+						avGridEmptyColumn
+						[width]="emptySpaceWidth"
+					></div>
+				}
+			</div>
+		}
+	</ng-template>
+</av-grid>

@@ -1,0 +1,352 @@
+<av-modal-content>
+	<form
+		class="site-creation-admin-form"
+		[formGroup]="form"
+		(ngSubmit)="submit()"
+	>
+		@if (saveError(); as message) {
+			<av-alert
+				severity="negative"
+				icon="error"
+				[closable]="false"
+			>
+				{{ message }}
+			</av-alert>
+		}
+
+		@if (data.isLocked && isEdit) {
+			<av-alert
+				severity="warning"
+				icon="lock"
+				[closable]="false"
+			>
+				{{ lockedHint }} The field key cannot be renamed; everything else can be changed.
+			</av-alert>
+		}
+
+		@if (isProtectedKey) {
+			<av-alert
+				severity="warning"
+				icon="warning"
+				[closable]="false"
+			>
+				Application code depends on this field key. Renaming it needs a code change.
+			</av-alert>
+		}
+
+		@if (renameAffectedRules().length > 0) {
+			<av-alert
+				severity="warning"
+				icon="warning"
+				title="Rule expressions still use the old key"
+				[closable]="false"
+			>
+				Rules that target this field and lookup filters are updated automatically, but these expressions
+				are not. Edit them after saving:
+				<ul class="site-creation-admin-form__rule-list">
+					@for (rule of renameAffectedRules(); track rule.id) {
+						<li>{{ rule.targetFieldKey }}: {{ rule.expression }}</li>
+					}
+				</ul>
+			</av-alert>
+		}
+
+		<av-fieldset title="Field">
+			<div class="site-creation-admin-form__fields">
+				<div class="site-creation-admin-form__row">
+					<av-form-field
+						label="Field Key"
+						variant="solid"
+						required
+					>
+						<input
+							avInput
+							formControlName="fieldKey"
+							aria-label="Field Key"
+							[maxlength]="fieldKeyMaxLength"
+							placeholder="e.g. pos_count"
+						/>
+						<av-hint>Unique within the step. Cannot start with "_".</av-hint>
+						<av-error>{{ fieldKeyError() }}</av-error>
+					</av-form-field>
+
+					<av-form-field
+						label="Data Type"
+						variant="solid"
+						required
+					>
+						<av-single-select
+							formControlName="dataType"
+							[items]="dataTypeOptions"
+							placeholder="Select a data type"
+						></av-single-select>
+						<av-error>{{ dataTypeError() }}</av-error>
+					</av-form-field>
+				</div>
+
+				<av-form-field
+					label="Label"
+					variant="solid"
+					required
+				>
+					<input
+						avInput
+						formControlName="label"
+						aria-label="Label"
+						[maxlength]="labelMaxLength"
+						placeholder="Shown to the user"
+					/>
+					<av-error>{{ labelError() }}</av-error>
+				</av-form-field>
+
+				<div class="site-creation-admin-form__row">
+					<av-form-field
+						label="Display Order"
+						variant="solid"
+						required
+					>
+						<input
+							avInputNumber
+							formControlName="displayOrder"
+							aria-label="Display Order"
+							[minFractionDigits]="0"
+							[maxFractionDigits]="0"
+							[useGrouping]="false"
+						/>
+						<av-error>{{ displayOrderError() }}</av-error>
+					</av-form-field>
+
+					<div>
+						<av-switch
+							label="Required"
+							formControlName="required"
+						></av-switch>
+						<av-hint>A Required If rule overrides this.</av-hint>
+					</div>
+				</div>
+
+				@if (derivedFrom) {
+					<dl class="site-creation-admin-form__readonly">
+						<dt>Derived from</dt>
+						<dd class="site-creation-admin-mono">{{ derivedFrom }}</dd>
+					</dl>
+				}
+			</div>
+		</av-fieldset>
+
+		@if (showsTextFormat() || showsNumericFormat()) {
+			<av-fieldset title="Format rules">
+				<div class="site-creation-admin-form__fields">
+					@if (showsTextFormat()) {
+						<div class="site-creation-admin-form__row">
+							<av-form-field
+								label="Max Length"
+								variant="solid"
+							>
+								<input
+									avInputNumber
+									formControlName="maxLength"
+									aria-label="Max Length"
+									[min]="1"
+									[minFractionDigits]="0"
+									[maxFractionDigits]="0"
+									[useGrouping]="false"
+								/>
+								<av-error>{{ maxLengthError() }}</av-error>
+							</av-form-field>
+
+							<av-form-field
+								label="Pattern"
+								variant="solid"
+							>
+								<input
+									avInput
+									formControlName="pattern"
+									aria-label="Pattern"
+									class="site-creation-admin-mono"
+									[maxlength]="patternMaxLength"
+									placeholder="e.g. [A-Z]{2}[0-9]{4}"
+								/>
+								<av-hint>Java regular expression; the whole value must match.</av-hint>
+								<av-error>{{ patternError() }}</av-error>
+							</av-form-field>
+						</div>
+					}
+
+					@if (showsNumericFormat()) {
+						<div class="site-creation-admin-form__row">
+							<av-form-field
+								label="Min Value"
+								variant="solid"
+							>
+								<input
+									avInputNumber
+									formControlName="minValue"
+									aria-label="Min Value"
+									[minFractionDigits]="0"
+									[maxFractionDigits]="10"
+									[useGrouping]="false"
+								/>
+								<av-error>{{ minValueError() }}</av-error>
+							</av-form-field>
+
+							<av-form-field
+								label="Max Value"
+								variant="solid"
+							>
+								<input
+									avInputNumber
+									formControlName="maxValue"
+									aria-label="Max Value"
+									[minFractionDigits]="0"
+									[maxFractionDigits]="10"
+									[useGrouping]="false"
+								/>
+							</av-form-field>
+						</div>
+
+						<div class="site-creation-admin-form__row">
+							<av-form-field
+								label="Max Scale"
+								variant="solid"
+							>
+								<input
+									avInputNumber
+									formControlName="maxScale"
+									aria-label="Max Scale"
+									[min]="0"
+									[max]="formatScaleMax"
+									[minFractionDigits]="0"
+									[maxFractionDigits]="0"
+									[useGrouping]="false"
+								/>
+								<av-hint>Digits after the decimal point.</av-hint>
+								<av-error>{{ scaleError('maxScale') }}</av-error>
+							</av-form-field>
+
+							<av-form-field
+								label="Max Precision"
+								variant="solid"
+							>
+								<input
+									avInputNumber
+									formControlName="maxPrecision"
+									aria-label="Max Precision"
+									[min]="0"
+									[max]="formatScaleMax"
+									[minFractionDigits]="0"
+									[maxFractionDigits]="0"
+									[useGrouping]="false"
+								/>
+								<av-hint>Total number of digits.</av-hint>
+								<av-error>{{ scaleError('maxPrecision') }}</av-error>
+							</av-form-field>
+						</div>
+					}
+				</div>
+			</av-fieldset>
+		}
+
+		<av-fieldset title="Lookup">
+			<div class="site-creation-admin-form__fields">
+				<av-form-field
+					label="Lookup Source"
+					variant="solid"
+				>
+					<av-single-select
+						formControlName="lookupSource"
+						[items]="lookupSourceOptions"
+						[allowDeselect]="true"
+						[search]="true"
+						placeholder="None (plain input)"
+					></av-single-select>
+					@if (sourceFilterKeys().length > 0) {
+						<av-hint>Always filtered by: {{ sourceFilterKeys().join(', ') }}</av-hint>
+					}
+					<av-error>{{ lookupSourceError() }}</av-error>
+				</av-form-field>
+
+				<av-form-field
+					label="Lookup Filter Fields"
+					variant="solid"
+				>
+					<av-multi-select
+						formControlName="lookupFilterFieldKeys"
+						[items]="filterKeyOptions"
+						selectionType="checkbox"
+						[search]="true"
+						placeholder="Select fields"
+					></av-multi-select>
+					<av-hint>
+						Field keys of this process (any step) or reserved keys. Up to {{ maxLookupFilterKeys }}; needs a
+						lookup source.
+					</av-hint>
+					<av-error>{{ lookupFilterError() }}</av-error>
+				</av-form-field>
+			</div>
+		</av-fieldset>
+
+		<av-fieldset title="Location mapping">
+			<div class="site-creation-admin-form__fields">
+				@if (isUnmapped()) {
+					<av-alert
+						severity="info"
+						icon="info"
+						[closable]="false"
+					>
+						Without a table and column, this value is never copied into the location at approval.
+					</av-alert>
+				}
+				<div class="site-creation-admin-form__row">
+					<av-form-field
+						label="Target Table"
+						variant="solid"
+					>
+						<input
+							avInput
+							formControlName="targetTable"
+							aria-label="Target Table"
+							class="site-creation-admin-mono"
+							[maxlength]="targetMaxLength"
+							placeholder="e.g. location"
+						/>
+						<av-error>{{ targetError('targetTable') }}</av-error>
+					</av-form-field>
+
+					<av-form-field
+						label="Target Column"
+						variant="solid"
+					>
+						<input
+							avInput
+							formControlName="targetColumn"
+							aria-label="Target Column"
+							class="site-creation-admin-mono"
+							[maxlength]="targetMaxLength"
+							placeholder="e.g. city_id"
+						/>
+						<av-error>{{ targetError('targetColumn') }}</av-error>
+					</av-form-field>
+				</div>
+				<av-hint>Whether the table and column exist is not checked.</av-hint>
+			</div>
+		</av-fieldset>
+	</form>
+</av-modal-content>
+
+<av-modal-footer>
+	<div class="site-creation-admin-dialog__actions">
+		<av-button
+			typeSeverity="secondary"
+			label="Cancel"
+			(click)="cancel()"
+			(keydown.enter)="cancel()"
+		></av-button>
+		<av-button
+			[label]="isEdit ? 'Save' : 'Add Field'"
+			[disabled]="saving()"
+			(click)="submit()"
+			(keydown.enter)="submit()"
+		></av-button>
+	</div>
+</av-modal-footer>

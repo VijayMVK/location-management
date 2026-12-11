@@ -1,0 +1,35 @@
+<div class="font-size-14">
+  <div class="d-flex mb-2">
+    <div class="col-12">
+      <jhi-pax-overview-selection (configurationSelected)="updateSelectedConfiguration($event)">
+      </jhi-pax-overview-selection>
+    </div>
+  </div>
+  @if (!!configuration) {
+    <div class="card widget-card me-2 mt-3">
+      <mat-tab-group mat-align-tabs="start" class="pax-tabs" [(selectedIndex)]="tabIndex">
+        <mat-tab label="PAX By Terminal/Store">
+          <ng-template matTabContent>
+            <div class="tab-alignment">
+              <jhi-pax-by-terminal [configuration]="configuration"></jhi-pax-by-terminal>
+            </div>
+          </ng-template>
+        </mat-tab>
+        <mat-tab label="PAX By Destination">
+          <ng-template matTabContent>
+            <div class="tab-alignment">
+              <jhi-pax-by-destination [configuration]="configuration"></jhi-pax-by-destination>
+            </div>
+          </ng-template>
+        </mat-tab>
+        <mat-tab label="PAX By Destination By Terminal">
+          <ng-template matTabContent>
+            <div class="tab-alignment">
+              <jhi-pax-by-destination-by-terminal [configuration]="configuration"></jhi-pax-by-destination-by-terminal>
+            </div>
+          </ng-template>
+        </mat-tab>
+      </mat-tab-group>
+    </div>
+  }
+</div>

@@ -1,0 +1,15 @@
+<div class="float-end">
+    <span [matTooltip]="tooltip" [matTooltipDisabled]="!isActionDisabled" matTooltipPosition="above">
+        <button mat-raised-button color="primary" [disabled]="isActionDisabled" (click)="openRuleVisualizationDialogComponent()">
+            <fa-icon icon="eye"></fa-icon>
+            &nbsp; View Rule
+        </button>
+    </span>
+
+    <span [matTooltip]="tooltip" [matTooltipDisabled]="!isActionDisabled" matTooltipPosition="above">
+        <button mat-raised-button color="primary" [disabled]="isActionDisabled" (click)="viewConfiguration()">
+            <fa-icon icon="eye"></fa-icon>
+            &nbsp; View Configuration
+        </button>
+    </span>
+</div>

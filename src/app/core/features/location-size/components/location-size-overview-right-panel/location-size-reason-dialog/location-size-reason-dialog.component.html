@@ -1,0 +1,162 @@
+<h1 mat-dialog-title class="mb-0">
+  Please provide the following information, mandatory for saving the changes
+</h1>
+
+<mat-dialog-content class="d-flex flex-column">
+  <form [formGroup]="reasonForm">
+    <div class="row">
+      <div class="col-3">
+        <label class="mt-4" for="reason">
+          Change Reason<span class="red me-1">*</span>:
+        </label>
+      </div>
+      <div class="col-4">
+        <mat-form-field class="font-size-14 w-100">
+          <mat-label class="font-size-14" [ngStyle]="{'color': REASON_RGB_VALUE}">Select Reason</mat-label>
+          <input matInput jhiPreventUnwantedKeys placeholder="Type to Search" [matAutocomplete]="changeReasons" name="reason"
+            formControlName="reason" [required]="true" required (keyup)="getChangeReasons($event)"
+            (focus)="getChangeReasons($event)" id="reason" (blur)="onAutocompleteBlur()">
+            <mat-autocomplete #changeReasons="matAutocomplete">
+              @for (reasonOption of reasonsOptions; track reasonOption) {
+                <mat-option [value]="reasonOption">
+                  {{ reasonOption }}
+                </mat-option>
+              }
+            </mat-autocomplete>
+            @if (reasonForm.get('reason')?.value) {
+              <button matSuffix mat-icon-button aria-label="Clear"
+                (click)="clear('reason', $event)">
+                <mat-icon class="close-icon">close</mat-icon>
+              </button>
+            }
+          </mat-form-field>
+          @if (reasonForm.get('reason')?.touched && reasonForm.get('reason')?.invalid && reasonForm.get('reason')?.errors?.required) {
+            <mat-error class="inline-error font-size-12">
+              This field is required.
+            </mat-error>
+          }
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-3">
+          <label class="mt-4" for="effectiveDate">
+            Effective Date
+            @if (data?.location?.locationOperationalSize?.effectiveDate) {
+              <span class="red">*</span>
+            }
+            <span [ngClass]="data?.location?.locationOperationalSize?.effectiveDate ? 'ms-3' : 'ms-4'">:</span>
+          </label>
+        </div>
+        <div class="col-4">
+          <mat-form-field class="w-100">
+            <input matInput readonly [matDatepicker]="picker" formControlName="effectiveDate"
+              (click)="picker.open()" id="effectiveDate">
+              <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+              @if (reasonForm.controls['effectiveDate']?.value) {
+                <button matSuffix mat-icon-button
+                  aria-label="Clear" (click)="clear('effectiveDate', $event)">
+                  <mat-icon class="close-icon">close</mat-icon>
+                </button>
+              }
+              <mat-datepicker #picker></mat-datepicker>
+            </mat-form-field>
+            @if (reasonForm.get('effectiveDate')?.touched && reasonForm.get('effectiveDate')?.invalid && reasonForm.get('effectiveDate')?.errors?.required) {
+              <mat-error
+                class="inline-error font-size-12">
+                Required field.
+              </mat-error>
+            }
+          </div>
+            <div class="col-5">
+              <button mat-button color="primary" class="mx-4 mt-3 grid-btn clear-filters-btn"
+                (click)="setRecommendedDate()">
+                Use recommended date
+              </button>
+            </div>
+            <div class="col-3"></div>
+            <div class="col-9 font-size-14">
+              <div class="d-flex align-items-center">
+                <mat-icon class="info-icon me-2">info</mat-icon>
+                <p class="mt-3">
+                  Since a change was identified in the Total Location size value please consider:
+                </p>
+              </div>
+              <span class="ms-4 ps-2">Last change of the Total Operational Space was effective on
+                {{data?.location?.locationOperationalSize?.effectiveMonth | date:'dd-MMMM-yyyy' }}.
+              </span>
+              <p class="ms-4 ps-2">We suggest using the recommended date.</p>
+            </div>
+            <div class="col-3"></div>
+            <div class="col-9">
+              <mat-checkbox formControlName="locationSizeConfirmed" class="ps-1">
+              I confirm the Location size data update</mat-checkbox><br>
+              @if (reasonForm.get('locationSizeConfirmed')?.touched && reasonForm.get('locationSizeConfirmed')?.invalid && reasonForm.get('locationSizeConfirmed')?.errors?.required) {
+                <mat-error
+                  class="inline-error font-size-12">
+                  Required field.
+                </mat-error>
+              }
+            </div>
+        </div>
+        <div class="row mt-3 align-items-baseline">
+          <div class="col-3">
+            <span class="mt-4">
+              Data Validation<span class="me-3"></span>:
+            </span>
+          </div>
+          <div class="col-9 dataValidation location-management-accordion">
+            <mat-expansion-panel>
+              <mat-expansion-panel-header>
+                <mat-panel-title>
+                  <div class="d-flex align-items-center">
+                    <jhi-location-size-status-indicator [dataAccuracyStatusClass]="dataAccuracyStatus?.toLocaleLowerCase()"
+                      [dataAccuracyStatus]="dataAccuracyStatus" [isDialog]="true">
+                    </jhi-location-size-status-indicator>
+                    <fa-icon class="event-shop cursor-help info-icon mx-4" icon="warning" matTooltip="Expand for more info"
+                    matTooltipPosition="above"></fa-icon>
+                  </div>
+                </mat-panel-title>
+              </mat-expansion-panel-header>
+              <div class="mt-3 font-size-14">
+                <span class="mt-2">This status is calculated based on current data restrictions:</span>
+                <jhi-location-size-status-indicator
+                  [dataAccuracyStatusClass]="DATA_ACCURACY_STATUS?.VERIFIED?.toLocaleLowerCase()"
+                  [dataAccuracyStatus]="DATA_ACCURACY_STATUS?.VERIFIED" [isDialog]="true" [isInfo]="true">
+                </jhi-location-size-status-indicator>
+                <ul>
+                  <li>The Total Location size equals the Total Operational Space.</li>
+                  <li>There is unmapped space which is less or equal than 3% of Total Location size.</li>
+                </ul>
+                <jhi-location-size-status-indicator
+                  [dataAccuracyStatusClass]="DATA_ACCURACY_STATUS?.ESTIMATED?.toLocaleLowerCase()"
+                  [dataAccuracyStatus]="DATA_ACCURACY_STATUS?.ESTIMATED" [isDialog]="true" [isInfo]="true">
+                </jhi-location-size-status-indicator>
+                <ul>
+                  <li>The Total Location size equals the Total Operational Space.</li>
+                  <li>There is unmapped space which is greater than 3% of Total Location size</li>
+                </ul>
+                <jhi-location-size-status-indicator
+                  [dataAccuracyStatusClass]="DATA_ACCURACY_STATUS?.UNVERIFIED?.toLocaleLowerCase()"
+                  [dataAccuracyStatus]="DATA_ACCURACY_STATUS?.UNVERIFIED" [isDialog]="true" [isInfo]="true">
+                </jhi-location-size-status-indicator>
+                <ul>
+                  <li>The Total Location size is different from the Total Operational Space.</li>
+                  <li>There is unmapped space from the automatic update of the Total Operational Space.
+                  </li>
+                </ul>
+              </div>
+            </mat-expansion-panel>
+          </div>
+        </div>
+      </form>
+    </mat-dialog-content>
+
+    <mat-dialog-actions class="p-3 pb-0 justify-content-end">
+      <button (click)="close()" class="me-0" color="warn" mat-stroked-button>
+        <fa-icon class="me-2" icon="ban"></fa-icon><span>Cancel</span>
+      </button>
+
+      <button (click)="close(reasonForm?.getRawValue())" [disabled]="reasonForm.invalid" class="proceed-btn" color="primary"
+        mat-button><fa-icon class="me-2" icon="save"></fa-icon><span>Save</span>
+      </button>
+    </mat-dialog-actions>

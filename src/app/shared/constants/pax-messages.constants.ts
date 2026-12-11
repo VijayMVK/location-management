@@ -1,0 +1,2 @@
+export const SKIP_TOOLTIP: string = 'Changes have been made. Please Save before proceeding.';
+export const SAVE_TOOLTIP: string = 'No changes have been made. Please Skip or make changes to enable Save.';

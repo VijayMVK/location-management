@@ -1,0 +1,50 @@
+@for (unmappedSpaceField of unmappedSpaceFields; track locationManagementTrackByService.trackByField($index, unmappedSpaceField)) {
+  <div
+    class="row ms-2 text-center">
+    <div class="col-6 pt-2">
+      <jhi-location-size-overview-editable-input [field]="unmappedSpaceField" panelSection="unmappedSpace"
+        [locationSqmData]="locationSqmData" [currentUnitOfMeasure]="currentUnitOfMeasure"
+      (valueChange)="onValueChange()" (fieldError)="onFieldError($event)"></jhi-location-size-overview-editable-input>
+    </div>
+    @if ((locationSqmData[unmappedSpaceField.displayedField] ?? locationSqmData[unmappedSpaceField.field]) | isReasonVisible:'unmappedSpace':locationSqmData:previousPeriodLocationSqmData:initialSqmData) {
+      <div
+        class="col-6 pb-3">
+        <div class="select-reason-field">
+          <mat-form-field class="w-100 font-size-14 mt-2">
+            <mat-label class="font-size-14" [ngStyle]="{ color: REASON_RGB_VALUE }">Select Reason</mat-label>
+            <input matInput jhiLMPreventUnwantedKeys placeholder="Type to Search"
+              [matAutocomplete]="unmappedSpaceReasons"
+              [name]="(unmappedSpaceField.field | removeSpaces) + 'Reason'" #unmappedSpaceReason="ngModel"
+              [(ngModel)]="locationSqmData[unmappedSpaceField.reasonField]"
+              [ngClass]="{'greyed-out pt-0': locationSqmData | isShopSizeDisabled: locationManagementPermissionsService: helperService}"
+              [disabled]="locationSqmData | isShopSizeDisabled: locationManagementPermissionsService: helperService"
+              [matTooltip]="locationSqmData | getTooltip: locationManagementPermissionsService: helperService"
+              [required]="(locationSqmData[unmappedSpaceField.displayedField] ?? locationSqmData[unmappedSpaceField.field]) | isReasonVisible:'unmappedSpace':locationSqmData:previousPeriodLocationSqmData:initialSqmData"
+              (keyup)="onGetReasons($event)" (focus)="onFieldFocus(unmappedSpaceField, $event)"
+              (blur)="onFieldBlur(unmappedSpaceField, $event)" />
+              <mat-autocomplete #unmappedSpaceReasons="matAutocomplete" (optionSelected)="onReasonChange()">
+                @for (reason of unmappedSpaceReasonsOptions; track reason) {
+                  <mat-option [value]="reason"
+                    class="select-reason-options">
+                    {{ reason }}
+                  </mat-option>
+                }
+              </mat-autocomplete>
+              @if (!!locationSqmData[unmappedSpaceField.reasonField]) {
+                <button matSuffix mat-icon-button
+                  aria-label="Clear" (click)="clearReason(unmappedSpaceField); $event.stopPropagation()">
+                  <mat-icon class="close-icon">close</mat-icon>
+                </button>
+              }
+            </mat-form-field>
+            @if (unmappedSpaceReason.touched && unmappedSpaceReason.invalid && unmappedSpaceReason.errors.required) {
+              <mat-error
+                class="inline-error font-size-12">
+                This field is required.
+              </mat-error>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  }

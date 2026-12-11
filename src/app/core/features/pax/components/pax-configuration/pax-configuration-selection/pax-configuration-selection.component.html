@@ -1,0 +1,209 @@
+<div class="card widget-card mb-0">
+  <form [formGroup]="configurationSelectionForm">
+    <div class="d-flex justify-content-between align-items-center pb-3 pb-md-0">
+      <div class="pe-0">Configuration level:</div>
+      <mat-radio-group
+        formControlName="configurationLevel"
+        required
+        (change)="onConfigurationLevelChange()"
+      >
+        @for (configuration of configurationLevelOptions(); track configuration) {
+          <mat-radio-button [value]="configuration.value">
+            {{ configuration.label }}
+          </mat-radio-button>
+        }
+      </mat-radio-group>
+    </div>
+
+    @if (isSubregionVisible()) {
+      <div class="d-flex align-items-baseline pb-3 pb-md-0">
+        <div class="col-3">Subregion:</div>
+        <div class="w-100">
+          <mat-form-field class="col w-100 font-size-12">
+            <input
+              matInput
+              formControlName="subregion"
+              required
+              [matAutocomplete]="subregionAutocomplete"
+              (focus)="onAutocompleteFocus('visibleSubregions', 'subregions')"
+              (keyup)="onAutocompleteSearch('visibleSubregions', 'subregions', $event)"
+              (blur)="onAutocompleteBlur(selectedSubregion, 'clearSubregionAndSubfields')"
+              placeholder="Select Subregion"
+            />
+            <mat-autocomplete
+              #subregionAutocomplete="matAutocomplete"
+              (optionSelected)="onSubregionChange()"
+              [displayWith]="searchDisplayFn"
+              class="small-font-size-panel overflow-auto"
+            >
+              @for (subregion of visibleSubregions(); track locationManagementTrackByService.trackById($index, subregion)) {
+                <mat-option [value]="subregion">
+                  {{ subregion.label }}
+                </mat-option>
+              }
+            </mat-autocomplete>
+            @if (!!selectedSubregion && !isSubregionDisabled()) {
+              <button matSuffix mat-icon-button aria-label="Clear" (click)="clearSubregionAndSubfields()">
+                <mat-icon class="close-icon">close</mat-icon>
+              </button>
+            }
+          </mat-form-field>
+          @if (configurationSelectionForm.controls.subregion.touched && configurationSelectionForm.controls.subregion.hasError('required')) {
+            <mat-error class="inline-error">
+              This field is required.
+            </mat-error>
+          }
+        </div>
+      </div>
+    }
+
+    @if (isCountryVisible()) {
+      <div class="d-flex align-items-baseline pb-3 pb-md-0">
+        <div class="col-3">Country:</div>
+        <div class="w-100">
+          <mat-form-field
+            class="col w-100 font-size-12"
+            matTooltip="You must first choose a subregion"
+            [matTooltipDisabled]="!!selectedSubregion"
+            matTooltipPosition="right"
+          >
+            <input
+              matInput
+              formControlName="country"
+              required
+              [matAutocomplete]="countryAutocomplete"
+              (focus)="onAutocompleteFocus('visibleCountries', 'countries')"
+              (keyup)="onAutocompleteSearch('visibleCountries', 'countries', $event)"
+              (blur)="onAutocompleteBlur(selectedCountry, 'clearCountryAndSubfields')"
+              placeholder="Select Country"
+            />
+            <mat-autocomplete
+              #countryAutocomplete="matAutocomplete"
+              (optionSelected)="onCountryChange()"
+              [displayWith]="searchDisplayFn"
+              class="small-font-size-panel overflow-auto"
+            >
+              @for (country of visibleCountries(); track locationManagementTrackByService.trackById($index, country)) {
+                <mat-option [value]="country">
+                  {{ country.label }}
+                </mat-option>
+              }
+            </mat-autocomplete>
+            @if (!!selectedCountry && !isCountryDisabled()) {
+              <button matSuffix mat-icon-button aria-label="Clear" (click)="clearCountryAndSubfields()">
+                <mat-icon class="close-icon">close</mat-icon>
+              </button>
+            }
+          </mat-form-field>
+          @if (configurationSelectionForm.controls.country.touched && configurationSelectionForm.controls.country.hasError('required')) {
+            <mat-error class="inline-error">
+              This field is required.
+            </mat-error>
+          }
+        </div>
+      </div>
+    }
+
+    @if (isCompanyVisible()) {
+      <div class="d-flex align-items-baseline pb-3 pb-md-0">
+        <div class="col-3">Company:</div>
+        <div class="w-100">
+          <mat-form-field
+            class="col w-100 font-size-12"
+            matTooltip="You must first choose a country"
+            [matTooltipDisabled]="!!selectedCountry"
+            matTooltipPosition="right"
+          >
+            <input
+              matInput
+              formControlName="company"
+              required
+              [matAutocomplete]="companyAutocomplete"
+              (focus)="onAutocompleteFocus('visibleCompanies', 'companies')"
+              (keyup)="onAutocompleteSearch('visibleCompanies', 'companies', $event)"
+              (blur)="onAutocompleteBlur(selectedCompany, 'clearCompanyAndSubfields')"
+              placeholder="Select Company"
+            />
+            <mat-autocomplete
+              #companyAutocomplete="matAutocomplete"
+              (optionSelected)="onCompanyChange()"
+              [displayWith]="searchDisplayFn"
+              class="small-font-size-panel overflow-auto"
+            >
+              @for (company of visibleCompanies(); track locationManagementTrackByService.trackById($index, company)) {
+                <mat-option [value]="company">
+                  {{ company.label }}
+                </mat-option>
+              }
+            </mat-autocomplete>
+            @if (!!selectedCompany && !isCompanyDisabled()) {
+              <button matSuffix mat-icon-button aria-label="Clear" (click)="clearCompanyAndSubfields()">
+                <mat-icon class="close-icon">close</mat-icon>
+              </button>
+            }
+          </mat-form-field>
+          @if (configurationSelectionForm.controls.company.touched && configurationSelectionForm.controls.company.hasError('required')) {
+            <mat-error class="inline-error">
+              This field is required.
+            </mat-error>
+          }
+        </div>
+      </div>
+    }
+
+    @if (isOperationVisible()) {
+      <div class="d-flex align-items-baseline pb-3 pb-md-0">
+        <div class="col-3">Operation:</div>
+        <div class="w-100">
+          <mat-form-field
+            class="col w-100 font-size-12"
+            matTooltip="You must first choose a company"
+            [matTooltipDisabled]="isOperationTooltipDisabled()"
+            matTooltipPosition="right"
+          >
+            <input
+              matInput
+              formControlName="operation"
+              required
+              [matAutocomplete]="operationAutocomplete"
+              (focus)="onAutocompleteFocus('visibleOperations', 'operations')"
+              (keyup)="onAutocompleteSearch('visibleOperations', 'operations', $event)"
+              (blur)="onAutocompleteBlur(selectedOperation, 'clearOperationAndSubfields')"
+              placeholder="Select Operation"
+            />
+            <mat-autocomplete #operationAutocomplete="matAutocomplete" [displayWith]="searchDisplayFn" class="small-font-size-panel overflow-auto">
+              @for (operation of visibleOperations(); track locationManagementTrackByService.trackById($index, operation)) {
+                <mat-option [value]="operation">
+                  {{ operation.label }}
+                </mat-option>
+              }
+            </mat-autocomplete>
+            @if (!!selectedOperation && !isOperationDisabled()) {
+              <button matSuffix mat-icon-button aria-label="Clear" (click)="clearOperationAndSubfields()">
+                <mat-icon class="close-icon">close</mat-icon>
+              </button>
+            }
+          </mat-form-field>
+          @if (configurationSelectionForm.controls.operation.touched && configurationSelectionForm.controls.operation.hasError('required')) {
+            <mat-error class="inline-error">
+              This field is required.
+            </mat-error>
+          }
+        </div>
+      </div>
+    }
+
+    <div class="d-flex justify-content-end pt-3">
+      <div
+        matTooltip="Make sure all fields are completed"
+        matTooltipPosition="right"
+        [matTooltipDisabled]="configurationSelectionForm.valid"
+      >
+        <button mat-raised-button color="primary" [disabled]="isViewDisabled()" (click)="emitConfiguration()">
+          <fa-icon icon="eye" class="icon-size"> </fa-icon>
+          &nbsp; View Configuration
+        </button>
+      </div>
+    </div>
+  </form>
+</div>

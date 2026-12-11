@@ -1,0 +1,153 @@
+@import 'bootstrap/scss/functions';
+@import 'bootstrap/scss/variables';
+@import '../../../../assets/scss/dufry-variables';
+
+$font_family_1: 'Raleway', sans-serif;
+$font_family_2: $regular-font;
+
+/* ==========================================================================
+Header
+========================================================================== */
+
+.header {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    -webkit-box-shadow: inset 0 3px 5px 0 $dufry-rgba-f73;
+    -moz-box-shadow: inset 0 3px 5px 0 $dufry-rgba-f73;
+    box-shadow: inset 0 3px 5px 0 $dufry-rgba-f73;
+    background-color: $dufry-red;
+    min-height: 50px;
+
+    a.brand {
+        color: $white;
+        padding: 0 15px;
+        flex-wrap: nowrap;
+        order: 1;
+
+        &:hover {
+            text-decoration: none;
+        }
+
+        .logo {
+            height: 3em;
+
+            img {
+                display: block;
+                position: absolute;
+                height: inherit;
+            }
+        }
+
+        .header-title {
+            font-weight: 400;
+            margin: 0;
+            word-spacing: 1px;
+            letter-spacing: 1px;
+            vertical-align: middle;
+            font-size: 16px;
+            font-style: italic;
+        }
+    }
+
+    .info-container {
+        height: 100%;
+        color: $night-100;
+        display: flex;
+        order: 3;
+        flex-wrap: nowrap;
+        text-align: right;
+        margin-left: auto;
+
+        &.wrapped {
+            order: 2;
+        }
+
+        jhi-period-ticker {
+            margin-top: auto;
+            margin-bottom: auto;
+        }
+    }
+
+    .navigation-bar {
+        order: 2;
+
+        &.wrapped {
+            order: 3;
+        }
+
+        .menu-item {
+            display: flex;
+            width: auto;
+            float: left;
+
+            img {
+                height: 14px;
+            }
+        }
+
+        .mat-mdc-button {
+            height: 50px;
+            min-width: 100px;
+            color: $white;
+            text-transform: uppercase;
+            border-radius: 0;
+            padding: 0 10px;
+        }
+
+        .multi-op {
+            color: $white;
+            min-height: 50px;
+            margin-left: -5px;
+            line-height: 36px;
+             .mat-icon {
+              font-size: 24px;
+              padding-top: 0px !important;
+            }
+        }
+
+        .mat-mdc-button.active,
+        .multi-op.active {
+            background: $white;
+            color: $dufry-red-600;
+            border-radius: 0;
+            &:hover .mat-button-focus-overlay {
+                opacity: 0 !important;
+            }
+        }
+    }
+
+    .my-auto{
+        .mat-mdc-button:not(:disabled){
+            color: $white;
+        }
+    }
+}
+
+.notification-bubble {
+    width: 18px;
+    height: 18px;
+    background-color: $dufry-red-border-darker;
+    left: -16px;
+    top: -18px;
+    border: 2px solid $dufry-soft-peach;
+    border-radius: 100%;
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+.sign-out-btn .mat-icon {
+  font-size: 24px;
+  padding-top: 0px !important;
+  height: 24px;
+  width: 24px;
+}
+
+::ng-deep .mat-mdc-menu-panel {
+  max-height: 100%;
+}

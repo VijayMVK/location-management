@@ -1,0 +1,380 @@
+<form [formGroup]="classificationForm">
+	<av-fieldset title="Core classification">
+		<div class="classification-fields">
+			<div class="classification-fields__column">
+				<av-form-field
+					label="Site type"
+					avTooltip
+					tooltipType="black_night"
+					[tooltipText]="siteTypeTooltip"
+					[tooltipScrollable]="true"
+					tooltipPosition="top"
+					required
+				>
+					<av-single-select
+						formControlName="siteType"
+						[items]="siteTypeOptions()"
+						placeholder="Select a Site type"
+					></av-single-select>
+					<av-error>Site type is required.</av-error>
+				</av-form-field>
+
+				<av-form-field
+					label="Business Type"
+					avTooltip
+					tooltipType="black_night"
+					[tooltipText]="businessTypeTooltip"
+					[tooltipScrollable]="true"
+					tooltipPosition="top"
+					required
+				>
+					<av-single-select
+						formControlName="businessType"
+						[items]="businessTypeOptions()"
+						placeholder="Select a Business Type"
+					></av-single-select>
+					<av-error>Business Type is required.</av-error>
+				</av-form-field>
+
+				<av-form-field
+					label="Global Name"
+					avTooltip
+					tooltipType="black_night"
+					[tooltipText]="globalNameTooltip"
+					tooltipPosition="top"
+					required
+				>
+					<input
+						avInput
+						id="site-creation-global-name"
+						formControlName="globalName"
+						maxlength="33"
+						placeholder="Enter the Global Name"
+					/>
+					<av-error>
+						Global Name is required and must not exceed 33
+						characters.
+					</av-error>
+				</av-form-field>
+
+				<div
+					class="classification-field"
+					[class.classification-field--inactive]="
+						!isHybridApplicable()
+					"
+					avTooltip
+					tooltipType="black_night"
+					[tooltipText]="hybridFlagTooltip()"
+					tooltipPosition="top"
+				>
+					<av-checkbox
+						formControlName="hybridFlag"
+						label="Hybrid Flag"
+					></av-checkbox>
+				</div>
+
+				<div
+					avTooltip
+					tooltipType="black_night"
+					[tooltipText]="subContractorEquityTooltip"
+					tooltipPosition="top"
+				>
+					<av-checkbox
+						formControlName="subcontractorEquity"
+						label="Sub Contractor Equity"
+						[attr.aria-required]="'true'"
+					></av-checkbox>
+				</div>
+
+				<av-form-field
+					label="Profit Center Layer"
+					required
+					avTooltip
+					tooltipType="black_night"
+					[tooltipText]="profitCenterLayerTooltip"
+					tooltipPosition="top"
+				>
+					<av-single-select
+						formControlName="profitCenterLayer"
+						[items]="profitCenterLayerOptions()"
+						placeholder="Select a Profit Center Layer"
+					></av-single-select>
+					<av-error>Profit Center Layer is required.</av-error>
+				</av-form-field>
+			</div>
+
+			<div
+				class="classification-fields__column classification-fields__column--derived"
+			>
+				<div
+					class="classification-field"
+					[class.classification-field--inactive]="
+						!siteTypeLevel2Required()
+					"
+					avTooltip
+					[tooltipText]="siteTypeLevel2Tooltip()"
+					[disableTooltip]="!siteTypeLevel2Tooltip()"
+					tooltipType="black_night"
+					tooltipPosition="top"
+				>
+					<av-form-field
+						label="Site type Level 2"
+						[attr.required]="siteTypeLevel2Required() ? '' : null"
+					>
+						<av-single-select
+							formControlName="siteTypeLevel2"
+							[items]="siteTypeLevel2Options()"
+							placeholder="Select a Site type Level 2"
+						></av-single-select>
+						<av-error>Site type Level 2 is required.</av-error>
+					</av-form-field>
+				</div>
+
+				<div
+					class="classification-field"
+					[class.classification-field--inactive]="
+						!isBusinessTypeLevel2Required()
+					"
+					avTooltip
+					tooltipType="black_night"
+					[tooltipText]="businessTypeLevel2Tooltip()"
+					[disableTooltip]="!businessTypeLevel2Tooltip()"
+					tooltipPosition="top"
+				>
+					<av-form-field
+						label="Business Type Level 2"
+						[attr.required]="
+							isBusinessTypeLevel2Required() ? '' : null
+						"
+					>
+						<av-single-select
+							formControlName="businessTypeLevel2"
+							[items]="businessTypeLevel2Options()"
+							placeholder="Select a Business Type Level 2"
+						></av-single-select>
+					</av-form-field>
+				</div>
+
+				<div
+					class="classification-field"
+					[class.classification-field--inactive]="
+						!isSalesTypeRequired()
+					"
+					avTooltip
+					tooltipType="black_night"
+					[tooltipText]="salesTypeTooltip()"
+					[disableTooltip]="!salesTypeTooltip()"
+					tooltipPosition="top"
+				>
+					<av-form-field
+						label="Sales Type"
+						[attr.required]="isSalesTypeRequired() ? '' : null"
+					>
+						<av-single-select
+							formControlName="salesType"
+							[items]="salesTypeOptions()"
+							placeholder="Select a Sales Type"
+						></av-single-select>
+						<av-error>Sales Type is required.</av-error>
+					</av-form-field>
+				</div>
+
+				<div
+					class="classification-field"
+					[class.classification-field--inactive]="
+						!isHybridApplicable() || !hybridFlag()
+					"
+					avTooltip
+					tooltipType="black_night"
+					[tooltipText]="hybridTypeTooltip()"
+					tooltipPosition="top"
+				>
+					<av-form-field label="Hybrid Type">
+						<av-single-select
+							formControlName="hybridType"
+							[items]="hybridTypeOptions()"
+							placeholder="Select a Hybrid Type"
+						></av-single-select>
+					</av-form-field>
+				</div>
+
+				<div
+					class="classification-field"
+					[class.classification-field--inactive]="
+						!isFranchiseRequired()
+					"
+					avTooltip
+					tooltipType="black_night"
+					[tooltipText]="isFranchiseTooltip()"
+					tooltipPosition="top"
+				>
+					<av-checkbox
+						formControlName="isFranchise"
+						label="Franchise"
+						[attr.aria-required]="
+							isFranchiseRequired() ? 'true' : null
+						"
+					></av-checkbox>
+				</div>
+
+				<div
+					class="classification-field"
+					[class.classification-field--inactive]="
+						!isCostCenterCategoryRequired()
+					"
+					avTooltip
+					tooltipType="black_night"
+					[tooltipText]="costCenterCategoryTooltip()"
+					tooltipPosition="top"
+				>
+					<av-form-field
+						label="Cost Center Category"
+						[attr.required]="
+							isCostCenterCategoryRequired() ? '' : null
+						"
+					>
+						<av-single-select
+							formControlName="costCenterCategory"
+							[items]="costCenterCategoryOptions()"
+							placeholder="Select a Cost Center Category"
+						></av-single-select>
+						<av-error>Cost Center Category is required.</av-error>
+					</av-form-field>
+				</div>
+			</div>
+		</div>
+	</av-fieldset>
+
+	<av-fieldset title="Commercial and operational classification">
+		<div class="classification-fields">
+			<div class="classification-fields__column">
+				<av-form-field
+					label="Taxation Type"
+					avTooltip
+					tooltipType="black_night"
+					[tooltipText]="taxationTypeTooltip()"
+					tooltipPosition="top"
+					[class.classification-field--inactive]="
+						!isTaxationTypeRequired()
+					"
+					[attr.required]="isTaxationTypeRequired() ? '' : null"
+				>
+					<av-single-select
+						formControlName="taxationType"
+						[items]="taxationTypeOptions()"
+						placeholder="Select a Taxation Type"
+					></av-single-select>
+					<av-error>Taxation Type is required.</av-error>
+				</av-form-field>
+
+				<app-reference-site-table-select-field
+					[companyId]="company()!.id"
+					[savedReferenceSite]="referenceSite()"
+					(referenceSiteSelected)="onReferenceSiteSelected($event)"
+				></app-reference-site-table-select-field>
+			</div>
+
+			<div
+				class="classification-fields__column classification-fields__column--derived"
+			>
+				<div
+					class="classification-field"
+					[class.classification-field--inactive]="
+						!isChannelRequired()
+					"
+					avTooltip
+					tooltipType="black_night"
+					[tooltipText]="channelTooltip()"
+					[disableTooltip]="!channelTooltip()"
+					tooltipPosition="top"
+				>
+					<av-form-field
+						label="Channel"
+						[attr.required]="isChannelRequired() ? '' : null"
+					>
+						<av-single-select
+							formControlName="channel"
+							[items]="channelOptions()"
+							placeholder="Select a Channel"
+						></av-single-select>
+						<av-error>Channel is required.</av-error>
+					</av-form-field>
+				</div>
+
+				<div
+					class="classification-field"
+					[class.classification-field--inactive]="
+						isSupplyChainRegionInactive()
+					"
+					avTooltip
+					tooltipType="black_night"
+					[tooltipText]="supplyChainRegionTooltip()"
+					[disableTooltip]="!supplyChainRegionTooltip()"
+					tooltipPosition="top"
+				>
+					<av-form-field
+						label="Supply Chain Region"
+						[attr.required]="
+							isSupplyChainRegionRequired() ? '' : null
+						"
+					>
+						<av-single-select
+							formControlName="supplyChainRegion"
+							[items]="supplyChainRegionOptions()"
+							placeholder="Select a Supply Chain Region"
+						></av-single-select>
+						<av-error>Supply Chain Region is required.</av-error>
+					</av-form-field>
+				</div>
+
+				<div
+					class="classification-field"
+					[class.classification-field--inactive]="
+						isShopTypeInactive()
+					"
+					avTooltip
+					tooltipType="black_night"
+					[tooltipText]="shopTypeTooltip()"
+					[disableTooltip]="!shopTypeTooltip()"
+					tooltipPosition="top"
+				>
+					<av-form-field
+						label="Shop Type"
+						[attr.required]="true"
+					>
+						<av-single-select
+							formControlName="shopType"
+							[items]="shopTypeOptions()"
+							placeholder="Select a Shop Type"
+						></av-single-select>
+						<av-error>Shop Type is required.</av-error>
+					</av-form-field>
+				</div>
+
+				<div
+					class="classification-field"
+					[class.classification-field--inactive]="
+						!isShopGradeApplicable()
+					"
+					avTooltip
+					tooltipType="black_night"
+					[tooltipText]="shopGradeTooltip()"
+					[disableTooltip]="!shopGradeTooltip()"
+					tooltipPosition="top"
+				>
+					<av-form-field
+						label="Shop Grade"
+						[attr.required]="isShopGradeRequired() ? '' : null"
+					>
+						<av-single-select
+							formControlName="shopGrade"
+							[items]="shopGradeOptions()"
+							placeholder="Select a Shop Grade"
+						></av-single-select>
+						<av-error>Shop Grade is required.</av-error>
+					</av-form-field>
+				</div>
+			</div>
+		</div>
+	</av-fieldset>
+</form>

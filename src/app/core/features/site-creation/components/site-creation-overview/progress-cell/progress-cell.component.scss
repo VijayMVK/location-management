@@ -1,0 +1,41 @@
+.progress-cell {
+	display: flex;
+	align-items: center;
+	width: 100%;
+	min-width: 0;
+
+	.progress-cell-container {
+		display: flex;
+		flex-direction: row;
+		flex-wrap: nowrap;
+		align-items: center;
+		justify-content: flex-start;
+		gap: 0;
+		width: max-content;
+		min-width: 100%;
+	}
+
+	.progress-cell__step {
+		flex: 0 0 auto;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		box-sizing: border-box;
+		padding: 0 4px;
+		min-width: 0;
+	}
+
+	.progress-cell__connector {
+		flex: 0 0 12px;
+		width: 12px;
+		height: 1px;
+		background: var(--avl-color-night-100, #e8e8e8);
+	}
+
+	.lm-progress-tag {
+		display: flex;
+		flex-direction: row;
+		justify-content: center;
+		max-width: 100%;
+	}
+}

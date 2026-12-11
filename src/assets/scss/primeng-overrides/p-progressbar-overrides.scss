@@ -1,0 +1,19 @@
+@import '../dufry-variables';
+
+.p-progressbar {
+    &.success .p-progressbar-value {
+        background-color: $green-lime-600;
+    }
+
+    &.danger .p-progressbar-value {
+        background-color: $dufry-red;
+    }
+
+    &.warning .p-progressbar-value {
+        background-color: $orange-sun;
+    }
+
+    &.info .p-progressbar-value {
+        background-color: $blue-sky-500;
+    }
+}

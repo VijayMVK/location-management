@@ -1,0 +1,5 @@
+@if(selectionService?.selectedIds?.length) {
+<button class="icon-btn m-0" (click)="clearSelections()" [matTooltip]="CLEAR_ICON_TOOLTIP" matTooltipPosition="above">
+    <fa-icon icon="square-xmark"></fa-icon>
+</button>
+}

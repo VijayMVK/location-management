@@ -1,0 +1,11 @@
+<p-menu #menu [model]="items" [popup]="true"appendTo="body" styleClass="location-layout-menu"></p-menu>
+<div class="d-flex">
+  <span class="me-2">
+    <mat-icon class="cursor-pointer shop-link shop-link-icon" (click)="menu.toggle($event)"
+    (keydown)="($event.key === 'Enter' || $event.key === ' ') && menu.toggle($event)">link</mat-icon>
+  </span>
+  <div class="d-flex flex-column">
+    <b>{{locationDetails?.globalCode}}</b>
+    {{locationDetails?.globalName}}
+  </div>
+</div>

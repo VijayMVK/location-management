@@ -1,0 +1,129 @@
+<p-table class="impacted-locations-table" [value]="impactedLocations()" [frozenValue]="currentLocations()"
+    [scrollable]="true" scrollDirection="vertical" scrollHeight="350px"
+    [tableStyle]="{ width: '100%' }">
+    <ng-template pTemplate="header">
+        <tr class="header-row">
+            <th scope="col" class="include-cell no-ellipsis" pFrozenColumn>
+                <mat-checkbox
+                    [checked]="allImpactedIncluded()"
+                    [indeterminate]="someImpactedIncluded()"
+                    (change)="onIncludeAllImpactedChange($event.checked)"
+                    aria-label="Select all impacted locations">
+                </mat-checkbox>
+            </th>
+            <th scope="col" class="status-col" pFrozenColumn>Status</th>
+            <th scope="col" class="w-auto" pFrozenColumn>Global Store Code</th>
+            <th scope="col">Local Store Code</th>
+            <th scope="col">Location Description</th>
+            <th scope="col">Terminal</th>
+            <th scope="col">Group</th>
+            <th scope="col">Company</th>
+            <th scope="col">Current OG Scope</th>
+            <th scope="col">Current Adjustment Reason</th>
+            <th scope="col">New OG Scope</th>
+            <th scope="col">New Adjustment Reason</th>
+        </tr>
+    </ng-template>
+
+    <ng-template pTemplate="frozenbody" let-location>
+        <tr class="current-row">
+            <td class="include-cell" pFrozenColumn></td>
+            <td class="status-cell status-col current-status" pFrozenColumn>
+                <span matTooltip="Current" matTooltipPosition="above">Current</span>
+            </td>
+            <td class="emphasized-cell w-auto" pFrozenColumn>
+                <span [matTooltip]="location?.globalStoreCode" matTooltipPosition="above">{{
+                    location?.globalStoreCode }}</span>
+            </td>
+            <td class="emphasized-cell">
+                <span [matTooltip]="location?.localStoreCode" matTooltipPosition="above">{{
+                    location?.localStoreCode }}</span>
+            </td>
+            <td class="emphasized-cell">
+                <span [matTooltip]="location?.locationDescription" matTooltipPosition="above">{{
+                    location?.locationDescription }}</span>
+            </td>
+            <td class="emphasized-cell">
+                <span [matTooltip]="location?.terminal" matTooltipPosition="above">{{ location?.terminal }}</span>
+            </td>
+            <td class="emphasized-cell">
+                <span [matTooltip]="location?.group" matTooltipPosition="above">{{ location?.group }}</span>
+            </td>
+            <td class="emphasized-cell">
+                <span [matTooltip]="location?.company" matTooltipPosition="above">{{ location?.company }}</span>
+            </td>
+            <td class="emphasized-cell">
+                <span [matTooltip]="location?.ogScope | scope" matTooltipPosition="above">
+                    {{ location?.ogScope | scope }}
+                </span>
+            </td>
+            <td class="emphasized-cell">
+                <span [matTooltip]="location?.adjustmentReason" matTooltipPosition="above">{{
+                    location?.adjustmentReason }}</span>
+            </td>
+            <td class="emphasized-cell">
+                <span [matTooltip]="location?.newOgScope | scope" matTooltipPosition="above">
+                    {{ location?.newOgScope | scope }}
+                </span>
+            </td>
+            <td class="emphasized-cell">
+                <span [matTooltip]="location?.newAdjustmentReason" matTooltipPosition="above">{{
+                    location?.newAdjustmentReason }}</span>
+            </td>
+        </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-location>
+        <tr>
+            <td class="include-cell" pFrozenColumn>
+                <mat-checkbox
+                    [checked]="location.included"
+                    (change)="onIncludeLocationChange(location.locationId, $event.checked)"
+                    [attr.aria-label]="'Include ' + location.locationDescription">
+                </mat-checkbox>
+            </td>
+            <td class="status-cell impacted-status status-col" pFrozenColumn>
+                <span matTooltip="Impacted" matTooltipPosition="above">Impacted</span>
+            </td>
+            <td class="w-auto" pFrozenColumn>
+                <span [matTooltip]="location?.globalStoreCode" matTooltipPosition="above">{{
+                    location?.globalStoreCode }}</span>
+            </td>
+            <td>
+                <span [matTooltip]="location?.localStoreCode" matTooltipPosition="above">{{
+                    location?.localStoreCode }}</span>
+            </td>
+            <td>
+                <span [matTooltip]="location?.locationDescription" matTooltipPosition="above">{{
+                    location?.locationDescription }}</span>
+            </td>
+            <td>
+                <span [matTooltip]="location?.terminal" matTooltipPosition="above">{{ location?.terminal }}</span>
+            </td>
+            <td>
+                <span [matTooltip]="location?.group" matTooltipPosition="above">{{ location?.group }}</span>
+            </td>
+            <td>
+                <span [matTooltip]="location?.company" matTooltipPosition="above">{{ location?.company }}</span>
+            </td>
+            <td>
+                <span [matTooltip]="location?.ogScope | scope" matTooltipPosition="above">
+                    {{ location?.ogScope | scope }}
+                </span>
+            </td>
+            <td>
+                <span [matTooltip]="location?.adjustmentReason" matTooltipPosition="above">{{
+                    location?.adjustmentReason }}</span>
+            </td>
+            <td>
+                <span [matTooltip]="location?.newOgScope | scope" matTooltipPosition="above">
+                    {{ location?.newOgScope | scope }}
+                </span>
+            </td>
+            <td>
+                <span [matTooltip]="location?.newAdjustmentReason" matTooltipPosition="above">{{
+                    location?.newAdjustmentReason }}</span>
+            </td>
+        </tr>
+    </ng-template>
+</p-table>

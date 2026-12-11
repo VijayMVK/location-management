@@ -1,0 +1,73 @@
+.site-creation-timeline {
+	display: block;
+	align-self: start;
+	width: 100%;
+
+	.site-creation-timeline-panel {
+		min-height: 60vh;
+		padding: 2rem;
+		border: 1px solid var(--avl-color-black-alpha-14, rgba(0, 0, 0, 0.14));
+		border-radius: 4px;
+		background: var(--avl-color-black-alpha-5, rgba(0, 0, 0, 0.05));
+		box-sizing: border-box;
+
+		h3 {
+			margin: 0 0 1rem;
+			font-size: 1rem;
+			color: var(--avl-color-main-night, #1a1a1a);
+		}
+	}
+
+	.site-creation-timeline__wizard {
+		width: 100%;
+
+		// Override wizard pending/muted text (#25252540) so history entries stay readable.
+		.av-wizard-step .av-wizard-step__label {
+			color: var(--avl-color-main-night, #1a1a1a);
+			font-weight: 500;
+		}
+
+		.av-wizard-step .av-wizard-step__sub-label {
+			color: var(--avl-color-night-500, #666);
+		}
+
+		.av-wizard-step .av-wizard-step__header {
+			padding-bottom: 0.25rem;
+		}
+
+		.av-wizard-step .av-wizard-step__content {
+			padding-top: 0.25rem;
+			padding-bottom: 0.5rem;
+		}
+
+		.av-wizard-step .av-wizard-step__connector {
+			min-height: 2.5rem;
+		}
+
+		.av-wizard-step.site-creation-timeline__spacer-step {
+			display: none;
+		}
+
+		.av-wizard-step:has(+ .site-creation-timeline__spacer-step) .av-wizard-step__connector {
+			display: none;
+			min-height: 0;
+		}
+	}
+
+	.timeline-entry-detail {
+		margin: 0;
+		padding: 0.75rem 1rem;
+		color: var(--avl-color-main-night, #1a1a1a);
+	}
+
+	av-loader,
+	av-alert {
+		display: block;
+	}
+
+	@media (max-width: 900px) {
+		.site-creation-timeline-panel {
+			min-height: auto;
+		}
+	}
+}

@@ -1,0 +1,172 @@
+<div class="card widget-card font-size-14 pb-4">
+  <form #configurationForm="ngForm">
+    <div class="row">
+      <div class="col-12 col-md-4 pb-1 pb-md-0 pt-3 pt-md-0 pe-md-3 pe-2">
+        <div>Subregions:</div>
+        <div class="ng-select-alignment">
+          <ng-select
+            #ngSelect
+            class="pax-ng-select"
+            bindLabel="label"
+            multiple="true"
+            required="true"
+            placeholder="Select Subregions *"
+            [items]="subregions"
+            name="subregionInput"
+            #subregionInput="ngModel"
+            [(ngModel)]="selectedSubregions"
+            [closeOnSelect]="false"
+            [compareWith]="compareObjects"
+            appendTo="body"
+            [clearOnBackspace]="false"
+            [clearSearchOnAdd]="true"
+            (change)="onSubregionChange()"
+            >
+            <ng-template ng-header-tmp>
+              <div class="mat-option" (click)="selectDeselectAll('subregions')" (keydown)="($event.key === 'Enter' || $event.key === ' ') && selectDeselectAll('subregions')">
+                <mat-checkbox [checked]="allSubregionsAreSelected" class="fw-700 select-all-checkbox"> </mat-checkbox>
+                <span class="ps-2 fw-700">{{ allSubregionsAreSelected  ? 'Deselect All' : 'Select All' }}</span>
+              </div>
+            </ng-template>
+            <ng-template ng-option-tmp let-item="item">
+              <div class="mat-option"
+                (keydown)="checkAllSubregionSelected(item)"
+                (click)="checkAllSubregionSelected(item)">
+                <mat-checkbox [checked]="(item | paxCheck:selectedSubregions)"> </mat-checkbox>
+                <span class="ps-2">{{ item.label }}</span>
+              </div>
+            </ng-template>
+            <ng-template ng-multi-label-tmp let-items="items">
+              <div class="ng-value">
+                <span class="ng-value-label">{{
+                  items.length > 1 ? items.length + ' subregions selected' : items[0].label
+                }}</span>
+              </div>
+            </ng-template>
+          </ng-select>
+
+          @if (subregionInput.touched && subregionInput.invalid && subregionInput.errors.required) {
+            <mat-error class="inline-error">
+              This field is required.
+            </mat-error>
+          }
+        </div>
+      </div>
+
+      <div class="col-12 col-md-4 pb-1 pb-md-0 pt-3 pt-md-0 pe-md-3 pe-2">
+        <div>Countries:</div>
+        <div
+          class="ng-select-alignment"
+          matTooltip="You must first choose a subregion"
+          [matTooltipDisabled]="!!selectedSubregions  && !!selectedSubregions.length"
+          matTooltipPosition="above"
+          >
+          <ng-select
+            #ngSelect
+            class="pax-ng-select"
+            bindLabel="label"
+            multiple="true"
+            required="true"
+            [placeholder]="(!selectedSubregions?.length || countries?.length === 1) ? '' : 'Select Countries *'"
+            [items]="countries"
+            name="countryInput"
+            #countryInput="ngModel"
+            [(ngModel)]="selectedCountries"
+            [disabled]="(!selectedSubregions?.length || countries?.length === 1)"
+            [closeOnSelect]="false"
+            [compareWith]="compareObjects"
+            appendTo="body"
+            [clearOnBackspace]="false"
+            [clearSearchOnAdd]="true"
+            (change)="onCountryChange()"
+            >
+            <ng-template ng-header-tmp>
+              <div class="mat-option" (click)="selectDeselectAll('countries')" (keydown)="($event.key === 'Enter' || $event.key === ' ') && selectDeselectAll('countries')">
+                <mat-checkbox [checked]="allCountriesAreSelected" class="fw-700 select-all-checkbox"> </mat-checkbox>
+                <span class="ps-2 fw-700">{{ allCountriesAreSelected ? 'Deselect All' : 'Select All' }}</span>
+              </div>
+            </ng-template>
+            <ng-template ng-option-tmp let-item="item">
+              <div class="mat-option"
+                (keydown)="checkAllCountrySelected(item)"
+                (click)="checkAllCountrySelected(item)">
+                <mat-checkbox [checked]="(item | paxCheck:selectedCountries)"> </mat-checkbox>
+                <span class="ps-2">{{ item.label }}</span>
+              </div>
+            </ng-template>
+            <ng-template ng-multi-label-tmp let-items="items">
+              <div class="ng-value">
+                <span class="ng-value-label">{{
+                  items.length > 1 ? items.length + ' countries selected' : items[0].label
+                }}</span>
+              </div>
+            </ng-template>
+          </ng-select>
+
+          @if (countryInput.touched && countryInput.invalid && countryInput.errors.required) {
+            <mat-error class="inline-error">
+              This field is required.
+            </mat-error>
+          }
+        </div>
+      </div>
+      <div class="col-12 col-md-4 pb-1 pb-md-0 pt-3 pt-md-0 pe-md-3 pe-2">
+        <div>Companies:</div>
+        <div
+          class="ng-select-alignment"
+          matTooltip="You must first choose a country"
+          [matTooltipDisabled]="!!selectedCountries && !!selectedCountries.length"
+          matTooltipPosition="above"
+          >
+          <ng-select
+            #ngSelect
+            class="pax-ng-select"
+            bindLabel="label"
+            multiple="true"
+            required="true"
+            [placeholder]="(!selectedCountries?.length || companies?.length === 1) ? '' : 'Select Companies *'"
+            [items]="companies"
+            name="companyInput"
+            #companyInput="ngModel"
+            [(ngModel)]="selectedCompanies"
+            [disabled]="(!selectedCountries?.length || companies?.length === 1)"
+            [closeOnSelect]="false"
+            [compareWith]="compareObjects"
+            appendTo="body"
+            [clearOnBackspace]="false"
+            [clearSearchOnAdd]="true"
+            (change)="onCompanyChange()"
+            >
+            <ng-template ng-header-tmp>
+              <div class="mat-option" (click)="selectDeselectAll('companies')" (keydown)="($event.key === 'Enter' || $event.key === ' ') && selectDeselectAll('companies')">
+                <mat-checkbox [checked]="allCompaniesAreSelected" class="fw-700 select-all-checkbox"> </mat-checkbox>
+                <span class="ps-2 fw-700">{{ allCompaniesAreSelected ? 'Deselect All' : 'Select All' }}</span>
+              </div>
+            </ng-template>
+            <ng-template ng-option-tmp let-item="item">
+              <div class="mat-option"
+                (keydown)="checkAllCompanySelected(item)"
+                (click)="checkAllCompanySelected(item)">
+                <mat-checkbox [checked]="(item | paxCheck:selectedCompanies)"> </mat-checkbox>
+                <span class="ps-2">{{ item.label }}</span>
+              </div>
+            </ng-template>
+            <ng-template ng-multi-label-tmp let-items="items">
+              <div class="ng-value">
+                <span class="ng-value-label">{{
+                  items.length > 1 ? items.length + ' companies selected' : items[0].label
+                }}</span>
+              </div>
+            </ng-template>
+          </ng-select>
+
+          @if (companyInput.touched && companyInput.invalid && companyInput.errors.required) {
+            <mat-error class="inline-error">
+              This field is required.
+            </mat-error>
+          }
+        </div>
+      </div>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,113 @@
+<section class="site-creation-review-approve-form__panel" aria-labelledby="review-approve-heading">
+	<h3 id="review-approve-heading" class="site-creation-review-approve-form__title">
+		Review and Approve
+	</h3>
+
+	<form [formGroup]="form" class="site-creation-review-approve-form__form" (ngSubmit)="approve()">
+		<div class="site-creation-review-approve-form__columns">
+			<div class="site-creation-review-approve-form__col">
+				<av-form-field label="OPERATIONS GROUPING" required [clearIcon]="true">
+					<input
+						avInput
+						type="text"
+						aria-label="Operations Grouping"
+						formControlName="operationsGrouping"
+						[attr.maxlength]="100"
+						placeholder="Enter an Operations Grouping"
+					/>
+					<av-error>Operations Grouping is required.</av-error>
+				</av-form-field>
+
+				<av-form-field label="WSRL1" [clearIcon]="true">
+					<input
+						avInput
+						type="text"
+						aria-label="WSRL1"
+						formControlName="wsrl1"
+						[attr.maxlength]="100"
+						placeholder="Enter WSRL1"
+					/>
+				</av-form-field>
+
+				<av-form-field label="WSRL2" [clearIcon]="true">
+					<input
+						avInput
+						type="text"
+						aria-label="WSRL2"
+						formControlName="wsrl2"
+						[attr.maxlength]="100"
+						placeholder="Enter WSRL2"
+					/>
+				</av-form-field>
+
+				<div class="site-creation-review-approve-form__wsrl3-toggle">
+					<av-checkbox formControlName="hasWsrl3" label="WSRL3"></av-checkbox>
+				</div>
+			</div>
+
+			<div class="site-creation-review-approve-form__col site-creation-review-approve-form__col--right">
+				<av-form-field label="WSRL3" [disabled]="true">
+					<input
+						avInput
+						type="text"
+						aria-label="WSRL3"
+						formControlName="wsrl3"
+						placeholder="WSRL3"
+					/>
+				</av-form-field>
+
+				@if (wsrl3FieldsVisible()) {
+					<av-form-field label="WSRL3_1" required [clearIcon]="true">
+						<input
+							avInput
+							type="text"
+							aria-label="WSRL31"
+							formControlName="wsrl3Part1"
+							[attr.maxlength]="100"
+							placeholder="Enter WSRL3_1"
+						/>
+						<av-error>WSRL3_1 is required.</av-error>
+					</av-form-field>
+
+					<av-form-field label="WSRL3_2" [clearIcon]="true">
+						<input
+							avInput
+							type="text"
+							aria-label="WSRL32"
+							formControlName="wsrl3Part2"
+							[attr.maxlength]="100"
+							placeholder="Enter WSRL3_2"
+						/>
+					</av-form-field>
+
+					<av-form-field label="WSRL3_3" [clearIcon]="true">
+						<input
+							avInput
+							type="text"
+							aria-label="WSRL33"
+							formControlName="wsrl3Part3"
+							[attr.maxlength]="100"
+							placeholder="Enter WSRL3_3"
+						/>
+					</av-form-field>
+				}
+			</div>
+		</div>
+
+		<div class="site-creation-review-approve-form__actions">
+			<av-button
+				typeSeverity="tertiary"
+				label="Cancel"
+				[disabled]="submitInFlight()"
+				(keydown.enter)="cancel()"
+				(click)="cancel()"
+			></av-button>
+			<av-button
+				typeSeverity="primary"
+				label="Approve"
+				type="submit"
+				[disabled]="!formValid() || submitInFlight()"
+			></av-button>
+		</div>
+	</form>
+</section>

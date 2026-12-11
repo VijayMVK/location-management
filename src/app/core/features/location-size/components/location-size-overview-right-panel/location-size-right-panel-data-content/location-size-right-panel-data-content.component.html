@@ -1,0 +1,92 @@
+@if (!!locationSqmData) {
+  <div>
+    <div class="pb-1 fw-700 red-underline">
+      Total Location Size:&nbsp;
+      {{ locationSqmData?.totalSqm || 0 | number: '1.2-2' }}
+      <span [innerHTML]="'m<sup>2</sup>' | unitSymbol: unitOfMeasure"></span>
+    </div>
+    @if (locationSqmData | isTradingOrNonTradingArea) {
+      <div>
+        <div class="pb-1 pt-2 ms-4 fw-700 yellow-underline">
+          Total Front Of House (FoH):&nbsp;
+          {{ locationSqmData?.totalFrontOfHouseSqm || 0 | number: '1.2-2' }}
+          <span [innerHTML]="'m<sup>2</sup>' | unitSymbol: unitOfMeasure"></span>
+        </div>
+        <div class="pb-1 pt-2 ms-5 fw-700 grey-underline">
+          Total Category:&nbsp;
+          {{ locationSqmData?.totalCategorySpace || 0 | number: '1.2-2' }}
+          <span [innerHTML]="'m<sup>2</sup>' | unitSymbol: unitOfMeasure"></span>
+        </div>
+        <div class="row">
+          @for (category of locationSqmData?.locationSqmCategories; track locationManagementTrackByService.trackByLocationSqmCategory($index, category)) {
+            <div
+              class="col-sm-12 col-md-12 col-lg-12 col-xl-6 d-flex font-size-14"
+              >
+              <div class="col-sm-6 col-md-6 col-lg-6 col-xl-9 text-end fw-500" [ngStyle]="{ color: category | getColor: 'locationSqmCategories' }">
+                {{ category?.category?.label }}:
+              </div>
+              &nbsp;&nbsp;
+              <div class="col-sm-6 col-md-6 col-lg-6 col-xl-3 fw-700">
+                {{ category?.displayedArea ?? category?.area ?? 0 | number: '1.2-2' }}
+                <span [innerHTML]="'m<sup>2</sup>' | unitSymbol: unitOfMeasure"></span>
+              </div>
+            </div>
+          }
+        </div>
+        <div class="pb-1 pt-2 ms-5 fw-700 green-underline">
+          Total Other Front of House (FoH):&nbsp;
+          {{ locationSqmData?.totalOtherSqm || 0 | number: '1.2-2' }}
+          <span [innerHTML]="'m<sup>2</sup>' | unitSymbol: unitOfMeasure"></span>
+        </div>
+        <div class="row">
+          @for (otherFohField of locationSizeOtherFohFields; track locationManagementTrackByService.trackByField($index, otherFohField)) {
+            <div
+              class="col-sm-12 col-md-12 col-lg-12 col-xl-6 d-flex font-size-14"
+              >
+              <div class="col-sm-6 col-md-6 col-lg-6 col-xl-9 text-end fw-500" [ngStyle]="{ color: otherFohField | getColor: 'otherFohSqm' }">
+                {{ otherFohField.fieldLabel }}:
+              </div>
+              &nbsp;&nbsp;
+              <div class="col-sm-6 col-md-6 col-lg-6 col-xl-3 fw-700">
+                {{ (locationSqmData?.otherFohSqm)?.[otherFohField.displayedField] ?? (locationSqmData?.otherFohSqm)?.[otherFohField.field] ?? 0 | number: '1.2-2' }}
+                <span [innerHTML]="'m<sup>2</sup>' | unitSymbol: unitOfMeasure"></span>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    }
+    <div class="row">
+      <div class="col-xl-6">
+        <div class="pb-1 pt-2 ms-4 fw-700 yellow-underline">
+          Total Back Of House (BoH):&nbsp;
+          {{ locationSqmData?.totalBackOfHouseSqm || 0 | number: '1.2-2' }}
+          <span [innerHTML]="'m<sup>2</sup>' | unitSymbol: unitOfMeasure"></span>
+        </div>
+        <div class="row">
+          @for (bohField of locationSizeBohFields; track locationManagementTrackByService.trackByField($index, bohField)) {
+            <div
+              class="col-sm-12 col-md-12 col-lg-12 d-flex font-size-14"
+              >
+              <div class="col-sm-6 col-md-6 col-lg-6 col-xl-9 text-end fw-500" [ngStyle]="{ color: bohField | getColor: 'bohSqm' }">
+                {{ bohField?.fieldLabel }}:
+              </div>
+              &nbsp;&nbsp;
+              <div class="col-sm-6 col-md-6 col-lg-6 col-xl-3 fw-700">
+                {{ (locationSqmData?.bohSqm)?.[bohField.displayedField] ?? (locationSqmData?.bohSqm)?.[bohField.field] ?? 0 | number: '1.2-2' }}
+                <span [innerHTML]="'m<sup>2</sup>' | unitSymbol: unitOfMeasure"></span>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+      <div class="col-xl-6">
+        <jhi-location-size-overview-unmapped-space-view
+          [unmappedSpaceFields]="locationSizeUnmappedSpaceFields"
+          [locationSqmData]="locationSqmData"
+          [unitOfMeasure]="unitOfMeasure"
+        ></jhi-location-size-overview-unmapped-space-view>
+      </div>
+    </div>
+  </div>
+}

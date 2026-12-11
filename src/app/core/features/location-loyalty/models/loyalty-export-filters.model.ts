@@ -1,0 +1,31 @@
+export interface ILoyaltyExportFilters {
+    loyaltyParticipation?: string[];
+    locationStatus?: string[];
+    globalCode?: string;
+    storeName?: string;
+    localCode?: string;
+    brandType?: string[];
+    country?: string;
+    locationType?: string[];
+    transitLocationCode?: string;
+    transitLocationName?: string;
+    terminalCode?: string;
+    terminalType?: string;
+    concourse?: string;
+    gate?: string;
+    security?: string;
+    serviceType?: string[];
+    cuisineType?: string[];
+    dietaryType?: string[];
+    gps?: string;
+    menuUrl?: string;
+    openTableId?: string;
+    googleMaps?: string;
+    appleMaps?: string;
+    preOrder?: boolean;
+    preorderUrl?: string;
+    insertDateFrom?: Date;
+    insertDateTo?: Date;
+    activeStatus?: string[];
+    sort?: string[];
+}

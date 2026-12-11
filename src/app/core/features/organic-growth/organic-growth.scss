@@ -1,0 +1,48 @@
+@forward 'app/location-management.scss';
+@use 'app/location-management.scss' as *;
+
+.og-header {
+    background: $dufry-desert-storm;
+    border-bottom: 2px solid $dufry-green-white;
+}
+
+:host {
+    ::ng-deep {
+        .mat-form-field-appearance-outline {
+            &.mat-focused {
+                .mat-form-field-outline-thick {
+                    color: $avolta-night;
+                }
+            }
+        }
+    }
+}
+
+.period-dropdown-width {
+    width: 470px;
+}
+
+::ng-deep .og-tooltip {
+    max-width: max-content;
+}
+
+.review-icon {
+    font-size: 20px;
+    color: $night-500;
+}
+
+.review-icon:hover {
+    color: $dufry-red;
+}
+
+.mat-mdc-button {
+    z-index: 0;
+    &.active-btn {
+        background-color: $green-lime-500;
+        color: $white;
+    }
+    &.inactive-btn {
+        background-color: $dufry-red;
+        color: $white;
+    }
+}

@@ -1,0 +1,166 @@
+import { UserOptions } from 'app/shared/models/user-selection.model';
+import { USER_ROLE_TYPES } from 'app/shared/constants/user-types.constants';
+
+const LOCATION_SUPERVISOR_ROLE_OPTION: UserOptions = {
+	value: USER_ROLE_TYPES.LOCATION_SUPERVISOR,
+	label: 'Location Supervisor',
+};
+
+export const LOCATION_MANAGER_ROLE_OPTION: UserOptions = {
+	value: USER_ROLE_TYPES.LOCATION_MANAGER,
+	label: 'Location Manager',
+};
+
+export const LOCATION_CONTRIBUTOR_ROLE_OPTION: UserOptions = {
+	value: USER_ROLE_TYPES.LOCATION_CONTRIBUTOR,
+	label: 'Location Contributor',
+};
+
+export const LOCATION_GUEST_ROLE_OPTION: UserOptions = {
+	value: USER_ROLE_TYPES.LOCATION_GUEST,
+	label: 'Location Guest',
+};
+
+const CONFIGURATION_ROLE_OPTION: UserOptions = {
+	value: USER_ROLE_TYPES.LM_CONFIGURATION,
+	label: 'Location Configuration',
+};
+
+const CONFIGURATION_GUEST_ROLE_OPTION: UserOptions = {
+	value: USER_ROLE_TYPES.LM_CONFIGURATION_GUEST,
+	label: 'Location Configuration Guest',
+};
+
+export const CONFIGURATION_PERMISSION_PRIORITY: UserOptions[] = [
+	LOCATION_SUPERVISOR_ROLE_OPTION,
+	CONFIGURATION_ROLE_OPTION,
+	CONFIGURATION_GUEST_ROLE_OPTION,
+];
+
+const COMPANY_SUPERVISOR_ROLE_OPTION: UserOptions = {
+	value: USER_ROLE_TYPES.LM_COMPANY_SUPERVISOR,
+	label: 'Company Supervisor',
+};
+
+const COMPANY_CONTRIBUTOR_ROLE_OPTION: UserOptions = {
+	value: USER_ROLE_TYPES.LM_COMPANY_CONTRIBUTOR,
+	label: 'Company Contributor',
+};
+
+const COMPANY_GUEST_ROLE_OPTION: UserOptions = {
+	value: USER_ROLE_TYPES.COMPANY_GUEST,
+	label: 'Company Guest',
+};
+
+export const LOCATION_SIZE_MANAGER_ROLE_OPTION: UserOptions = {
+	value: USER_ROLE_TYPES.LOCATION_SIZE_MANAGER,
+	label: 'Location Size Manager',
+};
+
+const LOCATION_SIZE_GUEST_ROLE_OPTION: UserOptions = {
+	value: USER_ROLE_TYPES.LOCATION_SIZE_GUEST,
+	label: 'Location Size Guest',
+};
+
+export const COMPANY_PERMISSION_PRIORITY: UserOptions[] = [
+	COMPANY_SUPERVISOR_ROLE_OPTION,
+	COMPANY_CONTRIBUTOR_ROLE_OPTION,
+	COMPANY_GUEST_ROLE_OPTION,
+	LOCATION_SIZE_MANAGER_ROLE_OPTION,
+];
+
+export const LOCATION_SIZE_PERMISSION_PRIORITY: UserOptions[] = [
+	LOCATION_SIZE_MANAGER_ROLE_OPTION,
+	LOCATION_SIZE_GUEST_ROLE_OPTION,
+];
+
+export const LOCATION_MANAGEMENT_PERMISSION_PRIORITY: UserOptions[] = [
+	LOCATION_SUPERVISOR_ROLE_OPTION,
+	LOCATION_MANAGER_ROLE_OPTION,
+	LOCATION_CONTRIBUTOR_ROLE_OPTION,
+	LOCATION_GUEST_ROLE_OPTION,
+	LOCATION_SIZE_MANAGER_ROLE_OPTION,
+];
+
+const LOCATION_LOYALTY_CONTRIBUTOR_ROLE_OPTION: UserOptions = {
+	value: USER_ROLE_TYPES.LM_LOYALTY,
+	label: 'Location Digital Contributor',
+};
+
+export const LOCATION_LOYALTY_PERMISSION_PRIORITY: UserOptions[] = [LOCATION_LOYALTY_CONTRIBUTOR_ROLE_OPTION];
+
+export const LOCATION_LAYOUT_MANAGER_ROLE_OPTION: UserOptions = {
+	value: USER_ROLE_TYPES.LOCATION_MEDIA_MANAGER,
+	label: 'Location Media Manager',
+};
+
+export const LOCATION_LAYOUT_CONTRIBUTOR_ROLE_OPTION: UserOptions = {
+	value: USER_ROLE_TYPES.LOCATION_MEDIA_CONTRIBUTOR,
+	label: 'Location Media Contributor',
+};
+
+export const LOCATION_LAYOUT_GUEST_ROLE_OPTION: UserOptions = {
+	value: USER_ROLE_TYPES.LOCATION_MEDIA_GUEST,
+	label: 'Location Media Guest',
+};
+
+export const LOCATION_LAYOUT_PERMISSION_PRIORITY: UserOptions[] = [
+	LOCATION_LAYOUT_MANAGER_ROLE_OPTION,
+	LOCATION_LAYOUT_CONTRIBUTOR_ROLE_OPTION,
+	LOCATION_LAYOUT_GUEST_ROLE_OPTION,
+];
+
+export const SELF_SERVICE_REPORTING_ROLE_OPTION: UserOptions = {
+	value: USER_ROLE_TYPES.LM_REPORTING,
+	label: 'Location Reporting',
+};
+
+export const SELF_SERVICE_PERMISSION_PRIORITY: UserOptions[] = [SELF_SERVICE_REPORTING_ROLE_OPTION];
+
+export const PAX_SUPERVISOR_ROLE_OPTION: UserOptions = {
+	value: USER_ROLE_TYPES.PAX_SUPERVISOR,
+	label: 'Pax Supervisor',
+};
+
+export const PAX_CONTRIBUTOR_ROLE_OPTION: UserOptions = {
+	value: USER_ROLE_TYPES.PAX_CONTRIBUTOR,
+	label: 'PAX Contributor',
+};
+
+export const PAX_MANAGER_ROLE_OPTION: UserOptions = {
+	value: USER_ROLE_TYPES.PAX_MANAGER,
+	label: 'PAX Manager',
+};
+
+export const PAX_PERMISSION_PRIORITY: UserOptions[] = [
+	PAX_SUPERVISOR_ROLE_OPTION,
+	PAX_CONTRIBUTOR_ROLE_OPTION,
+	PAX_MANAGER_ROLE_OPTION,
+];
+
+export const ORGANIC_GROWTH_SUPERVISOR_ROLE_OPTION: UserOptions = {
+	value: USER_ROLE_TYPES.ORGANIC_GROWTH_SUPERVISOR,
+	label: 'Organic Growth Supervisor',
+};
+
+export const ORGANIC_GROWTH_CONTRIBUTOR_ROLE_OPTION: UserOptions = {
+	value: USER_ROLE_TYPES.ORGANIC_GROWTH_CONTRIBUTOR,
+	label: 'Organic Growth Contributor',
+};
+
+export const ORGANIC_GROWTH_GUEST_ROLE_OPTION: UserOptions = {
+	value: USER_ROLE_TYPES.ORGANIC_GROWTH_GUEST,
+	label: 'Organic Growth Guest',
+};
+
+export const ORGANIC_GROWTH_PERMISSION_PRIORITY: UserOptions[] = [
+	ORGANIC_GROWTH_SUPERVISOR_ROLE_OPTION,
+	ORGANIC_GROWTH_CONTRIBUTOR_ROLE_OPTION,
+	ORGANIC_GROWTH_GUEST_ROLE_OPTION,
+];
+
+export const SITE_CREATION_PERMISSION_PRIORITY: UserOptions[] = [
+	LOCATION_SUPERVISOR_ROLE_OPTION,
+	LOCATION_MANAGER_ROLE_OPTION,
+	LOCATION_CONTRIBUTOR_ROLE_OPTION,
+];

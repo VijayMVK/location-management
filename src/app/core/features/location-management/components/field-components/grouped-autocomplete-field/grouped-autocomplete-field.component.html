@@ -1,0 +1,69 @@
+<mat-form-field class="w-100">
+	<input
+		id="autocomplete_{{ field().formControlName }}"
+		matInput
+		jhiLMPreventUnwantedKeys
+		[placeholder]="field() | placeholder"
+		[matAutocomplete]="generalAutocomplete"
+		[formControl]="fc"
+		(focus)="onAutocompleteSearch(field(), $event)"
+		(keyup)="onAutocompleteSearch(field(), $event)"
+		(blur)="onAutocompleteBlur(field(), $event, fc.value)"
+	/>
+	<mat-autocomplete
+		#generalAutocomplete="matAutocomplete"
+		(optionSelected)="onAutocompleteSelected(field(), $event.option)"
+		[displayWith]="locationFormService.searchDisplayFn"
+		class="autocomplete-field"
+	>
+		<div>
+			<div>
+				@for (
+					group of locationManagementFormDataService.autocompleteOptions;
+					track locationManagementTrackByService.trackByGroupLetter(
+						i,
+						group
+					);
+					let i = $index
+				) {
+					<mat-optgroup [label]="group.groupLetter">
+						@for (
+							option of group.options;
+							track locationManagementTrackByService.trackByVariousProperties(
+								k,
+								option
+							);
+							let k = $index
+						) {
+							<mat-option
+								[value]="option"
+								(mousedown)="$event.preventDefault()"
+							>
+								{{
+									option && field().labelToDisplay
+										? option[field().labelToDisplay!]
+										: option
+								}}
+							</mat-option>
+						}
+					</mat-optgroup>
+				}
+			</div>
+		</div>
+	</mat-autocomplete>
+
+	@if (shouldDisplayClose(field())) {
+		<button
+			matSuffix
+			mat-icon-button
+			aria-label="Clear"
+			(click)="
+				onClearField(field(), $event);
+				$event.preventDefault();
+				$event.stopPropagation()
+			"
+		>
+			<mat-icon class="close-icon">close</mat-icon>
+		</button>
+	}
+</mat-form-field>

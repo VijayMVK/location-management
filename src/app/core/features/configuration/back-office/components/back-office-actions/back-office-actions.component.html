@@ -1,0 +1,22 @@
+<button *appConfigurationHiddenForRoles="[LM_CONFIGURATION_GUEST]"
+    mat-raised-button
+    color="primary"
+    matTooltip="Add New BackOffice"
+    matTooltipPosition="above"
+    [routerLink]="['new']"
+    class="me-2 icon-button"
+>
+    <fa-icon icon="plus" class="icon-size"> </fa-icon>
+</button>
+
+<button
+    matTooltip="Download Excel"
+    matTooltipPosition="above"
+    (click)="exportExcel()"
+    mat-raised-button
+    [disabled]="!gridHasRows"
+    color="primary"
+    class="me-2 icon-button"
+>
+    <fa-icon icon="download" class="icon-size"></fa-icon>
+</button>

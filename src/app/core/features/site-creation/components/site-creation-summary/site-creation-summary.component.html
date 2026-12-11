@@ -1,0 +1,97 @@
+<div class="site-creation-summary__shell">
+	<header class="site-creation-summary__header">
+		<div class="site-creation-summary__header-text">
+			<h3 class="site-creation-summary__title">{{ title() }}</h3>
+			@if (subtitle()) {
+				<p class="site-creation-summary__subtitle">{{ subtitle() }}</p>
+			}
+		</div>
+	</header>
+
+	@if (metaFields().length) {
+		<section
+			class="site-creation-summary__meta"
+			aria-label="Request identity"
+		>
+			@for (field of metaFields(); track field.label) {
+				<div class="site-creation-summary__meta-item">
+					<span class="site-creation-summary__meta-label">
+						{{ field.label }}
+					</span>
+					<span class="site-creation-summary__meta-value">
+						{{ field.value }}
+					</span>
+				</div>
+			}
+		</section>
+	}
+
+	<div class="site-creation-summary__body">
+		@for (column of columns(); track $index) {
+			<div class="site-creation-summary__column">
+				@for (section of column; track section.id) {
+					<av-fieldset class="summary-fieldset">
+						<div
+							av-fieldset-header
+							class="summary-fieldset__header"
+						>
+							<span
+								class="summary-fieldset__icon"
+								aria-hidden="true"
+							>
+								<av-icon
+									[icon]="section.icon"
+									size="m"
+									color="var(--avl-color-main-night)"
+								></av-icon>
+							</span>
+							<span class="summary-fieldset__title">
+								{{ section.title }}
+							</span>
+							@if (section.statusTag; as statusTag) {
+								<span class="summary-fieldset__status">
+									<app-progress-tag [data]="statusTag" />
+								</span>
+							}
+						</div>
+
+						@if (section.showActions) {
+							<div av-fieldset-actionbar>
+								<av-button
+									typeSeverity="secondary"
+									label="Edit"
+									[attr.aria-label]="'Edit ' + section.title"
+									(click)="onEditStep(section.editStep!)"
+								></av-button>
+							</div>
+						}
+
+						@if (section.rows.length > 0) {
+							<dl class="summary-fieldset__grid">
+								@for (row of section.rows; track row.label) {
+									<div class="summary-fieldset__item">
+										<dt>{{ row.label }}</dt>
+										<dd
+											[class.summary-fieldset__value--empty]="
+												row.value === 'Not provided'
+											"
+											[class.summary-fieldset__value--pending]="
+												row.value.startsWith('Pending')
+											"
+										>
+											{{ row.value }}
+										</dd>
+									</div>
+								}
+							</dl>
+						} @else {
+							<p class="summary-fieldset__empty">
+								{{ section.emptyMessage }}
+							</p>
+						}
+					</av-fieldset>
+				}
+			</div>
+		}
+	</div>
+</div>

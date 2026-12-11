@@ -1,0 +1,106 @@
+<av-modal-content>
+	<form
+		class="site-creation-admin-form"
+		[formGroup]="form"
+		(ngSubmit)="submit()"
+	>
+		@if (saveError(); as message) {
+			<av-alert
+				severity="negative"
+				icon="error"
+				[closable]="false"
+			>
+				{{ message }}
+			</av-alert>
+		}
+
+		<av-fieldset title="Rule">
+			<div class="site-creation-admin-form__fields">
+				<av-form-field
+					label="Target Field"
+					variant="solid"
+					required
+				>
+					<av-single-select
+						formControlName="targetFieldKey"
+						[items]="targetOptions"
+						[search]="true"
+						placeholder="Select a field of this step"
+					></av-single-select>
+					<av-error>{{ targetError() }}</av-error>
+				</av-form-field>
+
+				<av-form-field
+					label="Rule Type"
+					variant="solid"
+					required
+				>
+					<av-single-select
+						formControlName="ruleType"
+						[items]="ruleTypeOptions()"
+						placeholder="Select a rule type"
+					></av-single-select>
+					@if (ruleDescription()) {
+						<av-hint>{{ ruleDescription() }}</av-hint>
+					}
+					<av-error>{{ ruleTypeError() }}</av-error>
+				</av-form-field>
+
+				<av-form-field
+					label="Expression"
+					variant="solid"
+					required
+				>
+					<textarea
+						avTextarea
+						rows="4"
+						formControlName="expression"
+						aria-label="Expression"
+						class="site-creation-admin-mono"
+						[maxlength]="expressionMaxLength"
+						placeholder="#values['hybrid_flag'] == 'true'"
+					></textarea>
+					<av-hint>{{ expressionHint }}</av-hint>
+					<av-error>{{ expressionError() }}</av-error>
+				</av-form-field>
+
+				@if (showsMessage()) {
+					<av-form-field
+						label="Message"
+						variant="solid"
+						[attr.required]="messageRequired() ? '' : null"
+					>
+						<input
+							avInput
+							formControlName="message"
+							aria-label="Message"
+							[maxlength]="messageMaxLength"
+							placeholder="Shown to the user"
+						/>
+						@if (!messageRequired()) {
+							<av-hint>Shown when the rule fails; a generic text is used if empty.</av-hint>
+						}
+						<av-error>{{ messageError() }}</av-error>
+					</av-form-field>
+				}
+			</div>
+		</av-fieldset>
+	</form>
+</av-modal-content>
+
+<av-modal-footer>
+	<div class="site-creation-admin-dialog__actions">
+		<av-button
+			typeSeverity="secondary"
+			label="Cancel"
+			(keydown.enter)="cancel()"
+			(click)="cancel()"
+		></av-button>
+		<av-button
+			[label]="isEdit ? 'Save' : 'Add Rule'"
+			[disabled]="saving()"
+			(keydown.enter)="submit()"
+			(click)="submit()"
+		></av-button>
+	</div>
+</av-modal-footer>

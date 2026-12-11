@@ -1,0 +1,25 @@
+<h1 mat-dialog-title class="mb-0 pt-0">
+  Save Changes Confirmation
+</h1>
+
+<mat-dialog-content class="d-flex flex-column">
+  <span> Your changes have been updated.</span>
+
+  @if (isFormValid) {
+    <span>
+      To finalize the update, please click <b>'{{action}}'</b> in addition to <b>'Save'</b>.
+    </span>
+  }
+
+  <span>Do you want to continue with the update?</span>
+</mat-dialog-content>
+
+<mat-dialog-actions class="p-3 justify-content-end pb-0">
+  <button mat-stroked-button color="warn" [mat-dialog-close]="false">
+    <fa-icon icon="ban"></fa-icon>&nbsp;<span>No</span>
+  </button>
+
+  <button mat-button color="primary" [mat-dialog-close]="true">
+    <fa-icon icon="check"></fa-icon>&nbsp;<span>Yes</span>
+  </button>
+</mat-dialog-actions>

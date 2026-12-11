@@ -1,0 +1,6 @@
+.notifications-overlay-panel {
+    &.p-overlaypanel:after,
+    &.p-overlaypanel:before {
+        left: calc(var(--overlayArrowLeft, 0) + 2rem);
+    }
+}

@@ -1,0 +1,29 @@
+<mat-form-field class="w-100">
+	<input
+		id="date_{{ field()?.formControlName }}"
+		matInput
+		readonly
+		type="text"
+		name="{{ field()?.field }}"
+		[matDatepicker]="picker"
+		(click)="picker.open()"
+		[formControl]="fc"
+		[matDatepickerFilter]="matDatepickerFilter"
+		(dateChange)="onDateChange(field(), $event)"
+	/>
+	<mat-datepicker-toggle
+		matSuffix
+		[for]="picker"
+	></mat-datepicker-toggle>
+	@if (isDisabled()) {
+		<button
+			matSuffix
+			mat-icon-button
+			aria-label="Clear"
+			(click)="onClearField(field()); $event.stopPropagation()"
+		>
+			<mat-icon class="close-icon">close</mat-icon>
+		</button>
+	}
+	<mat-datepicker #picker></mat-datepicker>
+</mat-form-field>

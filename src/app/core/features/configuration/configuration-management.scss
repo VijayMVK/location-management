@@ -1,0 +1,56 @@
+@import 'app/location-management.scss';
+
+p {
+    font-size: 14px;
+}
+
+
+.mat-mdc-form-field {
+  font-size: 14px;
+
+  &.font-size-12 .mat-mdc-input-element {
+    font-size: 12px !important;
+  }
+}
+
+.small-button.mat-mdc-raised-button {
+    padding: 0.25rem 0.5rem !important;
+    line-height: 0.5 !important;
+}
+
+
+.hyphen {
+  padding: 10px 10px 0px 10px;
+  position: relative;
+}
+
+hr.hyphen {
+  border-top: 1px solid red;
+  position: absolute;
+  top: 20px;
+}
+
+.edit-input {
+
+  button.small-button {
+    height: 24px;
+  }
+}
+
+::ng-deep .mat-mdc-autocomplete-panel.overflow-auto {
+  overflow: auto !important;
+}
+
+::ng-deep .operations-included-in-pax-radio {
+  .mat-mdc-radio-button {
+    .mdc-radio {
+      padding: 0;
+      padding-left: 0;
+    }
+
+    .mat-mdc-radio-touch-target {
+      height: 44px;
+      width: 44px;
+    }
+  }
+} 

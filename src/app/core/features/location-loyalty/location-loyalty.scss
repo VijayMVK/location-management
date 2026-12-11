@@ -1,0 +1,49 @@
+@import 'app/location-management.scss';
+
+.label {
+    min-width: 215px;
+    display: inline-block;
+}
+
+.main-container {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 358px);
+}
+
+.view-main-container {
+    display: flex;
+    flex-direction: column;
+    max-height: 545px;
+}
+
+.scroll-container {
+    flex-grow: 1;
+    max-height: calc(100vh - 60px);
+    overflow-y: auto;
+}
+
+.p-scrollpanel-content {
+    min-height: 100%;
+}
+
+.mat-expansion-panel-body {
+    overflow: hidden;
+}
+
+.float-right {
+    float: right;
+}
+
+.form-control:focus {
+    border-color: inherit;
+    box-shadow: inherit;
+}
+
+.selected-row {
+    font-weight: bold;
+}
+
+.thin-grey-underline {
+    border-bottom: 1px solid $dufry-grey;
+}

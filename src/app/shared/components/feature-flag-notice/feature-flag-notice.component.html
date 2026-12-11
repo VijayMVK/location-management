@@ -1,0 +1,24 @@
+@if (!isHidden()) {
+	<div
+		class="feature-flag-notice"
+		[matTooltip]="tooltip()"
+		matTooltipPosition="left"
+	>
+		@if (loading()) {
+			<i class="pi pi-spin pi-spinner"></i>
+		} @else {
+			@if (hasError()) {
+				<button
+					mat-button
+					color="warn"
+					aria-label="Reload page after feature flags failed to load"
+					(click)="loadFeatureFlags()"
+				>
+					<i class="pi pi-flag color-red"></i>
+				</button>
+			} @else {
+				<i class="pi pi-flag"></i>
+			}
+		}
+	</div>
+}

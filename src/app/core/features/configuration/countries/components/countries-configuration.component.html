@@ -1,0 +1,29 @@
+<div class="tight-container mx-3">
+    <jhi-feature-flag-notice [necessaryFeatureFlags]="[FEATURE_FLAG_COUNTRY_FLAGS_FEATURE]"></jhi-feature-flag-notice>
+    
+    <div class="row mt-2">
+        <div class="col-xl-6 order-xl-1 mt-2 align-self-end full-row-media">
+            <div class="row pb-2">
+                <div class="col-8 mb-3">
+                    <h4 class="red-border">
+                        Countries
+                    </h4>
+                </div>
+                <div class="col-5">
+                    <app-general-search class="mt-3" [tableParams]="LOCATION_SESSION_STORAGE.COUNTRY_TABLE_PARAMS"></app-general-search>
+                </div>
+                <div class="col-7 ps-2">
+                    <jhi-countries-actions> </jhi-countries-actions>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card widget-card me-2 mt-3">
+        <div class="row">
+            <div class="col-12">
+                <jhi-countries-table> </jhi-countries-table>
+            </div>
+        </div>
+    </div>
+</div>

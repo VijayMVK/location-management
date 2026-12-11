@@ -1,0 +1,179 @@
+@import 'mat-font-config.scss';
+
+:root {
+    --yellow-golden-300: #ffd645;
+    --dufry-red-600: #d12d46;
+}
+
+$table-font: 'Avolta-Saans-Regular', 'Noto Sans', sans-serif;
+$header-font: 'Avolta-Display-SemiBold', 'Noto Sans', sans-serif;
+$regular-font: 'Avolta-Saans-Regular', 'Noto Sans', sans-serif;
+$h4-font: 'Avolta-Saans-Medium', 'Noto Sans', sans-serif;
+
+/* Avolta Color palette new colors: */
+$avolta-night: #373737;
+$green-lime: #c5f85a;
+$blue-sky: #25b2e3;
+$yellow-golden: #ffe468;
+$orange-sun: #ed8a40;
+
+$green-lime-50: #f8ffe6;
+$green-lime-100: #effec9;
+$green-lime-200: #defd99;
+$green-lime-500: #8fd40e;
+$green-lime-600: #6daa06;
+$green-lime-700: #53810a;
+$green-lime-800: #43650f;
+
+$yellow-golden-200: #ffe468;
+$yellow-golden-300: var(--yellow-golden-300);
+$yellow-golden-400: #fcbf13;
+$yellow-golden-500: #eca706;
+$yellow-golden-600: #cc7f02;
+
+$blue-sky-200: #bee8f9;
+$blue-sky-400: #44c1ec;
+$blue-sky-500: #25b2e3;
+$blue-sea-500: #3d7ef4;
+
+$night-50: #f6f6f6;
+$night-100: #e7e7e7;
+$night-200: #d1d1d1;
+$night-300: #b0b0b0;
+$night-500: #6d6d6d;
+$night-600: #5d5d5d;
+$night-900: #373737;
+$night-950: #262626;
+
+$dufry-red-600: #d12d46;
+/* END of Avolta Color palette */
+
+$dufry-red: #e54c5c;
+$dufry-intense-red: #cb041b;
+$dufry-red-border: #cb003e;
+$dufry-red-border-darker: #b02039;
+$dufry-grey: $night-500;
+$dufry-dark-grey: $avolta-night;
+$white: #fff;
+$black: #000;
+$green: $green-lime-500;
+$yellow: #ffc107;
+$field-error-color: $dufry-red;
+$green-success: #6cbe1e;
+$light-blue: #d1ebf5;
+
+// new variables start
+$dufry-misty-rose: #ffe6e6;
+$dufry-vanilla-ice: #f8d7da;
+$dufry-bronze-olive: #533f03;
+$dufry-dark-theme: #373737;
+$dufry-zeus: #272320;
+$dufry-lemon-grass: #999999;
+$dufry-strom-dust: #646463;
+$dufry-pastel-grey: $night-300;
+$dufry-water-blue: #007ad9;
+$dufry-navy-blue: #286396;
+$dufry-black-russian: #00000025;
+$dufry-dune: #333333;
+$dufry-white-smoke: #f4f4f4;
+$dufry-dark: $night-950;
+$dufry-light-grey: #d3d3d3;
+$dufry-dark-jungle-green: #212121;
+$dufry-martini: #a6a6a6;
+$dufry-Seashell: #eef0f2;
+$dufry-deawn: #a4a4a4;
+$dufry-lavender: #e3e1e1;
+$dufry-electric-blue: #005b9f;
+$dufry-geyser: #dddee3;
+$dufry-tea-rose: #f8c0c7;
+$dufry-banana-mania: #ffe6b8;
+$dufry-platinum: #e3e3e3;
+$dufry-dawn-pink: #ececec;
+$dufry-desert-storm: #f8f8f8;
+$dufry-dawn-cyan: #e9ecef;
+$dufry-river-bed: #495057;
+$dufry-iron: #ced4da;
+$dufry-mercury: #e6e6e6;
+$dufry-peach-yellow: #fbdfad;
+$dufry-white-smoke-1: #f5f5f5;
+$dufry-navajo-white: #ffdead;
+$dufry-medium-blue: #000000de;
+$dufry-aqua-haze: #f2f3f3;
+$dufry-platinum-e2: #e2e2e2;
+$dufry-green-white: #eaeaea;
+$dufry-soft-peach: #efefef;
+$dufry-black-eel: #444;
+$dufry-charcoal-grey: #424242;
+$dufry-medium-green: #28a745;
+$dufry-deep-sea: #00876f;
+$dufry-soft-pink: #ffaec9;
+$dufry-lava-red: #ed1b23;
+$dufry-pavlova: #cacaca94;
+$dufry-cobalt-blue: #191919bd;
+$dufry-darkseaform: #28ba7d;
+$dufry-sunglow: #fbc637;
+$dufry-valentine-red: #ed5b4f;
+$dufry-plantation: #2f4f4f;
+$dufry-boulder: #787878;
+$dufry-water-blue-d4: #0078d4;
+
+$dufry-rgb-1b1: #b3b1b1;
+$dufry-rbg-6b6: #b8b6b6;
+$dufry-rgb-017: #00000017;
+$dufry-rgb-00f: #0000000f;
+$dufry-rgb-ad9: #007ad9;
+$dufry-rgb-9c9: #c9c9c9;
+$dufry-rgb-c00: #ffcc00;
+$dufry-rgb-f00: #ff0000;
+$dufry-rgb-70c: #02c70c;
+
+$dufry-rgba-08f: #0000008f;
+$dufry-rgba-b0d: #df2b2b0d;
+$dufry-rgba-029: #00000029;
+$dufry-rgba-01f: #0000001f;
+$dufry-rgba-f73: #98002f73;
+$dufry-rgba-080: #aa000080;
+$dufry-rgba-040: #00000040;
+$dufry-rgba-026: #00000026;
+$dufry-rgba-02e: #0000002e;
+$dufry-rgba-880: #b6031880;
+$dufry-rgba-ce6: #ececece6;
+$dufry-rgba-06b: #0000006b;
+$dufry-rgba-c80: #ececec80;
+$dufry-rgba-0de: #000000de;
+$dufry-rgba-033: #00000033;
+$dufry-rgba-08a: #0000008a;
+$dufry-rgba-061: #00000061;
+$dufry-rgba-04d: #0000004d;
+$dufry-rgba-a4d: #5a5a5a4d;
+$dfry-rgba-094: #00000094;
+$dufry-rgba-099: #00000099;
+$dufry-rgba-39f: #0303039f;
+$dufry-rgba-04f: #0000004f;
+$dufry-rgba-00a: #0000000a;
+$dufry-rgba-080: #00000080;
+$dufry-rgba-024: #00000024;
+$dufry-rgba-020: #00000020;
+$dufry-rgba-fa6: #ffffffa6;
+$dufry-rgba-fd9: #ffffffd9;
+
+// new variables end
+
+/* Avolta Heat Red Color Scale */
+$dufry-heat-red-100: #fde6e6;
+$avolta-heat-200: #fad1d3;
+$dufry-heat-red-800: #941d36;
+
+$table-header-background: $night-300;
+$table-header-color: $dufry-dark-grey;
+$table-row-highlight-color: #ebebeb;
+$table-border-color: #c8c8c8;
+$table-scroll-height: 500px;
+
+$green-leaf: #30d7ba;
+$avolta-purple: #8f53f0;
+$sand-color: #f5f3ed;
+$blue-sea: #2b61e9;
+
+$bottom-pixels-alignment: 90px;
+$avolta-red-heat-600: #d12d46;

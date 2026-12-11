@@ -1,0 +1,323 @@
+@import 'app/location-management.scss';
+
+$selected-row-background: $yellow-golden-200;
+$estimated-self-service-color: $dufry-red;
+
+.processing {
+    background-color: $yellow-golden-400;
+    color: $night-900;
+    border: none;
+}
+
+.self-service-title {
+    padding-bottom: 10px;
+    display: table-cell;
+    cursor: pointer;
+
+    &.selected {
+        border-bottom: 1px solid $dufry-red;
+    }
+
+    &.unselected {
+        color: $night-500;
+        border-bottom: 1px solid $night-500;
+    }
+}
+
+.self-service-tabs {
+    ::ng-deep.mat-ink-bar,
+    .mat-mdc-tab-nav-bar.mat-primary .mat-ink-bar {
+        height: 2px;
+        color: $dufry-red;
+        background-color: $dufry-red;
+    }
+}
+
+.paginated-columns-table {
+    ::ng-deep div {
+        &.ui-table-frozen-view {
+            &.ui-table-scrollable-view {
+                border-right: 1px solid grey;
+            }
+        }
+
+        &.ui-treetable-frozen-view {
+            &.ui-treetable-scrollable-view {
+                border-right: 1px solid grey;
+            }
+        }
+    }
+}
+
+.ng-select-alignment {
+    margin-top: -12px;
+
+    .mat-error {
+        font-size: 10.5px;
+    }
+}
+
+::ng-deep .dialog-select {
+    z-index: 1052 !important;
+}
+
+::ng-deep .reporting-ng-select {
+    &.ng-select {
+        &.ng-invalid.ng-touched {
+            .ng-placeholder {
+                color: $field-error-color !important;
+            }
+        }
+
+        .ng-select-container {
+            border-bottom: 1px solid $dufry-grey;
+
+            .ng-value-container {
+                .ng-placeholder {
+                    font-size: 12px !important;
+                }
+
+                .ng-value {
+                    background-color: inherit !important;
+                    border-width: 0px !important;
+                    margin-left: 0;
+                    font-size: 12px !important;
+
+                    .ng-value-label {
+                        font-size: 12px !important;
+                    }
+                }
+
+                .ng-input {
+                    font-size: 12px !important;
+                    margin-top: 5px;
+                }
+            }
+        }
+
+        .ng-clear-wrapper,
+        .ng-arrow-wrapper {
+            display: none;
+        }
+    }
+}
+
+::ng-deep .ng-dropdown-panel {
+    &.reporting-ng-select {
+        .mat-option {
+            font-size: 12px !important;
+            padding-left: 16px;
+            padding-right: 16px;
+            display: flex;
+            align-items: center;
+
+            span {
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+                color: $dufry-dune !important;
+            }
+        }
+
+        .ng-dropdown-header {
+            padding: 0px;
+        }
+
+        .ng-dropdown-panel-items {
+            .ng-option {
+                padding: 1px 0px !important;
+            }
+        }
+    }
+}
+
+.select-all-checkbox {
+    pointer-events: none;
+}
+
+
+::ng-deep .monthly-picker-panel {
+    .ui-state-active {
+        background-color: $dufry-red !important;
+    }
+}
+
+::ng-deep .disabled-panel {
+    .ui-state-active {
+        background-color: $dufry-red !important;
+    }
+
+    .ui-datepicker-prev {
+        display: none;
+    }
+}
+
+::ng-deep .ui-datepicker {
+    &.self-service-reporting-panel {
+        z-index: 1052 !important;
+
+        .ui-datepicker-group {
+            .ui-datepicker-calendar-container {
+                th,
+                td {
+                    padding: 0em;
+                }
+
+                a {
+                    &.ui-state-active {
+                        background-color: $dufry-red !important;
+                    }
+                }
+
+                span {
+                    &.ui-state-active {
+                        background-color: $dufry-red !important;
+                        font-weight: bold;
+                        padding: 2px;
+                        margin: 5px;
+                    }
+                }
+
+                .selected-date {
+                    background-color: $dufry-red;
+                    color: white;
+                    border: 2px solid $dufry-red;
+                    border-radius: 3px;
+                }
+            }
+        }
+    }
+}
+
+.estimated {
+    color: $estimated-self-service-color;
+}
+
+.footer {
+    position: absolute;
+    left: 0;
+    bottom: 10px;
+    width: 100%;
+}
+
+.reporting-calendar {
+    &.ng-touched {
+        &.ng-invalid {
+            ::ng-deep input {
+                border-color: $field-error-color;
+            }
+        }
+    }
+
+    ::ng-deep span {
+        width: 100%;
+
+        input {
+            width: 100%;
+            border-width: 0px 0px 1px 0px;
+            border-radius: 0px;
+            padding: 0px;
+            font-size: 14px !important;
+        }
+    }
+
+    &.ng-dirty {
+        ::ng-deep span {
+            input {
+                &.ui-inputtext {
+                    border-top: none !important;
+                    border-left: none !important;
+                    border-right: none !important;
+                    border-bottom: 1px solid $dufry-grey !important;
+                }
+            }
+        }
+    }
+}
+
+::ng-deep .small-font-size-panel {
+    .mat-option {
+        span {
+            font-size: 12px;
+        }
+    }
+}
+
+.self-service-content {
+    text-align: center;
+}
+
+.w-25-percent {
+    width: 25%;
+}
+
+.label {
+    text-align: right;
+    padding-right: 10px;
+}
+
+p {
+    font-size: 14px;
+}
+
+.mat-mdc-form-field {
+    font-size: 14px;
+}
+
+.red-icon {
+    color: $dufry-red;
+}
+
+.green-icon {
+    color: $green-lime-500;
+}
+
+.yellow-icon {
+    color: $yellow-golden-300;
+}
+
+.blue-icon {
+    color: $blue-sea-500;
+}
+
+.white-icon {
+    color: $white;
+}
+
+.action-btn {
+    font-size: 12px;
+
+    .preview {
+        background: $night-500;
+        color: white;
+        height: 30px;
+        line-height: 10px;
+    }
+
+    .download {
+        background: $green-lime-600;
+        color: white;
+        height: 30px;
+        line-height: 10px;
+    }
+
+    .schedule {
+        background: $yellow-golden-300;
+        color: black;
+        height: 30px;
+        line-height: 10px;
+    }
+}
+
+.red-bell {
+    color: $dufry-red;
+}
+
+.report-panel-close-btn {
+  padding-left: 16px;
+  padding-right: 16px;
+
+  mat-icon {
+    height: 24px;
+  }
+}

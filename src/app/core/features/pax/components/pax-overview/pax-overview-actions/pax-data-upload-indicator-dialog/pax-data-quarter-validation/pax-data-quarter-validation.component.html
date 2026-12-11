@@ -1,0 +1,30 @@
+<mat-card appearance="outlined" class="widget-card module-picker">
+  <mat-card-header class="justify-content-center p-3 pax-quarter-validation-header">
+    <mat-card-title [matTooltip]="tooltip">{{title}}</mat-card-title>
+  </mat-card-header>
+  <p-table [value]="periods" [scrollable]="true" [loading]="loading$ | async">
+    <ng-template pTemplate="header">
+      <tr class="header-labels-row">
+        <th pFrozenColumn class="wrapper-column" scope="col"></th>
+        @for (company of companies; track company) {
+          <th class="wrapper-column text-center" scope="col">{{company?.company?.name}}</th>
+        }
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-period>
+      <tr class="row-height">
+        <td pFrozenColumn>{{ period?.period }}</td>
+        @for (company of companies; track company) {
+          <td class="text-center">
+            <p-selectButton class="select-button narrow-button"
+              [options]="getPaxIndicator(period,company).indicators" optionValue="value"
+              [(ngModel)]="getPaxIndicator(period,company).indicator"
+              (onOptionClick)="onIndicatorChange(period,company)" optionLabel="label" [unselectable]="true"
+              optionDisabled="disable" [matTooltip]="getPaxIndicator(period,company).tooltip">
+            </p-selectButton>
+          </td>
+        }
+      </tr>
+    </ng-template>
+  </p-table>
+</mat-card>

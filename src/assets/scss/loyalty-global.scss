@@ -1,0 +1,9 @@
+.ng-select-multiple {
+    &.ng-valid {
+        &.ng-select-focused:not(.ng-select-opened) {
+            > .ng-select-container {
+                border-bottom: 0px;
+            }
+        }
+    }
+}

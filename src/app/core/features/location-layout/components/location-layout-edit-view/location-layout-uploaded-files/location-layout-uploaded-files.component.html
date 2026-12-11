@@ -1,0 +1,22 @@
+@if (!!selectedLayout) {
+  <div class="card widget-card">
+    <div>
+      @switch (viewMode) {
+        @case (LIST_MODE_VALUE) {
+          <div>
+            <jhi-location-layout-list-view [selectedLayout]="selectedLayout" (fileSelected)="receiveSelectedFiles($event)"
+              [isPageInEditMode]="isPageInEditMode">
+            </jhi-location-layout-list-view>
+          </div>
+        }
+        @case (THUMBNAIL_MODE_VALUE) {
+          <div>
+            <jhi-location-layout-thumbnail-view [selectedLayout]="selectedLayout"
+              (fileSelected)="receiveSelectedFiles($event)" [isPageInEditMode]="isPageInEditMode">
+            </jhi-location-layout-thumbnail-view>
+          </div>
+        }
+      }
+    </div>
+  </div>
+}

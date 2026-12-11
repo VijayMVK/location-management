@@ -1,0 +1,13 @@
+<div (click)="openMail()" (keypress)="openMail()" class="footer-button-container" [ngbPopover]="tooltipContent"
+    placement="top-right" triggers="mouseenter:mouseleave" [openDelay]="100" [closeDelay]="100">
+    <div class="footer-button-overlay"></div>
+    <i class="material-icons footer-button-icon">mail</i>
+    <span class="footer-button-text">Contact Support</span>
+</div>
+<ng-template #tooltipContent>
+    <p class="fw-700">Contact Support to report an application issue</p>
+    <p>We're here to help!</p>
+    <p>Use the Contact Support button to report issues encountered by sending an email directly to our Support
+        Team.</p>
+    <p>Your feedback helps us improve our app and provide a better experience for all users.</p>
+</ng-template>

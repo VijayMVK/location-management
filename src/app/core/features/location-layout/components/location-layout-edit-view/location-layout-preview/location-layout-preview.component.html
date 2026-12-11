@@ -1,0 +1,35 @@
+<div class="card widget-card">
+  @if (!!selectedFileSource) {
+    <h5>{{fileName}}</h5>
+    <ngx-extended-pdf-viewer  [src]="selectedFileSource" [textLayer]="true" [showHandToolButton]="true"
+      showPresentationModeButton="xxs" zoom="50%" height="auto" showZoomButtons="xxs"
+      [showVerticalScrollButton]="true" [showPrintButton]="false" showRotateButton="xxs"
+      [showOpenFileButton]="false" [showDrawEditor]="false" [showBookModeButton]="false">
+    </ngx-extended-pdf-viewer>
+  } @else {
+    @if (!loadingComplete) {
+      <div class="d-flex justify-content-center preview-spinner">
+        <mat-spinner [diameter]="80"></mat-spinner>
+      </div>
+    }
+  }
+
+
+  @if (layoutFiles && layoutFiles.length) {
+    <p-carousel [value]="layoutFiles" [numVisible]="5" [numScroll]="5" class="location-management-carousel mt-3">
+      <ng-template let-item pTemplate="item">
+        <div (click)="selectLayoutForPreview(item)" matTooltipPosition="above" [matTooltip]="item.name"
+          class="d-flex flex-column text-center px-2" (keydown)="($event.key === 'Enter' || $event.key === ' ') && selectLayoutForPreview(item)">
+          <img src="/location-management/layout-file-icons/PDF.png" height="75px"
+            width="75px" alt="pdf" />
+            <strong class="font-size-12 limited-text py-2 fixed-size-text">{{item.name}}</strong>
+          </div>
+        </ng-template>
+      </p-carousel>
+    } @else {
+      <div class="d-flex py-1">
+        <b>No requests found.</b>
+      </div>
+    }
+
+  </div>

@@ -1,0 +1,35 @@
+@if (!isGuest) {
+  <span [matTooltip]="newLocationTooltip" matTooltipPosition="above">
+    <button
+      id="newLocationButton"
+      mat-raised-button
+      color="primary"
+      [routerLink]="['/locations/new']"
+      class="me-2 icon-button"
+      [disabled]="!hasCompanies"
+      >
+      <fa-icon icon="plus" class="icon-size"> </fa-icon>
+    </button>
+  </span>
+}
+
+<span matTooltip="Download Excel" matTooltipPosition="above">
+  <button
+    id="downloadMenuLocations"
+    mat-raised-button
+    color="primary"
+    [matMenuTriggerFor]="exportMenu"
+    class="me-2 icon-button"
+    [disabled]="!gridHasRows"
+    >
+    <fa-icon icon="download" class="icon-size"></fa-icon>
+  </button>
+  <mat-menu #exportMenu="matMenu" class="actions-menu">
+    <button id="downloadStandardLocations" mat-menu-item (click)="exportExcel(exportStandardView)">
+      <fa-icon icon="file-excel" class="primary icon-size"></fa-icon>&nbsp;&nbsp;Standard View
+    </button>
+    <button id="downloadDetailedLocations" mat-menu-item (click)="exportExcel(exportDetailedView)">
+      <fa-icon icon="file-excel" class="primary icon-size"></fa-icon>&nbsp;&nbsp;Detailed View
+    </button>
+  </mat-menu>
+</span>

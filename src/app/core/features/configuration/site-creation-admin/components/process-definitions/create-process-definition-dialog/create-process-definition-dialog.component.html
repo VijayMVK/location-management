@@ -1,0 +1,71 @@
+<av-modal-content>
+	<form
+		class="site-creation-admin-form"
+		[formGroup]="form"
+		(ngSubmit)="submit()"
+	>
+		<p class="context-hint">
+			Create a new process definition version. Existing requests keep using their current definition.
+		</p>
+
+		@if (saveError(); as message) {
+			<av-alert
+				severity="negative"
+				icon="error"
+				[closable]="false"
+			>
+				{{ message }}
+			</av-alert>
+		}
+
+		<av-form-field
+			label="Name"
+			variant="solid"
+			required
+		>
+			<input
+				avInput
+				formControlName="name"
+				aria-label="Name"
+				[maxlength]="nameMaxLength"
+				placeholder="e.g. site-creation-v2"
+			/>
+			<av-error>{{ nameError() }}</av-error>
+		</av-form-field>
+
+		<av-form-field
+			label="Version"
+			variant="solid"
+			required
+		>
+			<input
+				avInputNumber
+				formControlName="version"
+				aria-label="Version"
+				[min]="1"
+				[minFractionDigits]="0"
+				[maxFractionDigits]="0"
+				[useGrouping]="false"
+			/>
+			<av-hint>Use a new version to change a process that requests already use.</av-hint>
+			<av-error>{{ versionError() }}</av-error>
+		</av-form-field>
+	</form>
+</av-modal-content>
+
+<av-modal-footer>
+	<div class="site-creation-admin-dialog__actions">
+		<av-button
+			typeSeverity="secondary"
+			label="Cancel"
+			(keydown.enter)="cancel()"
+			(click)="cancel()"
+		></av-button>
+		<av-button
+			label="Create"
+			[disabled]="saving()"
+			(keydown.enter)="submit()"
+			(click)="submit()"
+		></av-button>
+	</div>
+</av-modal-footer>

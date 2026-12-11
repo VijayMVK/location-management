@@ -1,0 +1,258 @@
+<form [formGroup]="physicalLocationForm">
+	<av-fieldset title="Transit-facility placement">
+		<div class="classification-fields">
+			<div class="classification-fields__column">
+				<av-form-field
+					label="Transit Location"
+					avTooltip
+					tooltipType="black_night"
+					[tooltipText]="transitLocationTooltip"
+					tooltipPosition="top"
+					required
+				>
+					<av-single-select
+						formControlName="transitLocation"
+						[items]="transitLocationOptions()"
+						[loading]="isTransitLocationsLoading()"
+						[search]="true"
+						placeholder="Select a Transit Location"
+					></av-single-select>
+					<av-error>Transit Location is required.</av-error>
+				</av-form-field>
+
+				<av-form-field
+					label="Transit Location Type"
+					[disabled]="true"
+				>
+					<input
+						avInput
+						id="physical-location-transit-location-type"
+						[value]="transitLocationType()?.name ?? ''"
+						disabled
+					/>
+				</av-form-field>
+
+				<av-form-field
+					label="Terminal Passenger Type"
+					avTooltip
+					tooltipType="black_night"
+					[tooltipText]="terminalPassengerTypeTooltip()"
+					tooltipPosition="top"
+					[attr.required]="
+						terminalPassengerTypeOptions().length > 0 ? '' : null
+					"
+				>
+					<av-single-select
+						formControlName="terminalPassengerType"
+						[items]="terminalPassengerTypeOptions()"
+						[loading]="isTerminalPassengerTypesLoading()"
+						placeholder="Select a Terminal Passenger Type"
+					></av-single-select>
+					<av-error>Terminal Passenger Type is required.</av-error>
+				</av-form-field>
+			</div>
+
+			<div
+				class="classification-fields__column classification-fields__column--derived"
+			>
+				<div
+					class="classification-field"
+					[class.classification-field--inactive]="
+						isTerminalInactive()
+					"
+					avTooltip
+					tooltipType="black_night"
+					[tooltipText]="terminalTooltip()"
+					tooltipPosition="top"
+				>
+					<av-form-field
+						label="Terminal"
+						required
+					>
+						<av-single-select
+							formControlName="terminal"
+							[items]="terminalOptions()"
+							[loading]="isTerminalsLoading()"
+							placeholder="Select a Terminal"
+						></av-single-select>
+						<av-error>Terminal is required.</av-error>
+					</av-form-field>
+				</div>
+
+				<div
+					class="classification-field"
+					[class.classification-field--inactive]="
+						isSecurityZoneInactive()
+					"
+					avTooltip
+					tooltipType="black_night"
+					[tooltipText]="securityZoneTooltip()"
+					[disableTooltip]="!securityZoneTooltip()"
+					tooltipPosition="top"
+				>
+					<av-form-field
+						label="Security Zone"
+						[attr.required]="
+							physicalLocationForm.controls.securityZone.enabled
+								? ''
+								: null
+						"
+					>
+						<av-single-select
+							formControlName="securityZone"
+							[items]="securityZoneOptions()"
+							[loading]="isSecurityZonesLoading()"
+							placeholder="Select a Security Zone"
+						></av-single-select>
+					</av-form-field>
+				</div>
+
+				<div
+					class="classification-field"
+					[class.classification-field--inactive]="
+						isConcourseInactive()
+					"
+					avTooltip
+					tooltipType="black_night"
+					[tooltipText]="concourseTooltip()"
+					[disableTooltip]="!concourseTooltip()"
+					tooltipPosition="top"
+				>
+					<av-form-field
+						label="Concourse"
+						[attr.required]="
+							physicalLocationForm.controls.concourse.enabled
+								? ''
+								: null
+						"
+					>
+						<input
+							avInput
+							id="physical-location-concourse"
+							formControlName="concourse"
+							maxlength="255"
+							placeholder="Enter the Concourse"
+						/>
+						<av-error>Concourse is required.</av-error>
+					</av-form-field>
+				</div>
+
+				<div
+					class="classification-field"
+					[class.classification-field--inactive]="isGateInactive()"
+					avTooltip
+					tooltipType="black_night"
+					[tooltipText]="gateTooltip()"
+					[disableTooltip]="!gateTooltip()"
+					tooltipPosition="top"
+				>
+					<av-form-field
+						label="Gate"
+						[attr.required]="
+							physicalLocationForm.controls.gate.enabled
+								? ''
+								: null
+						"
+					>
+						<input
+							avInput
+							id="physical-location-gate"
+							formControlName="gate"
+							maxlength="255"
+							placeholder="Enter the Gate"
+						/>
+						<av-error>Gate is required.</av-error>
+					</av-form-field>
+				</div>
+
+				<div
+					class="classification-field"
+					[class.classification-field--inactive]="
+						isSchengenInactive()
+					"
+					avTooltip
+					tooltipType="black_night"
+					[tooltipText]="schengenTooltip()"
+					[disableTooltip]="!schengenTooltip()"
+					tooltipPosition="top"
+				>
+					<av-form-field
+						label="Schengen / Non-Schengen"
+						[attr.required]="
+							physicalLocationForm.controls.schengenStatus.enabled
+								? ''
+								: null
+						"
+					>
+						<av-single-select
+							formControlName="schengenStatus"
+							[items]="schengenOptions()"
+							[loading]="isSchengenStatusesLoading()"
+							placeholder="Select Schengen or Non-Schengen"
+						></av-single-select>
+					</av-form-field>
+				</div>
+			</div>
+		</div>
+	</av-fieldset>
+
+	<av-fieldset title="Physical address">
+		<div class="half-width-fields">
+			<av-form-field
+				label="City"
+				avTooltip
+				tooltipType="black_night"
+				[tooltipText]="cityTooltip"
+				tooltipPosition="top"
+				required
+			>
+				<av-single-select
+					formControlName="city"
+					[items]="cityOptions()"
+					[loading]="isCitiesLoading()"
+					[search]="true"
+					placeholder="Select a City"
+				></av-single-select>
+				<av-error>City is required.</av-error>
+			</av-form-field>
+
+			<av-form-field
+				label="Address"
+				avTooltip
+				tooltipType="black_night"
+				[tooltipText]="addressTooltip"
+				tooltipPosition="top"
+				required
+			>
+				<input
+					avInput
+					id="physical-location-address"
+					formControlName="address"
+					autocomplete="address-line1"
+					maxlength="250"
+					placeholder="Enter the Address"
+				/>
+				<av-error>Address is required.</av-error>
+			</av-form-field>
+
+			<av-form-field
+				label="Post Code / Zip Code"
+				avTooltip
+				tooltipType="black_night"
+				[tooltipText]="postCodeTooltip"
+				tooltipPosition="top"
+				required
+			>
+				<input
+					avInput
+					id="physical-location-post-code"
+					formControlName="postCode"
+					autocomplete="postal-code"
+					maxlength="50"
+					placeholder="Enter the Post Code / Zip Code"
+				/>
+				<av-error>Post Code / Zip Code is required.</av-error>
+			</av-form-field>
+		</div>
+	</av-fieldset>
+</form>

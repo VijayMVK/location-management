@@ -1,0 +1,55 @@
+.process-definition-editor {
+	display: block;
+
+	&__alert {
+		display: block;
+		margin: 0 0.5rem 1rem;
+	}
+
+	&__loader {
+		display: flex;
+		justify-content: center;
+		padding: 3rem 0;
+	}
+
+	&__empty {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+	}
+
+	&__empty-icon {
+		display: inline-flex;
+		flex-shrink: 0;
+		align-items: center;
+		justify-content: center;
+		width: 2.75rem;
+		height: 2.75rem;
+		border: 1px solid var(--avl-color-black-alpha-14, rgba(0, 0, 0, 0.14));
+		border-radius: 50%;
+		background: var(--avl-color-main-white, #fff);
+	}
+
+	&__empty-title {
+		margin: 0;
+		font-family: Avolta-Saans-Regular, 'Noto Sans', sans-serif;
+		font-size: 0.9375rem;
+		font-weight: 600;
+		color: var(--avl-color-main-night, #1a1a1a);
+	}
+
+	&__empty-description {
+		margin: 0.25rem 0 0;
+		font-family: Avolta-Saans-Regular, 'Noto Sans', sans-serif;
+		font-size: 0.8125rem;
+		color: var(--avl-color-text-secondary, #6b6b6b);
+	}
+
+	&__steps {
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+		padding: 0 0.5rem 1rem;
+		margin-top: 1.5rem;
+	}
+}

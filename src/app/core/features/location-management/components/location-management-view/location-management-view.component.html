@@ -1,0 +1,304 @@
+<div class="tight-container m-3">
+  @for (header of headers; track locationManagementTrackByService.trackById(k, header); let k = $index) {
+    <div>
+      <div id="header-{{ k }}" [ngClass]="{ 'd-none': k === 1 }">
+        <div class="col-12 d-flex justify-content-between">
+          <h4 class="red-border">
+            View Location: {{locationDetails?.globalName}} | {{locationDetails?.globalCode}}
+            <button mat-icon-button type="button"
+              [matTooltip]="hasBeenCopied ? 'Copied!' : 'Copy To Clipboard'" matTooltipPosition="above"
+              (click)="copyCodeToClipboard();$event.stopPropagation()">
+              <fa-icon icon="copy"></fa-icon>
+            </button>
+          </h4>
+          <div>
+            <button id="back" mat-raised-button color="warn" class="action-button" (click)="navigateBack()">
+              <fa-icon icon="arrow-left"></fa-icon>&nbsp;
+              <span>Back</span>
+            </button>
+            @if (hasOGAccess) {
+              <button id="toOG" (click)="getOrganicGrowthDataForNavigation()" mat-raised-button color="primary"
+                matTooltip="To Organic Growth" matTooltipPosition="above" class="action-button">
+                <fa-icon icon="arrow-right"></fa-icon>&nbsp;
+                <span>To Organic Growth</span>
+              </button>
+            }
+            @if (hasLayoutAccess) {
+              <button id="toMedia" mat-raised-button color="warn" class="action-button"
+                [routerLink]="['/location-layout/view', locationDetails.id]"
+                matTooltip="To Location Media" matTooltipPosition="above">
+                <fa-icon icon="arrow-right"></fa-icon>&nbsp;
+                <span>To Location Media</span>
+              </button>
+            }
+            @if (locationDetails) {
+              <ng-container *appLocationHiddenForRoles="[USER_ROLE_TYPES.LOCATION_SIZE_MANAGER, USER_ROLE_TYPES.LOCATION_GUEST]">
+                <button id="edit" mat-raised-button
+                  color="primary" class="action-button"
+                  [routerLink]="['/locations/edit', locationDetails.id]"
+                  [disabled]="isEditDisabled()" matTooltipPosition="above"
+                  [matTooltip]="isEditDisabled() ? 'This location cannot be edited':'Edit Location'">
+                  <fa-icon icon="pencil-alt"></fa-icon>&nbsp;
+                  <span>Edit</span>
+                </button>
+              </ng-container>
+            }
+          </div>
+        </div>
+        @if (!!locationDetails) {
+          <div class="row my-2 align-items-center">
+            <div class="col-12 d-flex align-self-center justify-content-end">
+              <button type="button" (click)="helperService.togglePanels(true, expandedTabs)" mat-raised-button
+                color="basic" class="expand-collapse-button me-1">
+                Expand All
+              </button>
+              <button type="button" (click)="helperService.togglePanels(false, expandedTabs)" mat-raised-button
+                color="basic" class="expand-collapse-button">
+                Collapse All
+              </button>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  }
+
+  @if (locationDetails) {
+    <div class="row mb-2">
+      <div class="col-7">
+        <div class="d-flex frozen-field text-center">
+          <span class="p-2 col-3 dark-frozen-field">Request Status</span>
+          <span class="p-2 flex-fill col-9 bright-frozen-field">{{ locationDetails.requestStatus |
+          removeUnderscorePipe }}</span>
+        </div>
+      </div>
+    </div>
+  }
+  <div>
+    @if (isReasonDisplayed()) {
+      <div class="row mb-2">
+        <div class="col-7">
+          <div class="d-flex frozen-field text-center">
+            <span class="p-2 col-3 dark-frozen-field">Reason</span>
+            @if (!reasonsList.length) {
+              <span class="p-2 flex-fill col-9 bright-frozen-field">
+                No Reason
+              </span>
+            } @else {
+              <span class="p-2 flex-fill frozen-field bright-frozen-field" matTooltip="Click to see more"
+                matTooltipPosition="above" [matTooltipDisabled]="!hasMoreThanOneReason()"
+                (keydown)="($event.key === 'Enter' || $event.key === ' ') && showAllReasons()"
+                [class.cursor-pointer]="hasMoreThanOneReason()" (click)="showAllReasons()">
+                <b>{{ reasonsList[0].label }}:</b>&nbsp;<i>{{ reasonsList[0].reasonMessage }}</i>
+              </span>
+            }
+          </div>
+        </div>
+      </div>
+    }
+    @if (!!locationDetails) {
+      <mat-accordion [multi]="true">
+        @for (section of sections; track locationManagementTrackByService.trackByVariousProperties(i, section); let i = $index) {
+          <mat-expansion-panel #panel
+            id="section.name" class="px-4 mb-2 overflow-hidden" [expanded]="expandedTabs[i]"
+            (opened)="expandedTabs[i] = true" (closed)="expandedTabs[i] = false">
+            <mat-expansion-panel-header (keyup.tab)="panel.open()">
+              <mat-panel-title>
+                <h6 class="pt-2">{{ section.name }}</h6>
+              </mat-panel-title>
+            </mat-expansion-panel-header>
+            <hr class="mt-0 mb-2" />
+            @for (field of section.fields; track locationManagementTrackByService.trackByField($index, field)) {
+              @if (locationManagementVisibilityService.isFieldVisible(field, locationDetails, LocationFormService.isFormInFinalStatus(locationDetails))) {
+                <div
+                  class="row panel-row mb-1">
+                  <div class=" d-flex col-6 col-lg-4 col-xl-3 fw-700">
+                    @if (isHistoryVisible(field)) {
+                      <span class="pe-3" [ngClass]="field | locationHistoryClass"
+                            (keydown)="($event.key === 'Enter' || $event.key === ' ') &&
+                            locationManagementHistoryDialogService.openHistoryPopUp(field,dialog,locationId,dialogWidth,unitOfMeasure)"
+                                matTooltip="Show Field History" matTooltipPosition="above" (click)="
+                                    locationManagementHistoryDialogService.openHistoryPopUp(
+                                        field,
+                                        dialog,
+                                        locationId,
+                                        dialogWidth,
+                                        unitOfMeasure
+                                    )
+                                ">
+                        <mat-icon class="info-icon">history</mat-icon>
+                      </span>
+                    }
+                    @if (field.field === 'shopSize') {
+                      <span class="pe-3">
+                        <img width="24px" alt="Shop size icon"
+                          src="/location-management/size-icons/location-size-icon.png" />
+                        </span>
+                      }
+                      {{ field.label }}
+                    </div>
+                    <div class="col-5 col-lg-7 col-xl-8">
+                      @switch (field.inputType) {
+                        @case ('radio') {
+                          {{ locationDetails[field.field] | yesNo }}
+                        }
+                        @case ('checkbox') {
+                          {{ locationDetails[field.field] | yesNo }}
+                        }
+                        @case ('dropdown') {
+                          {{ field | getFieldValueView: locationDetails }}
+                        }
+                        @case ('autocomplete') {
+                          {{ field | getFieldValueView: locationDetails }}
+                        }
+                        @case ('date') {
+                          {{ field | getFieldValueView: locationDetails | date: 'dd/MM/yyyy' }}
+                        }
+                        @case ('multiselect') {
+                          @switch (field.field) {
+                            @case ('multiBrand') {
+                              <div>
+                                <button mat-button color="primary" class="view-button"
+                                  (click)="openViewBrandsDialog(field)">
+                                  View Multibrands ({{ locationDetails[field.field]?.length }})
+                                </button>
+                              </div>
+                            }
+                            @case ('fbMultiBrand') {
+                              <div>
+                                <button mat-button color="primary" class="view-button"
+                                  (click)="openViewBrandsDialog(field)">
+                                  View F&B Multibrands ({{ locationDetails[field.field]?.length }})
+                                </button>
+                              </div>
+                            }
+                            @default {
+                              <div>
+                                @for (selection of locationDetails[field.field]; track selection) {
+                                  <div>
+                                    {{ field | getFieldValueView: locationDetails: selection }}
+                                  </div>
+                                }
+                              </div>
+                            }
+                          }
+                        }
+                        @case ('workingDaysTable') {
+                          @if (!is24HoursOpen()) {
+                            <table>
+                              <tbody>
+                                @for (day of WORKING_DAYS_DEFAULT_VALUES; track day) {
+                                  <tr>
+                                    <th class="pe-2" scope="row">{{ day.workingDay }}</th>
+                                    <th scope="row">:</th>
+                                    @if (locationDetails.workingDays | selectedDay: day; as selected) {
+                                      @if (selected?.open && (field | shouldDisplayWorkingHoursField: locationDetails)) {
+                                        <td>
+                                          <span class="green pe-2 px-2 fw-700">Open</span> from
+                                          {{ selected?.openingHour | formatTime12 }} to
+                                          {{ selected?.closingHour| formatTime12 }}
+                                          @if (selected?.nextDay) {
+                                            <span class="px-1">(next day)</span>
+                                          }
+                                        </td>
+                                      } @else {
+                                        <td class="red px-2 fw-700">Closed</td>
+                                      }
+                                    }
+                                  </tr>
+                                }
+                              </tbody>
+                            </table>
+                          }
+                        }
+                        @case ('locationRelationInputText') {
+                          {{ field | locationRelationDisplay: locationDetails }}
+                        }
+                        @case ('groupOfLocationRelationInputTexts') {
+                          {{ field | locationRelationDisplay: locationDetails }}
+                        }
+                        @default {
+                          @if (field.subFields) {
+                            <div>
+                              @for (subfield of field.subFields; track locationManagementTrackByService.trackByField(i, subfield); let i = $index) {
+                                <div
+                                  class="d-flex" [ngClass]="{ 'mb-1': i === (field.subFields.length - 1) && subfield?.fieldContainer === 'wsrl3'}">
+                                  @if (
+                                    locationManagementHistoryDialogService.hasHistoryAuthority() &&
+                                    LocationFormService.isFormInFinalStatus(locationDetails) &&
+                                    subfield.field !== 'totalSqm' && subfield?.fieldContainer !== 'wsrl3'
+                                    ) {
+<span class="pe-3" [ngClass]="
+                                                    locationManagementHistoryDialogService.fieldSupportsHistory(subfield)
+                                                        ? 'history-tooltip'
+                                                        : 'invisible'
+                                                " matTooltip="Show Field History" matTooltipPosition="above"
+                                                (keydown)="($event.key === 'Enter' || $event.key === ' ') &&
+                             locationManagementHistoryDialogService.openHistoryPopUp(subfield,dialog,locationId,dialogWidth,unitOfMeasure)"
+                                                (click)="
+                                                    locationManagementHistoryDialogService.openHistoryPopUp(
+                                                        subfield,
+                                                        dialog,
+                                                        locationId,
+                                                        dialogWidth,
+                                                        unitOfMeasure
+                                                    )
+                                                ">
+                                      <mat-icon class="info-icon">history</mat-icon>
+                                    </span>
+                                  }
+                                  @if (subfield.field === 'totalSqm') {
+                                    <span class="pe-3">
+                                      <mat-icon [matTooltip]="CHANGED_FROM_SIZE_MODULE"
+                                        matTooltipPosition="above"
+                                      class="yellow-color info-icon">help</mat-icon>
+                                    </span>
+                                  }
+                                  <span [ngClass]="{ red: subfield.field === 'totalSqm' }">
+                                    @if (subfield?.label) {
+                                      <span class="fw-700 sub-field-label" [innerHTML]="subfield.label | unitSymbol: unitOfMeasure">
+                                      </span>
+                                      }@if (subfield?.label) {
+                                      <span class="fw-700 pe-2">:</span>
+                                    }
+                                    @if (subfield.inputType === 'number') {
+                                      {{(locationDetails?.[subfield.fieldContainer]?.[subfield.field] || 0) | number:'1.0-6'}}
+                                    } @else {
+                                      {{locationDetails?.[subfield.fieldContainer]?.[subfield.field]}}
+                                    }
+                                    @if (subfield.field === 'totalCommercialSpace') {
+                                      <span
+                                        [ngClass]="displayedDifferenceClass">
+                                        {{ displayedDifference }}
+                                      </span>
+                                    }
+                                    @if (subfield.field === 'totalSqm') {
+                                      <span class="ms-3">
+                                        <button class="view-button" mat-button color="primary"
+                                          (click)="openLocationSizeDataDialog()">
+                                          View Size Breakdown
+                                        </button>
+                                      </span>
+                                    }
+                                  </span>
+                                </div>
+                              }
+                            </div>
+                          } @else {
+                            {{ field | getFieldValueView: locationDetails: selection }}
+                          }
+                          <ng-template #default>
+                            {{ field | getFieldValueView: locationDetails: selection }}
+                          </ng-template>
+                        }
+                      }
+                    </div>
+                  </div>
+                }
+              }
+            </mat-expansion-panel>
+          }
+        </mat-accordion>
+      }
+    </div>
+  </div>

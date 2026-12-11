@@ -1,0 +1,16 @@
+.site-creation-wizard-location-identity {
+	.local-site-code-row {
+		display: flex;
+		gap: 1rem;
+		align-items: flex-start;
+		flex-direction: row;
+		flex-wrap: nowrap;
+		justify-content: flex-start;
+
+		&__checkbox {
+			align-self: anchor-center;
+			padding-bottom: 0.75rem;
+			white-space: nowrap;
+		}
+	}
+}

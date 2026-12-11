@@ -1,0 +1,67 @@
+.site-creation-wizard-company-selection {
+	.selection-fields {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1rem;
+	}
+
+	app-company-selection-grid {
+		display: block;
+		margin-bottom: 1rem;
+	}
+
+	.confirmed-company {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+
+		&__label {
+			font-weight: 600;
+			flex: 1 1 auto;
+		}
+	}
+
+	.derived-fields {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1rem;
+		margin: 0 0 1.5rem;
+
+		&__item {
+			dt {
+				font-size: 0.625rem;
+				font-weight: 500;
+				font-family:
+					Avolta Saans,
+					Noto Sans,
+					Arial,
+					sans-serif;
+				letter-spacing: 0.04em;
+				line-height: 1.125rem;
+				text-transform: uppercase;
+			}
+
+			dd {
+				margin: 0;
+				color: #252525;
+				font-size: 0.875rem;
+				font-weight: 300;
+				font-family:
+					Avolta Saans,
+					Noto Sans,
+					Arial,
+					sans-serif;
+				letter-spacing: 0.04em;
+				line-height: 1.25rem;
+				border-bottom: 1px solid #929292;
+				padding-top: 14px;
+				padding-bottom: 8px;
+				padding-left: 8px;
+
+				> span {
+					opacity: 0.6;
+				}
+			}
+		}
+	}
+}

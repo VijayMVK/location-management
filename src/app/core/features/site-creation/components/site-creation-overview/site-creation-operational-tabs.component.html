@@ -1,0 +1,15 @@
+<av-tabs
+	class="site-creation-operational-tabs"
+	type="outline"
+	width="hug"
+	orientation="horizontal"
+	[selected]="highlightedId()"
+	(selectedChange)="selectTab($event)"
+>
+	@for (tab of tabs(); track tab.id) {
+		<av-tab-item
+			[id]="tab.id"
+			[label]="tabLabel(tab)"
+		/>
+	}
+</av-tabs>

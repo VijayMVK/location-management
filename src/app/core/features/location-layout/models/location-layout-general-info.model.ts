@@ -1,0 +1,56 @@
+import { ICompany } from 'app/shared/models/company.model';
+import { ICurrency } from 'app/shared/models/currency.model';
+import { IRegion } from 'app/shared/models/region.model'
+import { ICountry } from 'app/shared/models/country.model';
+import { IDivision } from 'app/shared/models/division.model';
+import { ICluster } from 'app/shared/models/cluster.model';
+import { IOperation } from 'app/shared/models/operation.model';
+import { IAirport } from 'app/shared/models/airport.model';
+import { ITerminal } from 'app/shared/models/terminal.model';
+import { ICity } from 'app/shared/models/city.model';
+import { IBranch } from 'app/shared/models/branch.model';
+import { IBackOffice } from 'app/shared/models/back-office.model';
+
+export interface ILocationLayoutGeneralInfo {
+    id?: number;
+    locationId?: number;
+    locationLayoutId?: number;
+    versionName?: string;
+    startDate?: Date;
+    endDate?: Date;
+    filesCount?: number;
+    filesTotalSize?: number;
+    versionLayoutStatus?: string;
+    cad?: string;
+    approvalStatus?: string;
+    comments?: string;
+    createdDate?: Date;
+    createdBy?: string;
+    updatedDate?: Date;
+    updatedBy?: string;
+    globalName?: string;
+    locationType?: string;
+    globalCode?: string;
+    localShopCode?: string;
+    division?: IDivision;
+    company?: ICompany;
+    region?: IRegion;
+    subregion?: IRegion;
+    cluster?: ICluster;
+    country?: ICountry;
+    requestStatus?: string;
+    lastModifiedDate?: Date;
+    completion?: number;
+    activeStatus?: string;
+    localStoreName?: string;
+    totalCommercialSpace?: number;
+    totalSqm?: number;
+    operation?: IOperation;
+    airport?: IAirport;
+    terminal?: ITerminal;
+    city?: ICity;
+    branch?: IBranch;
+    backOffice?: IBackOffice;
+    localSellingCurrency?: ICurrency;
+    localReportingCurrency?: ICurrency;
+}

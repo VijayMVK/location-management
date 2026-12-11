@@ -1,0 +1,93 @@
+<div class="d-table">
+  <div mat-dialog-title class="p-3 d-flex justify-content-between">
+    <h4 class="modal-title">
+      {{ selectedField.label }} - Track Changes
+    </h4>
+    <button type="button" class="btn-close" mat-dialog-close></button>
+  </div>
+
+  <div class="d-table" mat-dialog-content>
+    <p-treeTable
+      #historyTreeTable
+      class="history-table"
+      [value]="rows"
+      [columns]="tableColumns"
+      [scrollable]="true"
+      scrollHeight="320px"
+      [ngClass]="treeTableVerticalScrollbarClass"
+      [resizableColumns]="true"
+      >
+    <ng-template pTemplate="header" let-columns>
+      <tr>
+        @for (col of columns; track col) {
+          <th
+            scope="col"
+            [ttSortableColumn]="col.sortField"
+            [ttSortableColumnDisabled]="!col.sortable"
+            ttResizableColumn
+            [ttResizableColumnDisabled]="!col.resizable"
+            class="locations-table-column"
+            >
+            <div class="d-flex justify-content-between header-wrapper">
+              <div class="header-text">{{ col.header }}</div>
+              @if (col.sortable) {
+                <p-treeTableSortIcon [field]="col.field" class="float-end"></p-treeTableSortIcon>
+              }
+            </div>
+          </th>
+        }
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-rowNode let-rowData="rowData" let-columns="columns">
+      <tr>
+        @for (col of columns; track col) {
+          <td>
+            @switch (col.type) {
+              @case ('expandable') {
+                @switch (selectedField.inputType) {
+                  @case ('radio') {
+                    <div>
+                      {{ rowData[col.field] | yesNo }}
+                    </div>
+                  }
+                  @default {
+                    <div>
+                      {{ rowData[col.field] }}
+                    </div>
+                  }
+                }
+              }
+              @case ('date') {
+                <div>
+                  {{ rowData[col.field] | date: 'dd/MM/yyyy hh:mm:ss a' }}
+                </div>
+              }
+              @case ('user') {
+                <div>
+                  {{ rowData[col.field] | titlecase }}
+                </div>
+              }
+              @default {
+                <div>
+                  {{ rowData[col.field] }}
+                </div>
+              }
+            }
+          </td>
+        }
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="emptymessage" let-columns>
+      <tr>
+        <td [attr.colspan]="columns.length" class="no-record-text fs-6">
+          No rows found
+        </td>
+      </tr>
+    </ng-template>
+  </p-treeTable>
+</div>
+
+<div mat-dialog-actions class="p-3 justify-content-end">
+  <button mat-button color="primary" mat-dialog-close><fa-icon icon="check"></fa-icon>&nbsp;<span>OK</span></button>
+</div>
+</div>

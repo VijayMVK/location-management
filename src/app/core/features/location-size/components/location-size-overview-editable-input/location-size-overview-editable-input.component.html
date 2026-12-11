@@ -1,0 +1,30 @@
+<div [ngClass]="{ 'pb-3': inputRef?.invalid && inputRef?.errors?.pattern && !field.focused }">
+  <mat-form-field class="w-75 font-size-14">
+    <mat-label class="input-label"
+      [ngStyle]="{ color: field | getColor: panelSection }">
+      @if(!!(field | getDescription: panelSection)) {
+        <mat-icon [matTooltip]="field | getDescription: panelSection" matTooltipPosition="above"
+        class="yellow-color me-1 info-icon">help</mat-icon>
+      }
+      {{ field | editableInputFieldProperty: panelSection: 'label' }}
+
+    </mat-label>
+    <input matInput [name]="(field | editableInputFieldProperty: panelSection: 'description') | removeSpaces"
+      type="text" #inputRef="ngModel" pattern="^\d{1,3}(,\d{3})*(\.\d{1,2})?$" jhiDigitsOnly
+      [ngModel]="field.focused ? inputText : (getDisplayValue() | number: '1.2-2')"
+      (ngModelChange)="onInputChange($event, field, panelSection)"
+      (focus)="onFocus($event, field, panelSection)"
+      [ngClass]="{'greyed-out pt-0': locationSqmData | isShopSizeDisabled: locationManagementPermissionsService: helperService}"
+      [disabled]="locationSqmData | isShopSizeDisabled: locationManagementPermissionsService: helperService"
+      [matTooltip]="locationSqmData | getTooltip: locationManagementPermissionsService: helperService"
+      (blur)="onBlur($event, field, panelSection)" />
+      <div matSuffix class="ps-1 fw-700"
+        [ngStyle]="{ color: field | editableInputFieldProperty: panelSection: 'rgbValue' }"
+        [innerHTML]="'m<sup>2</sup>' | unitSymbol: currentUnitOfMeasure"></div>
+        @if (inputRef?.invalid && inputRef?.errors?.pattern && !field.focused) {
+          <mat-error class="inline-error">
+            Two decimals at most are allowed.
+          </mat-error>
+        }
+      </mat-form-field>
+    </div>

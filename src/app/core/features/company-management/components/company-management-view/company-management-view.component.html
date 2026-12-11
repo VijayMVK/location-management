@@ -1,0 +1,113 @@
+<div class="tight-container m-3">
+  @for (header of headers; track locationManagementTrackByService.trackById(k, header); let k = $index) {
+    <div>
+      <div id="header-{{ k }}" [ngClass]="{ 'd-none': k === 1 }">
+        <div class="col-12 d-flex justify-content-between">
+          <h4 class="red-border">View Company: {{ companyDetails?.name }}</h4>
+          <div>
+            <button mat-raised-button color="warn" class="action-button" [routerLink]="['/companies/overview']">
+              <fa-icon icon="arrow-left"></fa-icon>&nbsp;
+              <span>Back</span>
+            </button>
+            <span [matTooltip]="(companyDetails | disableCompanyEdit) ? COMPANY_CANNOT_EDIT : 'Edit Company'"
+              matTooltipPosition="above" [ngClass]="{'greyed-out': companyDetails | disableCompanyEdit}"
+              *appCompanyHiddenForRoles="[USER_ROLE_TYPES.COMPANY_GUEST, USER_ROLE_TYPES.LOCATION_SIZE_MANAGER]">
+              @if (companyDetails) {
+                <button class="action-button" color="primary"
+                  [routerLink]="['/companies/edit', companyDetails.id]"
+                  [disabled]="companyDetails | disableCompanyEdit" mat-raised-button>
+                  <fa-icon icon="pencil-alt"></fa-icon>&nbsp;
+                  <span>Edit</span>
+                </button>
+              }
+            </span>
+          </div>
+        </div>
+        <app-company-management-status [companyId]="companyId" [companyStatus]="companyDetails?.requestStatus" [expandedTabs]="expandedTabs"></app-company-management-status>
+      </div>
+    </div>
+  }
+
+  <div>
+    <div class="d-flex">
+      <mat-accordion [multi]="true" class="col-12">
+        @for (section of sections; track locationManagementTrackByService.trackByName(i, section); let i = $index) {
+          <mat-expansion-panel
+            #panel
+            id="section.name"
+            class="px-4 mb-2 overflow-hidden"
+            [expanded]="expandedTabs[i]"
+            (opened)="expandedTabs[i] = true"
+            (closed)="expandedTabs[i] = false"
+            >
+            <mat-expansion-panel-header (keyup.tab)="panel.open()">
+              <mat-panel-title>
+                <h6 class="pt-2">{{ section.name }}</h6>
+              </mat-panel-title>
+            </mat-expansion-panel-header>
+            <hr class="mt-0 mb-2" />
+            @for (field of section.fields; track locationManagementTrackByService.trackByField($index, field)) {
+              <div class="row panel-row mb-1">
+                <div class=" d-flex col-6 col-lg-4 col-xl-3 fw-700">
+                  @if (companyDetails?.alreadyInSubmitStatus) {
+                    <span
+                      class="d-flex pe-3"
+                      [ngClass]="field | historyClass"
+                      (keydown)="($event.key === 'Enter' || $event.key === ' ') && companyManagementHistoryDialogService.openHistoryPopUp(field, dialog, companyId, dialogWidth)"
+                      matTooltip="Show Field History"
+                      matTooltipPosition="above"
+                      (keydown)="($event.key === 'Enter' || $event.key === ' ') && companyManagementHistoryDialogService.openHistoryPopUp(field, dialog, companyId, dialogWidth)"
+                      (click)="companyManagementHistoryDialogService.openHistoryPopUp(field, dialog, companyId, dialogWidth)"
+                      *appCompanyHiddenForRoles="[USER_ROLE_TYPES.COMPANY_GUEST]"
+                      >
+                      <mat-icon class="info-icon">history</mat-icon>
+                    </span>
+                  }
+                  <span>
+                    {{ field.label }}
+                  </span>
+                </div>
+                @if (companyDetails) {
+                  <div class="col-5 col-lg-7 col-xl-8">
+                    @switch (field.inputType) {
+                      @case ('radio') {
+                        {{ companyDetails[field.field] | yesNo }}
+                      }
+                      @case ('dropdown') {
+                        {{
+                        field.labelToDisplay
+                        ? companyDetails[field.field]?.[field.labelToDisplay]
+                        : companyDetails[field.field]
+                        }}
+                      }
+                      @case ('autocomplete') {
+                        {{
+                        field.labelToDisplay
+                        ? companyDetails[field.field]?.[field.labelToDisplay]
+                        : companyDetails[field.field]
+                        }}
+                      }
+                      @case ('infinite-scroll') {
+                        {{
+                        field.labelToDisplay
+                        ? companyDetails[field.field]?.[field.labelToDisplay]
+                        : companyDetails[field.field]
+                        }}
+                      }
+                      @case ('date') {
+                        {{ companyDetails[field.field] | date: 'dd/MM/yyyy' }}
+                      }
+                      @default {
+                        {{ companyDetails[field.field] }}
+                      }
+                    }
+                  </div>
+                }
+              </div>
+            }
+          </mat-expansion-panel>
+        }
+      </mat-accordion>
+    </div>
+  </div>
+</div>

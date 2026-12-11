@@ -1,0 +1,81 @@
+<div class="mx-3 layout-edit-page">
+  <mat-drawer-container [autosize]="true">
+    <mat-drawer #drawer mode="side" [opened]="true">
+      <div class="me-4">
+        @if (!!locationDetails) {
+          <jhi-location-layout-navigation-summary [locationDetails]="locationDetails">
+          </jhi-location-layout-navigation-summary>
+        }
+        <br />
+        @if (!!locationDetails) {
+          <jhi-location-layout-versions-tree [locationDetails]="locationDetails"
+            (layoutSelected)="receiveSelectedLayout($event)">
+          </jhi-location-layout-versions-tree>
+        }
+      </div>
+    </mat-drawer>
+
+    <mat-drawer-content class="d-flex flex-column">
+      <button mat-mini-fab color="warn" (click)="drawer.toggle()">
+        <mat-icon class="drawer-icon">{{ drawer.opened ? 'keyboard_arrow_left' : 'keyboard_arrow_right' }}</mat-icon>
+      </button>
+
+      @if (!locationLayoutEditViewDataService.dialogRef) {
+        <lm-jhi-alert></lm-jhi-alert>
+      }
+      @if (!(selectedLayout | isArchiveVersionsNodeSelected)) {
+        <jhi-location-layout-header-bar
+          class="mx-3" [layout]="selectedLayout" [locationDetails]="locationDetails"
+        [isPageInEditMode]="isPageInEditMode" [layoutDetails]="selectedLayout"></jhi-location-layout-header-bar>
+      }
+
+      <jhi-location-layout-action-bar class="mx-3" [layout]="selectedLayout" [locationDetails]="locationDetails"
+        [highlightDetail]="!!locationDetails && !!selectedLayout && !!layoutDetailsOpened"
+        [highlightPreview]="previewOpened" [isPageInEditMode]="isPageInEditMode"
+        (viewModeChanged)="receiveViewMode($event)" (layoutDetailsOpened)="openLayoutDetails()"
+        (previewOpened)="openPreview()">
+      </jhi-location-layout-action-bar>
+
+      @if (!!locationDetails && !!selectedLayout && !!layoutDetailsOpened) {
+        <jhi-location-layout-details class="m-3"
+          [locationDetails]="locationDetails"
+          [layoutDetails]="(selectedLayout | isArchiveVersionsNodeSelected) ? archivedLayout : updatableSelectedLayout"
+          [isPageInEditMode]="isPageInEditMode" (layoutDetailsSaved)="updateSelectedLayout($event)"
+          (layoutDetailsClosed)="closeLayoutDetails()">
+        </jhi-location-layout-details>
+      }
+
+      <div class="d-flex mx-3">
+        <div [ngClass]="(fileDetails || previewOpened) ? 'col-6': 'col-12'" class="p-0">
+          @if (!(selectedLayout | isArchiveVersionsNodeSelected) && !!viewMode) {
+            <jhi-location-layout-uploaded-files
+              [viewMode]="viewMode" [selectedLayout]="selectedLayout" [isPageInEditMode]="isPageInEditMode">
+            </jhi-location-layout-uploaded-files>
+          }
+        </div>
+
+        @if (fileDetails || previewOpened) {
+          <div class="col-6 pr-0">
+            @if (fileDetails) {
+              <jhi-location-layout-file-details [fileDetails]="fileDetails"
+              (closed)="closeFileDetails()"></jhi-location-layout-file-details>
+            }
+            @if (previewOpened) {
+              <jhi-location-layout-preview [selectedLayout]="selectedLayout">
+              </jhi-location-layout-preview>
+            }
+          </div>
+        }
+      </div>
+
+      @if (selectedLayout | isArchiveVersionsNodeSelected) {
+        <div class="mx-3 mt-2">
+          <jhi-location-layout-archived-versions [locationDetails]="locationDetails"
+            (layoutDetailsOpened)="openLayoutDetails($event)">
+          </jhi-location-layout-archived-versions>
+        </div>
+      }
+    </mat-drawer-content>
+
+  </mat-drawer-container>
+</div>

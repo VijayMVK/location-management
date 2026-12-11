@@ -1,0 +1,43 @@
+<div class="d-flex" [ngClass]="{ 'justify-content-center': !hasUploadAccess }">
+  @if (hasUploadAccess) {
+    <span matTooltip="Upload PAX Data" matTooltipPosition="above">
+      <button mat-raised-button color="primary" class="me-1 icon-button" (click)="openUploadDialog()">
+        <fa-icon icon="plus" class="icon-size"> </fa-icon>
+      </button>
+    </span>
+  }
+
+  @if (canExportByMainShop) {
+    <span matTooltip="Download Excel" matTooltipPosition="above">
+      <button id="downloadMenuPax" mat-raised-button color="primary" [matMenuTriggerFor]="exportMenu" class="me-2 icon-button">
+        <fa-icon icon="download" class="icon-size"></fa-icon>
+      </button>
+      <mat-menu #exportMenu="matMenu" class="actions-menu">
+        <button
+          id="downloadSummaryPaxReport"
+          mat-menu-item
+          (click)="exportExcel(true)"
+          [matTooltip]="PAX_SUMMARY_EXPORT_TOOLTIP"
+          matTooltipPosition="above"
+          >
+          <fa-icon icon="file-excel" class="primary icon-size"></fa-icon>&nbsp;&nbsp;Summary PAX Report
+        </button>
+        <button
+          id="downloadFullPAXReport"
+          mat-menu-item
+          (click)="exportExcel(false)"
+          [matTooltip]="PAX_FULL_EXPORT_TOOLTIP"
+          matTooltipPosition="below"
+          >
+          <fa-icon icon="file-excel" class="primary icon-size"></fa-icon>&nbsp;&nbsp;Full PAX Report
+        </button>
+      </mat-menu>
+    </span>
+  } @else {
+    <span matTooltip="Export Excel" matTooltipPosition="above">
+      <button mat-raised-button color="primary" class="icon-button" (click)="exportExcel(false)">
+        <fa-icon icon="file-excel" class="primary icon-size"> </fa-icon>
+      </button>
+    </span>
+  }
+</div>

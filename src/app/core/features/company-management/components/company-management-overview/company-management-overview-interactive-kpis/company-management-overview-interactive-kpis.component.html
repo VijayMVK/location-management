@@ -1,0 +1,45 @@
+<div class="d-flex py-1">
+    <div
+        id="totalCompanies"
+        class="red-box me-3 selectable d-flex flex-column justify-content-between"
+        [ngClass]="{ 'selected-kpi': selectedKPIList === TOTAL_COMPANIES_KPI }"
+        (keydown)="($event.key === 'Enter' || $event.key === ' ' || $event.key === 'Space') && getCompaniesByKpiStatus(TOTAL_COMPANIES_KPI)"
+        (click)="getCompaniesByKpiStatus(TOTAL_COMPANIES_KPI)"
+    >
+        <p>Total Companies</p>
+        <p class="text-end">{{ kpiInfo?.totalCompanies }}</p>
+    </div>
+
+    <div
+        id="approvedRequests"
+        class="red-box me-3 selectable d-flex flex-column justify-content-between"
+        [ngClass]="{ 'selected-kpi': selectedKPIList === APPROVED_REQUESTS_KPI }"
+        (keydown)="($event.key === 'Enter' || $event.key === ' ' || $event.key === 'Space') && getCompaniesByKpiStatus(APPROVED_REQUESTS_KPI)"
+        (click)="getCompaniesByKpiStatus(APPROVED_REQUESTS_KPI)"
+    >
+        <p>Approved Requests</p>
+        <p class="text-end">{{ kpiInfo?.approvedRequests }}</p>
+    </div>
+
+    <div
+        id="draftRequests"
+        class="red-box me-3 selectable d-flex flex-column justify-content-between"
+        [ngClass]="{ 'selected-kpi': selectedKPIList === DRAFT_REQUESTS_KPI }"
+        (keydown)="($event.key === 'Enter' || $event.key === ' ' || $event.key === 'Space') && getCompaniesByKpiStatus(DRAFT_REQUESTS_KPI)"
+        (click)="getCompaniesByKpiStatus(DRAFT_REQUESTS_KPI)"
+    >
+        <p>Draft Requests</p>
+        <p class="text-end">{{ kpiInfo?.draftRequests }}</p>
+    </div>
+
+    <div
+        id="pendingApprovalRequests"
+        class="red-box me-3 selectable d-flex flex-column justify-content-between"
+        [ngClass]="{ 'selected-kpi': selectedKPIList === PENDING_APPROVAL_KPI }"
+        (keydown)="($event.key === 'Enter' || $event.key === ' ' || $event.key === 'Space') && getCompaniesByKpiStatus(PENDING_APPROVAL_KPI)"
+        (click)="getCompaniesByKpiStatus(PENDING_APPROVAL_KPI)"
+    >
+        <p>Pending Approval Requests</p>
+        <p class="text-end">{{ kpiInfo?.pendingApprovalRequests || 0 }}</p>
+    </div>
+</div>

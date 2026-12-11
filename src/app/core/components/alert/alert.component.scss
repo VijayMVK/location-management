@@ -1,0 +1,11 @@
+@import '../../../../assets/scss/dufry-variables';
+
+.alert-success {
+    background-color: $green-lime-100;
+    color: $green-lime-800;
+}
+
+.alert-danger {
+    background-color: $dufry-heat-red-100;
+    color: $dufry-heat-red-800;
+}

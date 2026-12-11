@@ -1,0 +1,29 @@
+.site-creation-dashboard-summary {
+	display: block;
+	margin: 0.25rem 0 0.75rem;
+
+	&__state {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+		min-height: 6.5rem;
+		padding: 1rem 0.25rem;
+	}
+
+	av-kpi {
+		width: 100%;
+	}
+
+	av-kpi-item {
+		flex: 1 1 0;
+	}
+
+	av-kpi-item.av-kpi-item--visual-positive:before {
+		background-color: #252525;
+	}
+
+	av-kpi-item.av-kpi-item--visual-positive .av-kpi-item__data,
+	av-kpi-item.av-kpi-item--visual-positive .av-kpi-item__measure {
+		color: #22c55e;
+	}
+}

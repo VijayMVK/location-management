@@ -1,0 +1,223 @@
+<div mat-dialog-title class="d-flex justify-content-between align-items-center px-3">
+  <h4 class="mb-0 me-3">
+    Bulk Update Location Size Information
+  </h4>
+  <div class="upload-summary pe-2">
+    <p>Total Items Uploaded: {{ fileSummary ? fileSummary.totalRowsUploaded : 0 }}</p>
+    <p class="green-text">Items Accepted: {{ fileSummary ? fileSummary.accepted : 0 }}</p>
+    <p class="red-text">Items Not Accepted: {{ fileSummary ? fileSummary.notAccepted : 0 }}</p>
+  </div>
+  <button type="button" class="btn-close" (click)="close()"></button>
+</div>
+
+<div mat-dialog-content>
+  <lm-jhi-alert></lm-jhi-alert>
+  <form #massUpdateForm="ngForm">
+    <div class="row">
+      <div class="col-6 ps-0">
+        <span>Subregion:</span>
+        <mat-form-field class="w-100">
+          <mat-label>Select Subregion</mat-label>
+          <input
+            matInput
+            jhiLMPreventUnwantedKeys
+            [matAutocomplete]="subregionsAutocomplete"
+            name="subregionInput"
+            #subregionInput="ngModel"
+            [(ngModel)]="selectedSubregion"
+            required
+            [disabled]="hasOnlyOneSubregion()"
+            (focus)="onSubregionsSearch($event)"
+            (keyup)="onSubregionsSearch($event)"
+            (blur)="onSubregionsBlur()"
+            />
+            <mat-autocomplete
+              #subregionsAutocomplete="matAutocomplete"
+              [displayWith]="searchDisplayFn"
+              (optionSelected)="getCompaniesBySubregion()"
+              class="overflow-auto"
+              >
+              @for (subregion of visibleSubregions; track locationManagementTrackByService.trackById($index, subregion)) {
+                <mat-option
+                  [value]="subregion"
+                  >
+                  {{ subregion.label }}
+                </mat-option>
+              }
+            </mat-autocomplete>
+
+            @if (subregionInput.invalid && subregionInput.errors.required) {
+              <mat-error class="inline-error">
+                This field is required.
+              </mat-error>
+            }
+            @if (!!selectedSubregion) {
+              <button
+                matSuffix
+                mat-icon-button
+                aria-label="Clear"
+                (click)="selectedSubregion = selectedCompany = null; $event.stopPropagation()"
+                >
+                <mat-icon class="close-icon">close</mat-icon>
+              </button>
+            }
+          </mat-form-field>
+        </div>
+        <div class="col-6 pe-0">
+          <span>Company:</span>
+          <mat-form-field
+            class="w-100"
+            matTooltip="You must first choose a subregion"
+            [matTooltipDisabled]="!companyInput.disabled"
+            matTooltipPosition="above"
+            >
+            <mat-label>Select Company</mat-label>
+            <input
+              matInput
+              jhiLMPreventUnwantedKeys
+              [matAutocomplete]="companyAutocomplete"
+              name="companyInput"
+              #companyInput="ngModel"
+              [(ngModel)]="selectedCompany"
+              required
+              [disabled]="!selectedSubregion || hasOnlyOneCompany()"
+              (focus)="onCompaniesSearch($event)"
+              (keyup)="onCompaniesSearch($event)"
+              (blur)="onCompaniesBlur()"
+              />
+              <mat-autocomplete #companyAutocomplete="matAutocomplete" [displayWith]="searchDisplayFn" class="overflow-auto">
+                @for (company of visibleCompanies; track locationManagementTrackByService.trackById($index, company)) {
+                  <mat-option
+                    [value]="company"
+                    >
+                    {{ company.label }}
+                  </mat-option>
+                }
+              </mat-autocomplete>
+
+              @if (companyInput.invalid && companyInput.errors.required) {
+                <mat-error class="inline-error">
+                  This field is required.
+                </mat-error>
+              }
+              @if (!!selectedCompany) {
+                <button
+                  matSuffix
+                  mat-icon-button
+                  aria-label="Clear"
+                  (click)="selectedCompany = null; $event.stopPropagation()"
+                  >
+                  <mat-icon class="close-icon">close</mat-icon>
+                </button>
+              }
+            </mat-form-field>
+          </div>
+          <div class="col-6 ps-0">
+            <span>Month:</span>
+            <mat-form-field class="w-100">
+              <mat-label>Select Month</mat-label>
+              <input
+                matInput
+                readonly
+                name="periodInput"
+                [min]="currentPeriod"
+                [max]="oneYearInAdvance"
+                #periodInput="ngModel"
+                required
+                [matDatepicker]="periodPicker"
+                (click)="periodPicker.open()"
+                [(ngModel)]="selectedPeriod"
+                />
+                <mat-datepicker-toggle matSuffix [for]="periodPicker"></mat-datepicker-toggle>
+                <mat-datepicker
+                  panelClass="month-year-picker"
+                  (monthSelected)="updateModel($event, periodPicker)"
+                  #periodPicker
+                  startView="year"
+                ></mat-datepicker>
+                @if (periodInput.invalid && periodInput.errors.required) {
+                  <mat-error class="inline-error">
+                    This field is required.
+                  </mat-error>
+                }
+                @if (!!selectedPeriod) {
+                  <button
+                    matSuffix
+                    mat-icon-button
+                    aria-label="Clear"
+                    (click)="selectedPeriod = null; $event.stopPropagation()"
+                    >
+                    <mat-icon class="close-icon">close</mat-icon>
+                  </button>
+                }
+              </mat-form-field>
+            </div>
+          </div>
+        </form>
+
+        @if (doneParsing) {
+          <div>
+            <div>
+              @switch (fileStatus) {
+                @case (FILE_STATUS.SUCCESS) {
+                  <p class="mt-4 mb-0 fw-700 green-text">
+                    The file was uploaded successfully!
+                  </p>
+                }
+                @case (FILE_STATUS.PARTIAL) {
+                  <div>
+                    <jhi-partial-submitted-section
+                      [mappingErrors]="fileSummary?.mappingErrors"
+                      [fileId]="fileId"
+                    ></jhi-partial-submitted-section>
+                  </div>
+                }
+                @case (FILE_STATUS.ERROR) {
+                  <div>
+                    <jhi-partial-submitted-section
+                      [mappingErrors]="fileSummary?.mappingErrors"
+                      [fileId]="fileId"
+                    ></jhi-partial-submitted-section>
+                  </div>
+                }
+                @case (FILE_STATUS.FAILED) {
+                  <div>
+                    <p class="mt-4 mb-0 fw-700 text-danger">
+                      The file could not be uploaded!
+                    </p>
+                    @for (excelError of fileSummary.excelErrors; track excelError) {
+                      <ul>
+                        <li class="text-danger">{{ excelError.error }}</li>
+                      </ul>
+                    }
+                  </div>
+                }
+              }
+            </div>
+          </div>
+        }
+      </div>
+
+      @if (!!massUpdateForm) {
+        <div mat-dialog-actions class="p-3 justify-content-between">
+          <button mat-raised-button class="fixed-height-action" color="primary" [disabled]="!massUpdateForm?.valid" (click)="downloadTemplate()">
+            <fa-icon icon="download" class="icon-size"></fa-icon>&nbsp; Download Template
+          </button>
+          <label
+            for="uploadItems"
+            class="mx-0 mat-primary fixed-height-action"
+            [ngClass]="massUpdateForm?.valid ? 'mat-raised-button' : 'mat-button disabled-button'"
+            >
+            <fa-icon icon="upload" class="icon-size"></fa-icon>&nbsp; Upload Items
+            <input
+              type="file"
+              class="d-none"
+              #fileInput
+              id="uploadItems"
+              accept=".xls, .xlsm, .xlsx"
+              [disabled]="!massUpdateForm?.valid"
+              (change)="uploadTemplate($event)"
+              />
+            </label>
+          </div>
+        }

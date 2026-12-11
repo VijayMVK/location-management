@@ -1,0 +1,33 @@
+<mat-paginator class="location-size-partial-submitted-paginator" [length]="totalRecords" [pageSize]="pageSize" [pageSizeOptions]="[10, 20, 50]"> </mat-paginator>
+<div class="d-flex align-items-center">
+  <div class="ps-2 pe-4" matTooltip="Download Errors File" matTooltipPosition="above">
+    <fa-icon icon="download" class="icon-size cursor-pointer href-style"
+      (keydown)="($event.key === 'Enter' || $event.key === ' ') && downloadErrorsFile()"
+    (click)="downloadErrorsFile()"></fa-icon>
+    &nbsp;
+  </div>
+
+  <p class="fw-500 m-0 pt-1">Please see below the details for the rows with errors:</p>
+</div>
+<mat-table mat-table matSort class="mapping-errors-table w-100" [dataSource]="mappingErrorsDataSource">
+  @for (col of dataSourceFields.templateColumns; track col; let i = $index) {
+    <ng-container [matColumnDef]="col">
+        <mat-header-cell *matHeaderCellDef mat-sort-header>
+            {{ dataSourceFields.fields[i].header }}
+        </mat-header-cell>
+        <mat-cell *matCellDef="let mappingError">
+            <div class="w-100 text-overflow" [matTooltip]="mappingError[col]" matTooltipPosition="above">
+                {{ mappingError[col] }}
+            </div>
+        </mat-cell>
+    </ng-container>
+  }
+
+  <mat-header-row *matHeaderRowDef="dataSourceFields.templateColumns"></mat-header-row>
+  <mat-row
+    *matRowDef="let row; columns: dataSourceFields.templateColumns"
+    class="d-flex align-items-center"
+    [ngClass]="row.errorList && row.errorList.split(';').length <= 1 ? 'single-error-row-height' : 'multiple-error-row-height'"
+    >
+  </mat-row>
+</mat-table>

@@ -1,0 +1,28 @@
+<div class="location-details-section px-2 py-1">
+    <div class="row">
+        @if(relations()?.predecessor?.length) {
+            <span class="col-6 fw-700">Predecessor</span>
+            <span class="col-6">
+                {{relations()?.predecessor?.[0]?.linkedLocationName}}
+            </span>
+        }
+        @if(relations()?.successor?.length) {
+            <span class="col-6 fw-700">Successor</span>
+            <span class="col-6">
+                {{relations()?.successor?.[0]?.linkedLocationName}}
+            </span>
+        }
+        @if(relations()?.parent?.length) {
+            <span class="col-6 fw-700">Parent</span>
+            <span class="col-6">
+                {{relations()?.parent?.[0]?.linkedLocationName}}
+            </span>
+        }
+        @if(relations()?.children?.length) {
+            <span class="col-6 fw-700">Children</span>
+            <span class="col-6">
+                {{relations()?.children | organicGrowthChildDisplay}}
+            </span>
+        }
+    </div>
+</div>

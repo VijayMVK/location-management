@@ -1,0 +1,45 @@
+<form [formGroup]="identityForm">
+	<av-fieldset title="Location identity">
+		<div class="classification-fields">
+			<div class="classification-fields__column">
+				<av-form-field
+					label="Local Name"
+					required
+					avTooltip
+					tooltipType="black_night"
+					[tooltipText]="localNameTooltip"
+					tooltipPosition="top"
+				>
+					<input
+						avInput
+						formControlName="localName"
+						(blur)="onLocalNameBlur()"
+						maxlength="100"
+						placeholder="Enter the Local Name"
+					/>
+					<av-error>Local Name is required.</av-error>
+				</av-form-field>
+
+				<av-form-field
+					label="ERPs Destination"
+					avTooltip
+					tooltipType="black_night"
+					[tooltipText]="erpTypeTooltip"
+					tooltipPosition="top"
+					required
+				>
+					<av-single-select
+						formControlName="erpsDestination"
+						[items]="erpTypeOptions()"
+						placeholder="Select an ERP Type"
+					></av-single-select>
+					<av-error>ERP Type is required.</av-error>
+				</av-form-field>
+			</div>
+
+			<div
+				class="classification-fields__column classification-fields__column--derived"
+			></div>
+		</div>
+	</av-fieldset>
+</form>

@@ -1,0 +1,58 @@
+<section
+	aria-label="Site creation summary"
+	[attr.aria-busy]="loading()"
+>
+	@if (loading()) {
+		<div class="site-creation-dashboard-summary__state">
+			<av-loader
+				type="circular"
+				size="s"
+				loadingLabel="Loading summary…"
+				labelPosition="right"
+			/>
+		</div>
+	} @else if (error()) {
+		<div class="site-creation-dashboard-summary__state">
+			<av-alert
+				severity="negative"
+				title="Summary unavailable"
+				[closable]="false"
+			>
+				Operational summary could not be loaded.
+			</av-alert>
+			<av-button
+				typeSeverity="secondary"
+				label="Retry"
+				(keydown.enter)="retry.emit()"
+				(click)="retry.emit()"
+			/>
+		</div>
+	} @else {
+		@if (summary(); as data) {
+			<av-kpi direction="horizontal" wrap="nowrap">
+				@for (count of data.counts; track count.key) {
+					<av-kpi-item
+						[title]="count.label"
+						[data]="count.count + ''"
+						[measure]="count.unit"
+						[percentage]="null"
+						[readonly]="true"
+						visualType="default"
+					/>
+				}
+				@for (metric of data.metrics; track metric.key) {
+					<av-kpi-item
+						[title]="metric.label"
+						[data]="metric.displayValue"
+						[measure]="metric.unit"
+						[subtitle]="metric.bottleneck ? 'Bottleneck' : null"
+						[percentage]="null"
+						[readonly]="true"
+						[visualType]="metric.empty ? 'default' : 'positive'"
+						[attr.title]="metric.title"
+					/>
+				}
+			</av-kpi>
+		}
+	}
+</section>

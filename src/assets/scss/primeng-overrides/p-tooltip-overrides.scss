@@ -1,0 +1,19 @@
+@import '../dufry-variables';
+
+.p-tooltip {
+    .p-tooltip-text {
+        background-color: $night-600;
+    }
+    &.p-tooltip-top .p-tooltip-arrow {
+        border-top-color: $night-600;
+    }
+    &.p-tooltip-bottom .p-tooltip-arrow {
+        border-bottom-color: $night-600;
+    }
+    &.p-tooltip-right .p-tooltip-arrow {
+        border-right-color: $night-600;
+    }
+    &.p-tooltip-left .p-tooltip-arrow {
+        border-left-color: $night-600;
+    }
+}

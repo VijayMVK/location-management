@@ -1,0 +1,73 @@
+av-wizard.lm-avolta-wizard {
+	.av-wizard-step__label {
+		text-transform: uppercase;
+		font-size: medium;
+		color: var(--avl-color-main-night);
+	}
+	.av-wizard-step__sub-label {
+		color: var(--avl-color-night-300);
+	}
+
+	.av-wizard-step.av-wizard-step--status-completed {
+		.av-wizard-step__indicator {
+			background-color: var(--avl-color-semantic-background-success);
+			border-width: 2px;
+			border-style: solid;
+			border-color: var(--avl-color-semantic-success);
+		}
+		&:hover .av-wizard-step__indicator {
+			background-color: color-mix(
+				in srgb,
+				var(--avl-color-semantic-background-success) 85%,
+				var(--avl-color-semantic-success)
+			);
+			opacity: 1;
+		}
+		.av-wizard-step__connector {
+			height: 2px;
+			background-color: var(--avl-color-semantic-success);
+		}
+		.av-icon {
+			color: var(--avl-color-semantic-success);
+		}
+		.av-wizard-step__label {
+			color: var(--avl-color-semantic-success);
+		}
+	}
+
+	.av-wizard-step.av-wizard-step--status-active {
+		.av-wizard-step__number {
+			color: var(--avl-color-semantic-info);
+		}
+		.av-wizard-step__indicator {
+			background: var(--avl-color-semantic-background-info);
+			border-width: 2px;
+			border-style: solid;
+			border-color: var(--avl-color-semantic-info);
+
+			.av-icon {
+				color: var(--avl-color-semantic-info);
+			}
+		}
+		.av-wizard-step__connector {
+			height: 2px;
+			background-color: var(--avl-color-semantic-info);
+		}
+		&:hover .av-wizard-step__indicator {
+			background-color: color-mix(
+				in srgb,
+				var(--avl-color-semantic-background-info) 85%,
+				var(--avl-color-semantic-info)
+			);
+			opacity: 1;
+		}
+		.av-wizard-step__label {
+			font-size: medium;
+			color: var(--avl-color-semantic-info);
+		}
+	}
+
+	.av-wizard-step.av-wizard-step--status-pending .av-wizard-step__label {
+		color: var(--avl-color-main-night);
+	}
+}

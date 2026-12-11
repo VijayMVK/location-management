@@ -1,0 +1,48 @@
+<av-modal-content>
+	<div class="site-creation-decision-dialog">
+		<p class="site-creation-decision-dialog__lede">
+			@if (isReturn) {
+				Return <strong>{{ data.requestCode }}</strong> for modification.
+			} @else {
+				Reject <strong>{{ data.requestCode }}</strong>. A reason is optional.
+			}
+		</p>
+
+		<form [formGroup]="form" class="site-creation-decision-dialog__form">
+			<av-form-field
+				[label]="isReturn ? 'Reason' : 'Reason (optional)'"
+				[attr.required]="isReturn ? '' : null"
+			>
+				<textarea
+					avTextarea
+					aria-label="Reason"
+					formControlName="reason"
+					rows="5"
+					[attr.maxlength]="1000"
+					[placeholder]="isReturn ? 'Explain what needs to change' : 'Optional comment'"
+				></textarea>
+				@if (isReturn) {
+					<av-error>Reason is required.</av-error>
+				}
+			</av-form-field>
+		</form>
+	</div>
+</av-modal-content>
+
+<av-modal-footer>
+	<div class="site-creation-decision-dialog__footer">
+		<av-button
+			typeSeverity="tertiary"
+			label="Cancel"
+			(keydown.enter)="cancel()"
+			(click)="cancel()"
+		></av-button>
+		<av-button
+			typeSeverity="primary"
+			[label]="confirmLabel"
+			[negative]="!isReturn"
+			(keydown.enter)="confirm()"
+			(click)="confirm()"
+		></av-button>
+	</div>
+</av-modal-footer>

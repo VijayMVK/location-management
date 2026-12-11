@@ -1,0 +1,493 @@
+@if (canSkipEnrichment() && !skipInfoDismissed()) {
+	<av-alert
+		severity="info"
+		icon="info"
+		(dismissed)="skipInfoDismissed.set(true)"
+	>
+		All fields below are optional. You may leave Step 6 empty and hit Skip
+		to continue.
+	</av-alert>
+}
+
+<form [formGroup]="enrichmentForm">
+	<av-fieldset title="Currency and operational enrichment">
+		<div class="classification-fields">
+			<div class="classification-fields__column">
+				<av-form-field
+					label="Local Selling Currency"
+					avTooltip
+					tooltipType="black_night"
+					[tooltipText]="localSellingCurrencyTooltip"
+					tooltipPosition="top"
+				>
+					<av-single-select
+						formControlName="localSellingCurrency"
+						[items]="localSellingCurrencyOptions()"
+						placeholder="Select a Currency"
+					></av-single-select>
+				</av-form-field>
+
+				<av-form-field
+					#contractualSpaceField
+					label="Total Contractual Space"
+					avTooltip
+					tooltipType="black_night"
+					[tooltipText]="totalContractualSpaceTooltip"
+					tooltipPosition="top"
+				>
+					<input
+						[id]="contractualSpaceField.idSelector()"
+						aria-label="Total Contractual Space"
+						avInputNumber
+						formControlName="totalContractualSpace"
+						[min]="0"
+						[max]="maximumSpaceSqm"
+						[minFractionDigits]="0"
+						[maxFractionDigits]="2"
+						suffix=" m²"
+						placeholder="Enter the contractual space"
+					/>
+					<av-error>
+						Enter a contractual space from 0 to 9,200 m² with up to
+						2 decimal places.
+					</av-error>
+				</av-form-field>
+
+				<av-form-field
+					label="POS Technology"
+					avTooltip
+					tooltipType="black_night"
+					[tooltipText]="posTechnologyTooltip"
+					tooltipPosition="top"
+				>
+					<av-single-select
+						formControlName="posTechnology"
+						[items]="posTechnologyOptions()"
+						placeholder="Select a POS Technology"
+					></av-single-select>
+				</av-form-field>
+
+				<av-form-field
+					#posCountField
+					label="Number of POS deployed"
+					avTooltip
+					tooltipType="black_night"
+					[tooltipText]="numberOfPosDeployedTooltip"
+					tooltipPosition="top"
+				>
+					<input
+						[id]="posCountField.idSelector()"
+						aria-label="Number of POS deployed"
+						avInputNumber
+						formControlName="numberOfPosDeployed"
+						[min]="0"
+						[max]="1000"
+						placeholder="Enter the number of POS units"
+					/>
+					<av-error>Enter a number from 0 to 1000.</av-error>
+				</av-form-field>
+			</div>
+
+			<div
+				class="classification-fields__column classification-fields__column--derived"
+			>
+				<div
+					class="classification-field"
+					[class.classification-field--inactive]="
+						posTechnologyTypeOptions().length === 0
+					"
+					avTooltip
+					tooltipType="black_night"
+					[tooltipText]="posTechnologyTypeTooltip()"
+					tooltipPosition="top"
+				>
+					<av-form-field
+						label="POS Technology Type"
+					>
+						<av-single-select
+							formControlName="posTechnologyType"
+							[items]="posTechnologyTypeOptions()"
+							placeholder="Select a POS Technology Type"
+						></av-single-select>
+					</av-form-field>
+				</div>
+
+				<app-week-time-setting
+					[disabled]="isScheduleDisabled()"
+					[is24HoursValue]="is24HoursValue()"
+					(is24HoursValueChange)="onIs24HoursValueChange($event)"
+					[locationWorkingDays]="savedLocationWorkingDays()"
+					(workingDaysChange)="onWorkingDaysChange($event)"
+					(workingDaysEdited)="onWorkingDaysEdited()"
+				></app-week-time-setting>
+				@if (
+					enrichmentForm.controls.locationWorkingDays.hasError(
+						'requiredWorkingDayTimes'
+					)
+				) {
+					<av-alert
+						severity="negative"
+						[closable]="false"
+						role="alert"
+					>
+						Enter both From Time and To Time for each open day.
+					</av-alert>
+				}
+			</div>
+		</div>
+	</av-fieldset>
+
+	<av-fieldset title="Physical enrichment">
+		<div class="classification-fields">
+			<div class="classification-fields__column">
+				<av-form-field
+					#latitudeField
+					label="GPS Latitude"
+					avTooltip
+					tooltipType="black_night"
+					[tooltipText]="gpsLatitudeTooltip"
+					tooltipPosition="top"
+				>
+					<input
+						[id]="latitudeField.idSelector()"
+						aria-label="GPS Latitude"
+						avInputNumber
+						formControlName="gpsLatitude"
+						[min]="-90"
+						[max]="90"
+						[minFractionDigits]="0"
+						[maxFractionDigits]="6"
+						placeholder="Enter the GPS Latitude"
+					/>
+					<av-error>
+						GPS Latitude must be between -90 and 90.
+					</av-error>
+				</av-form-field>
+
+				<av-form-field
+					#longitudeField
+					label="GPS Longitude"
+					avTooltip
+					tooltipType="black_night"
+					[tooltipText]="gpsLongitudeTooltip"
+					tooltipPosition="top"
+				>
+					<input
+						[id]="longitudeField.idSelector()"
+						aria-label="GPS Longitude"
+						avInputNumber
+						formControlName="gpsLongitude"
+						[min]="-180"
+						[max]="180"
+						[minFractionDigits]="0"
+						[maxFractionDigits]="6"
+						placeholder="Enter the GPS Longitude"
+					/>
+					<av-error>
+						GPS Longitude must be between -180 and 180.
+					</av-error>
+				</av-form-field>
+			</div>
+
+			<div class="classification-fields__column classification-fields__column--derived">
+			</div>
+		</div>
+	</av-fieldset>
+
+	<av-fieldset title="Contract and landlord enrichment">
+		<div class="classification-fields">
+			<div class="classification-fields__column">
+				<av-form-field
+					#contractCodeField
+					label="Contract Code"
+					avTooltip
+					tooltipType="black_night"
+					[tooltipText]="contractCodeTooltip"
+					tooltipPosition="top"
+				>
+					<input
+						avInput
+						[id]="contractCodeField.idSelector()"
+						aria-label="Contract Code"
+						formControlName="contractCode"
+						placeholder="Enter the Contract Code"
+					/>
+				</av-form-field>
+
+				<av-form-field
+					#contractDescriptionField
+					label="Contract Description"
+					avTooltip
+					tooltipType="black_night"
+					[tooltipText]="contractDescriptionTooltip"
+					tooltipPosition="top"
+				>
+					<input
+						avInput
+						[id]="contractDescriptionField.idSelector()"
+						aria-label="Contract Description"
+						formControlName="contractDescription"
+						placeholder="Enter the Contract Description"
+					/>
+				</av-form-field>
+
+				<av-form-field
+					#landlordCodeField
+					label="Landlord Code"
+					avTooltip
+					tooltipType="black_night"
+					[tooltipText]="landlordCodeTooltip"
+					tooltipPosition="top"
+				>
+					<input
+						avInput
+						[id]="landlordCodeField.idSelector()"
+						aria-label="Landlord Code"
+						formControlName="landlordCode"
+						placeholder="Enter the Landlord Code"
+					/>
+				</av-form-field>
+
+				<av-form-field
+					#landlordDescriptionField
+					label="Landlord Description"
+					avTooltip
+					tooltipType="black_night"
+					[tooltipText]="landlordDescriptionTooltip"
+					tooltipPosition="top"
+				>
+					<input
+						avInput
+						[id]="landlordDescriptionField.idSelector()"
+						aria-label="Landlord Description"
+						formControlName="landlordDescription"
+						placeholder="Enter the Landlord Description"
+					/>
+				</av-form-field>
+			</div>
+		</div>
+	</av-fieldset>
+
+
+	<av-fieldset title="Commercial and business enrichment">
+		<div class="classification-fields">
+			<div class="classification-fields__column">
+				<av-form-field
+					label="Location Brand"
+					avTooltip
+					tooltipType="black_night"
+					[tooltipText]="locationBrandTooltip"
+					tooltipPosition="top"
+				>
+					<av-single-select
+						formControlName="locationBrand"
+						[items]="locationBrandOptions()"
+						placeholder="Select a Location Brand"
+					></av-single-select>
+				</av-form-field>
+
+				<div
+					avTooltip
+					tooltipType="black_night"
+					[tooltipText]="isMainShopWalkthroughTooltip()"
+					tooltipPosition="top"
+				>
+					<av-checkbox
+						formControlName="isMainShopWalkthrough"
+						label="Main Shop Is Walkthrough"
+					></av-checkbox>
+				</div>
+
+				<av-form-field label="Operations Grouping" [clearIcon]="true">
+					<input
+						avInput
+						type="text"
+						aria-label="Operations Grouping"
+						formControlName="operationsGrouping"
+						[attr.maxlength]="100"
+						placeholder="Enter an Operations Grouping"
+					/>
+					<av-error>Operations Grouping must be 100 characters or fewer.</av-error>
+				</av-form-field>
+			</div>
+
+			<div
+				class="classification-fields__column classification-fields__column--derived"
+			>
+				@if (
+					hasApplicableLocationBrandOptions() &&
+					!locationBrandInfoDismissed()
+				) {
+					<av-alert
+						severity="info"
+						icon="info"
+						(dismissed)="locationBrandInfoDismissed.set(true)"
+					>
+						{{ locationBrandSelectionInfo() }}
+					</av-alert>
+
+					@if (hasApplicableLocationBrand()) {
+						<div class="mt-3"></div>
+					}
+				}
+
+				@if (showExternalRetailMonobrand()) {
+					<div class="classification-field displayable">
+						<app-server-side-single-select
+							label="External Retail Monobrand"
+							style="width: 100%"
+							[control]="
+								enrichmentForm.controls.externalRetailMonobrand
+							"
+							[loadPage]="loadExternalRetailMonobrands"
+							[showCode]="true"
+							[savedOption]="savedExternalRetailMonobrand"
+							(optionsLoaded)="
+								onExternalRetailMonobrandOptionsLoaded($event)
+							"
+							placeholder="Select an External Retail Monobrand"
+						></app-server-side-single-select>
+					</div>
+				}
+
+				@if (showExternalFbMonobrand()) {
+					<div class="classification-field">
+						<av-form-field
+							label="External F&B Monobrand"
+						>
+							<av-single-select
+								formControlName="externalFbMonobrand"
+								[items]="externalFbMonobrandOptions()"
+								placeholder="Select an External F&B Monobrand"
+							></av-single-select>
+						</av-form-field>
+					</div>
+				}
+
+				@if (showExternalRetailMultibrand()) {
+					<div class="classification-field displayable">
+						<app-server-side-multi-select
+							label="External Retail Multibrand"
+							style="width: 100%"
+							[control]="
+								enrichmentForm.controls
+									.externalRetailMultibrands
+							"
+							[loadPage]="loadExternalRetailMultibrands"
+							[showCode]="true"
+							[savedSelection]="savedExternalRetailMultibrands"
+							(optionsLoaded)="
+								onExternalRetailMultibrandOptionsLoaded($event)
+							"
+							placeholder="Select External Retail Multibrands"
+						></app-server-side-multi-select>
+					</div>
+				}
+
+				@if (showExternalFbMultibrand()) {
+					<div class="classification-field displayable">
+						<app-server-side-multi-select
+							label="External F&B Multibrand"
+							style="width: 100%"
+							[control]="
+								enrichmentForm.controls.externalFbMultibrands
+							"
+							[loadPage]="loadExternalFbMultibrands"
+							[savedSelection]="savedExternalFbMultibrands"
+							(optionsLoaded)="
+								onExternalFbMultibrandOptionsLoaded($event)
+							"
+							placeholder="Select External F&B Multibrands"
+						></app-server-side-multi-select>
+					</div>
+				}
+
+				@if (showAvoltaRetailBrand()) {
+					<div
+						class="classification-field"
+						avTooltip
+						tooltipType="black_night"
+						[tooltipText]="avoltaRetailBrandTooltip"
+						tooltipPosition="top"
+					>
+						<av-form-field
+							label="Avolta Retail Brand"
+						>
+							<av-single-select
+								formControlName="avoltaRetailBrand"
+								[items]="avoltaRetailBrandOptions()"
+								placeholder="Select an Avolta Retail Brand"
+							></av-single-select>
+						</av-form-field>
+					</div>
+				}
+
+				@if (showAvoltaFbBrand()) {
+					<div
+						class="classification-field displayable"
+						avTooltip
+						tooltipType="black_night"
+						[tooltipText]="avoltaFbBrandTooltip"
+						tooltipPosition="top"
+					>
+						<av-form-field
+							label="Avolta F&B Brand"
+						>
+							<av-single-select
+								formControlName="avoltaFbBrand"
+								[items]="avoltaFbBrandOptions()"
+								placeholder="Select an Avolta F&B Brand"
+							></av-single-select>
+						</av-form-field>
+					</div>
+				}
+
+				@if (hasApplicableLocationBrandOptions()) {
+					<div class="divider"></div>
+				}
+
+				<div
+					class="classification-field"
+					[class.classification-field--inactive]="
+						!isFoodAndBeverageShop()
+					"
+					avTooltip
+					tooltipType="black_night"
+					[tooltipText]="serviceFormatTooltip()"
+					tooltipPosition="top"
+				>
+					<av-form-field
+						label="Service Format"
+					>
+						<av-single-select
+							formControlName="serviceFormat"
+							[items]="serviceFormatOptions()"
+							placeholder="Select a Service Format"
+						></av-single-select>
+					</av-form-field>
+				</div>
+
+				<div
+					class="classification-field"
+					[class.classification-field--inactive]="
+						!isFoodAndBeverageShop()
+					"
+					avTooltip
+					tooltipType="black_night"
+					[tooltipText]="kitchenConceptTooltip()"
+					tooltipPosition="top"
+				>
+					<av-form-field
+						label="Kitchen Concept"
+					>
+						<av-single-select
+							formControlName="kitchenConcept"
+							[items]="kitchenConceptOptions()"
+							placeholder="Select a Kitchen Concept"
+						></av-single-select>
+					</av-form-field>
+				</div>
+			</div>
+		</div>
+	</av-fieldset>
+</form>

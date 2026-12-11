@@ -1,0 +1,151 @@
+<div class="row justify-content-between align-items-start flex-nowrap pb-2 pb-lg-0">
+  <div class="col-5 pe-2">
+    <p-selectButton
+      [ngClass]="{'select-button': true, 'highlight-btn': btnIsDoubleClicked}"
+      [options]="paxGranularityOptions"
+      [(ngModel)]="selectedGranularity"
+      optionLabel="label"
+      (onOptionClick) ="onGranularityChange($event)"
+    ></p-selectButton>
+  </div>
+  <div class="col-7 d-flex">
+    @if (selectedGranularity?.value === defaultGranularity?.value) {
+      <div class="d-flex flex-column pe-2">
+        <span>From</span>
+        <p-calendar
+          #fromCalendar
+          class="pax-calendar"
+          [panelStyleClass]="(fromCalendar | paxLowerYear) ? 'disabled-panel' : 'monthly-picker-panel'"
+          appendTo="body"
+          readonlyInput="true"
+          view="month"
+          dateFormat="MM/yy"
+          placeholder="From..."
+          [(ngModel)]="period.startDate"
+          [minDate]="minimumPaxDate"
+          [maxDate]="period.endDate"
+          (onSelect)="emitPeriod()"
+        ></p-calendar>
+      </div>
+      <div class="d-flex flex-column">
+        <span>To</span>
+        <p-calendar
+          #toCalendar
+          class="pax-calendar"
+          [panelStyleClass]="(toCalendar | paxLowerYear) ? 'disabled-panel' : 'monthly-picker-panel'"
+          appendTo="body"
+          readonlyInput="true"
+          view="month"
+          dateFormat="MM/yy"
+          placeholder="To..."
+          [(ngModel)]="period.endDate"
+          [minDate]="period.startDate"
+          (onSelect)="emitPeriod()"
+        ></p-calendar>
+      </div>
+    } @else {
+      <div class="d-flex flex-column pe-2">
+        <span>From</span>
+        <p-calendar
+          #fromCalendar
+          class="pax-calendar"
+          appendTo="body"
+          readonlyInput="true"
+          monthNavigator="true"
+          [dateFormat]="period?.startDate | paxWeekNumberFormat"
+          showWeek="true"
+          placeholder="From..."
+          [(ngModel)]="period.startDate"
+          [maxDate]="period.endDate"
+          [minDate]="minimumPaxDate"
+          [yearNavigator]="true"
+          yearRange="2018:2099"
+          [firstDayOfWeek]="1"
+          (onSelect)="emitPeriod()"
+          panelStyleClass="weekly-panel"
+          >
+          <ng-template pTemplate="date" let-date>
+            <div [ngClass]="{ 'selected-date': date | paxSameWeekNumber:period?.startDate }">{{ date.day }}</div>
+          </ng-template>
+        </p-calendar>
+      </div>
+      <div class="d-flex flex-column">
+        <span>To</span>
+        <p-calendar
+          #toCalendar
+          class="pax-calendar"
+          appendTo="body"
+          readonlyInput="true"
+          monthNavigator="true"
+          [dateFormat]="period?.endDate | paxWeekNumberFormat"
+          showWeek="true"
+          [yearNavigator]="true"
+          yearRange="2018:2099"
+          placeholder="To..."
+          [(ngModel)]="period.endDate"
+          [minDate]="period.startDate"
+          [firstDayOfWeek]="1"
+          (onSelect)="emitPeriod()"
+          panelStyleClass="weekly-panel"
+          >
+          <ng-template pTemplate="date" let-date>
+            <div [ngClass]="{ 'selected-date': date | paxSameWeekNumber:period?.endDate }">{{ date.day }}</div>
+          </ng-template>
+        </p-calendar>
+      </div>
+    }
+
+    <ng-template #weekly>
+      <div class="d-flex flex-column pe-2">
+        <span>From</span>
+        <p-calendar
+          #fromCalendar
+          class="pax-calendar"
+          appendTo="body"
+          readonlyInput="true"
+          monthNavigator="true"
+          [dateFormat]="period?.startDate | paxWeekNumberFormat"
+          showWeek="true"
+          placeholder="From..."
+          [(ngModel)]="period.startDate"
+          [maxDate]="period.endDate"
+          [minDate]="minimumPaxDate"
+          [yearNavigator]="true"
+          yearRange="2018:2099"
+          [firstDayOfWeek]="1"
+          (onSelect)="emitPeriod()"
+          panelStyleClass="weekly-panel"
+          >
+          <ng-template pTemplate="date" let-date>
+            <div [ngClass]="{ 'selected-date': date | paxSameWeekNumber:period?.startDate }">{{ date.day }}</div>
+          </ng-template>
+        </p-calendar>
+      </div>
+
+      <div class="d-flex flex-column">
+        <span>To</span>
+        <p-calendar
+          #toCalendar
+          class="pax-calendar"
+          appendTo="body"
+          readonlyInput="true"
+          monthNavigator="true"
+          [dateFormat]="period?.endDate | paxWeekNumberFormat"
+          showWeek="true"
+          [yearNavigator]="true"
+          yearRange="2018:2099"
+          placeholder="To..."
+          [(ngModel)]="period.endDate"
+          [minDate]="period.startDate"
+          [firstDayOfWeek]="1"
+          (onSelect)="emitPeriod()"
+          panelStyleClass="weekly-panel"
+          >
+          <ng-template pTemplate="date" let-date>
+            <div [ngClass]="{ 'selected-date': date | paxSameWeekNumber:period?.endDate }">{{ date.day }}</div>
+          </ng-template>
+        </p-calendar>
+      </div>
+    </ng-template>
+  </div>
+</div>

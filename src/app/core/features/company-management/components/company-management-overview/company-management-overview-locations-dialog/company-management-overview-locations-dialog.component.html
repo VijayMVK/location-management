@@ -1,0 +1,91 @@
+<div class="d-table">
+  <div mat-dialog-title class="p-3 d-flex justify-content-between">
+    <h4 class="modal-title">
+      Locations that belong to company: <b>{{ company.companyName }}</b>
+    </h4>
+    <button type="button" class="btn-close" mat-dialog-close></button>
+  </div>
+
+  <div class="pt-4 pb-3">
+    <p-table
+      #locationsByCompany
+      [value]="tableRows"
+      [columns]="tableColumns"
+      [scrollable]="true"
+      scrollHeight="200px"
+      [resizableColumns]="true"
+      [reorderableColumns]="true"
+      [loading]="loading$ | async"
+      [virtualScroll]="true"
+      [virtualScrollItemSize]="34"
+      >
+
+      <ng-template pTemplate="header" let-columns>
+        <tr class="header-height">
+          @for (col of columns; track locationManagementTrackByService.trackByField($index, col)) {
+            <th
+              scope="col"
+              class="wrapper-column"
+              pReorderableColumn
+              pResizableColumn
+              >
+              <div class="d-flex justify-content-between header-wrapper">
+                <div class="header-text">{{ col.header }}</div>
+              </div>
+            </th>
+          }
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-columns="columns" let-location>
+        <tr class="row-height">
+          @for (col of columns; track locationManagementTrackByService.trackByField($index, col)) {
+            <td
+              [ngClass]="{ 'p-resizable-column': col.resizable }"
+              >
+              @switch (col.type) {
+                @case ('string') {
+                  <span [matTooltip]="location[col.field]" matTooltipPosition="above">
+                    @if (col | isHyperLinkColumn) {
+                      <a class="href-style" (click)="routeToViewPage(location)">{{ location[col.field] }}</a>
+                    } @else {
+                      <span>{{ location[col.field] }}</span>
+                    }
+                  </span>
+                }
+                @case ('object') {
+                  <span [matTooltip]="location[col.field][col.labelToDisplay]" matTooltipPosition="above">
+                    {{ location[col.field][col.labelToDisplay] }}
+                  </span>
+                }
+                @default {
+                  <span
+                    [ngClass]="{ 'text-end': col.type === 'number' }"
+                    [matTooltip]="location[col.field] | removeUnderscorePipe"
+                    matTooltipPosition="above"
+                    >
+                    {{ location[col.field] || null | removeUnderscorePipe }}
+                  </span>
+                }
+              }
+            </td>
+          }
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          @if (!tableRows || tableRows?.length === 0) {
+            <td [attr.colspan]="tableColumns.length" class="no-record-text">
+              No rows found.
+            </td>
+          }
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+
+  <div mat-dialog-actions class="p-3 pb-0 justify-content-end">
+    <button mat-button color="primary" mat-dialog-close><fa-icon icon="check"></fa-icon>&nbsp;<span>OK</span></button>
+  </div>
+</div>

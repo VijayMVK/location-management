@@ -1,0 +1,463 @@
+@import 'app/location-management.scss';
+
+$selected-row-background: $yellow-golden-200;
+$estimated-pax-color: $dufry-red;
+
+.pax-title {
+    padding-bottom: 10px;
+    display: table-cell;
+    cursor: pointer;
+
+    &.selected {
+        border-bottom: 1px solid $dufry-red;
+    }
+
+    &.unselected {
+        color: $night-500;
+        border-bottom: 1px solid $night-500;
+    }
+}
+
+.pax-tabs {
+
+    ::ng-deep.mat-ink-bar,
+    .mat-mdc-tab-nav-bar.mat-primary .mat-ink-bar {
+      height: 2px;
+      color: $dufry-red;
+      background-color: $dufry-red;
+    }
+
+    ::ng-deep {
+
+      .mdc-tab__text-label {
+        letter-spacing: 0;
+      }
+
+      .mat-mdc-tab {
+        opacity: inherit !important;
+      }
+      .mat-mdc-tab-header {
+        --mat-tab-header-active-hover-indicator-color:  #e54c5c;
+        --mat-tab-header-active-focus-indicator-color:  #e54c5c;
+    }
+    }
+  }
+
+
+.inner-grid-btn {
+    line-height: 20px;
+}
+
+.tab-alignment {
+    padding-left: 1px;
+    padding-right: 1px;
+}
+
+.highlight-panel {
+    background-color: $night-100;
+    border: 1px solid $night-200;
+
+    .green-lime {
+        color: $green-lime-600;
+    }
+}
+
+::ng-deep .mat-option {
+  display: flex;
+  align-items: center;
+  font-family: Roboto,Helvetica Neue,sans-serif;
+  font-size: 12px;
+    .mat-active {
+        background-color: inherit;
+    }
+}
+
+.status-color {
+    width: 12px;
+    height: 13px;
+    border-radius: 50%;
+    border-bottom: 1px solid black;
+}
+
+::ng-deep .p-dropdown-items {
+    .p-highlight {
+        background-color: $dufry-red !important;
+    }
+}
+
+.table-ribbon {
+    background-color: $selected-row-background;
+    font-size: 10px;
+}
+
+.terminal-table {
+  &.has-more-than-one-page {
+    ::ng-deep .p-treetable-scrollable-body {
+      max-height: calc(100vh - 560px) !important;
+    }
+  }
+
+  ::ng-deep .p-treetable-scrollable-header-box {
+    margin-right: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  ::ng-deep .p-treetable-scrollable-body {
+    max-height: calc(100vh - 530px) !important;
+    border-left: 1px solid $table-header-background;
+    border-right: 0;
+    overflow-y: auto !important;
+  }
+
+  ::ng-deep .p-treetable-frozen-view .p-treetable-scrollable-body {
+    -ms-overflow-style: none;
+    overflow-y: scroll !important;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      width: 0;
+    }
+  }
+
+  ::ng-deep .p-treetable-unfrozen-view .p-paginator {
+    padding: 0 !important;
+
+    .p-paginator-first,
+    .p-paginator .p-paginator-prev,
+    .p-paginator .p-paginator-next,
+    .p-paginator .p-paginator-last {
+      height: inherit;
+    }
+  }
+
+  ::ng-deep .p-treetable-toggler {
+    padding-bottom: 0;
+    margin: 0 2px 0 0 !important;
+    width: 1rem;
+
+    .p-icon-wrapper {
+      width: 1.28571429em;
+    }
+
+  }
+
+  tr {
+    &:nth-child(even) {
+      background-color: $night-100;
+    }
+
+    &.p-highlight {
+      background-color: $selected-row-background !important;
+    }
+  }
+
+  th,
+  td {
+    padding: 0 !important;
+
+    ::ng-deep .p-treetable-toggler {
+      .pi-chevron-right:before {
+        content: '\e90d';
+      }
+
+      .pi-chevron-down:before {
+        content: '\e90f';
+      }
+    }
+  }
+
+  ::ng-deep .p-treetable-scrollable-body div {
+    height: inherit !important;
+  }
+}
+
+.destination-table {
+    &.has-more-than-one-page {
+        ::ng-deep .p-table-scrollable-body {
+            max-height: calc(100vh - 585px) !important;
+        }
+    }
+
+    ::ng-deep .p-table-scrollable-body {
+        max-height: calc(100vh - 550px) !important;
+        border-left: 1px solid $table-header-background;
+    }
+
+    ::ng-deep .p-table-unfrozen-view {
+        width: 100%;
+    }
+
+    ::ng-deep .p-table {
+        .p-table-scrollable-header-box {
+            margin-right: 0px !important;
+        }
+    }
+    tr {
+        &.p-highlight {
+            background-color: $selected-row-background !important;
+        }
+    }
+
+    ::ng-deep .p-datatable-wrapper {
+      border-left: 1px solid #b0b0b0;
+      border-right: 1px solid #b0b0b0;
+    }
+}
+
+.paginated-columns-table {
+    ::ng-deep div {
+        &.p-table-frozen-view {
+            &.p-table-scrollable-view {
+                border-right: 1px solid grey;
+            }
+        }
+        &.p-treetable-frozen-view {
+            &.p-treetable-scrollable-view {
+                border-right: 1px solid grey;
+            }
+        }
+    }
+}
+
+.ng-select-alignment {
+    margin-top: -12px;
+    .mat-mdc-form-field-error {
+        font-size: 10.5px;
+    }
+}
+
+::ng-deep .dialog-select {
+    z-index: 1052 !important;
+}
+
+::ng-deep .pax-ng-select {
+    &.ng-select {
+        &.ng-invalid.ng-touched {
+            .ng-placeholder {
+                color: $field-error-color !important;
+            }
+        }
+
+        .ng-select-container {
+            border-bottom: 1px solid $dufry-grey;
+            .ng-value-container {
+                .ng-placeholder {
+                    font-size: 12px !important;
+                }
+                .ng-value {
+                    background-color: inherit !important;
+                    border-width: 0px !important;
+                    margin-left: 0;
+                    font-size: 12px !important;
+                    .ng-value-label {
+                        font-size: 12px !important;
+                    }
+                }
+                .ng-input {
+                    font-size: 12px !important;
+                    margin-top: 5px;
+                }
+            }
+        }
+
+        .ng-clear-wrapper,
+        .ng-arrow-wrapper {
+            display: none;
+        }
+    }
+}
+
+::ng-deep .ng-dropdown-panel {
+  &.pax-ng-select {
+    .mat-option {
+      font-size: 12px !important;
+      padding-left: 16px;
+      padding-right: 16px;
+      display: flex;
+      align-items: center;
+      height: 36px !important;
+      color: $dufry-dune;
+      font-family: $regular-font;
+
+      span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      &:hover:not(.mat-option-disabled) {
+        background: $dufry-rgba-00a;
+      }
+    }
+
+    .ng-dropdown-header {
+      padding: 0px;
+    }
+
+    .ng-dropdown-panel-items {
+      .ng-option {
+        padding: 1px 0px !important;
+      }
+    }
+  }
+}
+
+.select-all-checkbox {
+    pointer-events: none;
+}
+
+.highlight-btn {
+  ::ng-deep div[tabindex="0"] {
+
+    border: 1px solid $avolta-night !important;
+    color: $night-50 !important;
+    background-color: $avolta-night !important;
+
+    .p-button-label {
+      color: $night-50;
+      background-color: $avolta-night ;
+
+    }
+  }
+}
+
+::ng-deep .p-datepicker {
+  &.weekly-panel {
+    z-index: 1052 !important;
+
+    .p-datepicker-group {
+      .p-datepicker-calendar-container {
+        th,
+        td {
+          padding: 0em;
+        }
+
+        td {
+          &.p-datepicker-weeknumber {
+            border-right: 1px solid grey;
+          }
+        }
+
+        td div {
+          display: flex;
+          justify-content: center;
+          width: 25px;
+          height: 25px;
+        }
+
+        .selected-date {
+          background-color: $dufry-red;
+          color: $white;
+          border: 2px solid $dufry-red;
+          border-radius: 3px;
+        }
+
+        span.p-highlight {
+          background-color: transparent !important;
+        }
+
+        .p-datepicker-today span {
+          background-color: transparent !important;
+
+          div {
+            background-color: #b0b0b0;
+          }
+        }
+
+        th span {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        .p-disabled {
+          color: $night-300;
+        }
+        
+        .p-datepicker-weekheader {
+          color: $dufry-dune;
+        }
+      }
+    }
+  }
+}
+
+.estimated {
+    color: $estimated-pax-color;
+}
+
+.pax-calendar {
+    &.ng-touched {
+        &.ng-invalid {
+            ::ng-deep input {
+                border-color: $field-error-color;
+            }
+        }
+    }
+    ::ng-deep span {
+        width: 100%;
+        input {
+            width: 100%;
+            border-width: 0px 0px 1px 0px;
+            border-radius: 0px;
+            padding: 0px;
+            font-size: 14px !important;
+        }
+    }
+}
+
+::ng-deep .small-font-size-panel {
+    .mat-mdc-option {
+        span {
+            font-size: 12px;
+        }
+    }
+}
+
+.widget-card {
+  margin-bottom: 10px;
+}
+
+::ng-deep {
+  .aggregations-table {
+
+    .mat-mdc-radio-button {
+      .mdc-label {
+        font-size: 12px;
+      }
+
+      .mdc-radio {
+        padding: 0;
+      }
+    }
+  }
+
+  .main-store-table {
+    .p-datatable-wrapper {
+      max-height: 100% !important;
+    }
+
+    .mdc-radio {
+      padding: 0;
+    }
+  }
+}
+
+.historical-aggregation-msg {
+  line-height: 1.5;
+  letter-spacing: initial;
+}
+
+.pax-error-message {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+.pax-quarter-validation-header {
+  border: 1px solid $night-200;
+}
+
+.pax-terminal-paginator {
+  height: 33px;
+}

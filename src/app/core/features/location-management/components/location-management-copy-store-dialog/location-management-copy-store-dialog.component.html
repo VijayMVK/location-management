@@ -1,0 +1,39 @@
+<div mat-dialog-title>
+    <h5>
+        Select Copy Type
+    </h5>
+</div>
+
+<div mat-dialog-content>
+    @defer(when copyTypes) {
+    <p-accordion class="location-management-accordion">
+        @for (copyType of copyTypes; track copyType.id) {
+        <p-accordionTab [class.hide-toggle]="!copyType?.definition">
+            <ng-template pTemplate="header">
+                <div class="d-flex justify-content-between align-items-center w-100">
+                    <span>{{ copyType?.name }}</span>
+                    <span class="history-tooltip red" (click)="onSelect(copyType); $event.stopPropagation()"
+                        (keypress)="onSelect(copyType); $event.stopPropagation()">
+                        Select
+                    </span>
+                </div>
+            </ng-template>
+            <ng-template pTemplate="content">
+                {{copyType?.definition}}
+            </ng-template>
+        </p-accordionTab>
+        }
+    </p-accordion>
+    } @placeholder {
+    <div class="d-flex justify-content-center preview-spinner">
+        <mat-spinner [diameter]="80"></mat-spinner>
+    </div>
+    }
+</div>
+
+<div mat-dialog-actions>
+    <button mat-raised-button color="warn" mat-dialog-close>
+        <fa-icon icon="ban" class="me-2"></fa-icon>
+        <span>Close</span>
+    </button>
+</div>

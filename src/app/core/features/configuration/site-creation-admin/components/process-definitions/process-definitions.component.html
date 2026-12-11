@@ -1,0 +1,131 @@
+<div class="p-2 site-creation-admin-page">
+	<av-page-header
+		title="Site Creation Admin"
+		description="Configure the process definitions that drive site creation: their steps, fields and rules."
+	>
+		<av-icon
+			av-page-header-left
+			icon="settings"
+			color="var(--avl-color-main-heat)"
+			size="xxl"
+		></av-icon>
+
+		<div
+			av-page-header-right
+			class="d-flex align-items-center gap-4"
+		>
+			<av-button
+				typeSeverity="primary"
+				label="New Process Definition"
+				leftIcon="add"
+				(keydown.enter)="openCreateDialog()"
+				(click)="openCreateDialog()"
+			></av-button>
+		</div>
+	</av-page-header>
+
+	@if (loadError(); as message) {
+		<av-alert
+			class="process-definitions__alert"
+			severity="negative"
+			icon="error"
+			title="Loading failed"
+			[closable]="false"
+		>
+			{{ message }}
+			<div av-alert-footer>
+				<av-button
+					typeSeverity="secondary"
+					label="Retry"
+					(keydown.enter)="loadDefinitions()"
+					(click)="loadDefinitions()"
+				></av-button>
+			</div>
+		</av-alert>
+	}
+
+	<div class="row px-2">
+		<div class="site-creation-admin-panel process-definitions__panel">
+			<div class="site-creation-admin-grid">
+				<av-grid
+					[dataKey]="'id'"
+					[columns]="columns"
+					[data]="rows()"
+					[loading]="loading()"
+					[scrollHeight]="scrollHeight()"
+					[pageSizeOptions]="pageSizeOptions"
+					[pagination]="true"
+					[showRowFilters]="true"
+					[headerToolbarActions]="true"
+					[virtualScrolling]="false"
+					heading="Definition list"
+					ariaLabel="Process definitions"
+					noDataMessage="No process definitions yet. Create one to start configuring site creation."
+				>
+					<ng-template
+						avGridBodyRowTpl
+						let-visibleColumns="visibleColumns"
+						let-visibleRows="visibleRows"
+						let-dataKey="dataKey"
+						let-isValueDefined="isValueDefined"
+						let-shouldAutoFillEmptySpace="shouldAutoFillEmptySpace"
+						let-emptySpaceWidth="emptySpaceWidth"
+					>
+						@for (rowWrapper of visibleRows; track rowWrapper.key; let rowIndex = $index) {
+							@let rowData = rowWrapper.data;
+							@let itemKey = rowData[dataKey];
+
+							<div
+								avGridBodyRow
+								[index]="rowIndex"
+								[rowKey]="itemKey"
+								[depth]="rowWrapper.depth"
+							>
+								@for (column of visibleColumns; track column.field; let columnIndex = $index) {
+									@let value = rowData[column.field];
+
+									<div
+										avGridBodyCell
+										[rowKey]="itemKey"
+										[index]="columnIndex"
+										[field]="column.field"
+										[width]="column.width"
+										[valueIsDefined]="column.field === 'actions' || isValueDefined(value)"
+										[horizontalAlign]="column.horizontalAlign"
+										[isFirstInGroup]="column.isFirstInGroup"
+										[tooltip]="column.tooltip"
+									>
+										@if (column.field === 'actions') {
+											<div class="site-creation-admin-grid-actions">
+												<av-button
+													typeSeverity="tertiary"
+													leftIcon="edit"
+													avTooltip
+													tooltipType="black_night"
+													tooltipText="Edit steps"
+													[attr.aria-label]="'Edit steps of ' + rowData.name"
+													(keydown.enter)="openEditor(rowData.id)"
+													(click)="openEditor(rowData.id)"
+												></av-button>
+											</div>
+										} @else if (column.field === 'name') {
+											<span class="process-definitions__name">{{ value }}</span>
+										} @else {
+											{{ value }}
+										}
+									</div>
+								}
+								@if (shouldAutoFillEmptySpace) {
+									<div
+										avGridEmptyColumn
+										[width]="emptySpaceWidth"
+									></div>
+								}
+							</div>
+						}
+					</ng-template>
+				</av-grid>
+			</div>
+		</div>
+	</div>
+</div>

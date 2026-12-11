@@ -1,0 +1,123 @@
+<div class="p-2 site-creation-admin-page">
+	<av-page-header
+		[title]="pageTitle()"
+		[description]="pageDescription()"
+	>
+		<av-icon
+			av-page-header-left
+			icon="account_tree"
+			color="var(--avl-color-main-heat)"
+			size="xxl"
+		></av-icon>
+
+		<div
+			av-page-header-right
+			class="d-flex align-items-center gap-4"
+		>
+			<av-button
+				typeSeverity="secondary"
+				label="Back"
+				leftIcon="arrow_back"
+				(keydown.enter)="goBack()"
+				(click)="goBack()"
+			></av-button>
+			<span
+				avTooltip
+				tooltipType="black_night"
+				[tooltipText]="lockedHint"
+				[disableTooltip]="!isLocked()"
+			>
+				<av-button
+					typeSeverity="primary"
+					label="Add Step"
+					leftIcon="add"
+					[disabled]="!detail() || isLocked() || busy()"
+					(keydown.enter)="addStep()"
+					(click)="addStep()"
+				></av-button>
+			</span>
+		</div>
+	</av-page-header>
+
+	@if (loadError(); as message) {
+		<av-alert
+			class="process-definition-editor__alert"
+			severity="negative"
+			icon="error"
+			title="Loading failed"
+			[closable]="false"
+		>
+			{{ message }}
+			<div av-alert-footer>
+				<av-button
+					typeSeverity="secondary"
+					label="Retry"
+					(keydown.enter)="loadDefinition()"
+					(click)="loadDefinition()"
+				></av-button>
+			</div>
+		</av-alert>
+	}
+
+	@if (loading() && !detail()) {
+		<div class="process-definition-editor__loader">
+			<av-loader loadingLabel="Loading process definition"></av-loader>
+		</div>
+	}
+
+	@if (detail(); as current) {
+		@if (isLocked()) {
+			<av-alert
+				class="process-definition-editor__alert"
+				severity="warning"
+				icon="lock"
+				title="Structure locked"
+				[closable]="false"
+			>
+				{{ lockMessage() }}
+			</av-alert>
+		}
+
+		@if (steps().length === 0) {
+			<div class="process-definition-editor__empty site-creation-admin-panel">
+				<span class="process-definition-editor__empty-icon">
+					<av-icon
+						icon="account_tree"
+						size="l"
+						color="var(--avl-color-main-heat)"
+					></av-icon>
+				</span>
+				<div>
+					<p class="process-definition-editor__empty-title">No steps yet</p>
+					<p class="process-definition-editor__empty-description">
+						Add the first step to start building this process.
+					</p>
+				</div>
+			</div>
+		}
+
+		<div class="process-definition-editor__steps">
+			@for (step of steps(); track step.id; let first = $first; let last = $last) {
+				<app-process-step-card
+					[step]="step"
+					[handler]="handlerFor(step)"
+					[isLocked]="isLocked()"
+					[isProtected]="isStepProtected(step)"
+					[isFirst]="first"
+					[isLast]="last"
+					[busy]="busy()"
+					(moveUp)="moveStep(step, -1)"
+					(moveDown)="moveStep(step, 1)"
+					(editStep)="editStep(step)"
+					(deleteStep)="deleteStep(step)"
+					(addField)="addField(step)"
+					(editField)="editField(step, $event)"
+					(deleteField)="deleteField($event)"
+					(addRule)="addRule(step)"
+					(editRule)="editRule(step, $event)"
+					(deleteRule)="deleteRule($event)"
+				></app-process-step-card>
+			}
+		</div>
+	}
+</div>

@@ -1,0 +1,12 @@
+import { COMPANY_STATUS } from 'app/shared/constants/company-management-general.constants';
+
+export const COMPANY_STATUSES_SUBMIT_FOR_APPROVAL_VISIBLE: string[] = [
+    COMPANY_STATUS.NEW, COMPANY_STATUS.DRAFT
+];
+
+export const COMPANY_STATUSES_APPROVE_VISIBLE: string[] = [
+    COMPANY_STATUS.NEW_PENDING_APPROVAL,
+    COMPANY_STATUS.CHANGE_PENDING_APPROVAL,
+    COMPANY_STATUS.NEW,
+    COMPANY_STATUS.DRAFT
+];

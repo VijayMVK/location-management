@@ -1,0 +1,49 @@
+@if (selectionState() === 'confirmed') {
+<div class="candidate-selection">
+	<div class="confirmed-reference-site">
+		@if (confirmedValue()) {
+		<div>{{ confirmedValue()?.globalShopName + ' - ' + confirmedValue()?.centralFinanceCode }}</div>
+		} @else {
+		<div>No reference site selected</div>
+		}
+	</div>
+
+	<div class="reference-site-actions">
+		@if (confirmedValue()) {
+		<av-button
+			label="Change Reference Site"
+			typeSeverity="secondary"
+			(click)="changeValue()"
+		></av-button>
+		} @else {
+		<av-button
+			label="Select Reference Site"
+			(click)="selectValue()"
+		></av-button>
+		}
+	</div>
+</div>
+} @else {
+<div class="table-selection">
+	<app-reference-site-grid
+		[referenceSites]="referenceSites()"
+		[selectedReferenceSite]="confirmedValue()"
+		(referenceSiteSelected)="onSelected($event)"
+	></app-reference-site-grid>
+
+	<div class="reference-site-actions">
+		<av-button
+			label="Cancel"
+			typeSeverity="secondary"
+			(click)="cancelCandidateState()"
+		></av-button>
+
+		<av-button
+			#confirmButton
+			label="Confirm Reference Site"
+			[disabled]="!candidateValue()"
+			(click)="onConfirm()"
+		></av-button>
+	</div>
+</div>
+}

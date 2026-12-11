@@ -1,0 +1,19 @@
+<h1 mat-dialog-title class="mb-0">
+  Discard Request Confirmation
+</h1>
+
+<mat-dialog-content>
+<span>There might be unsaved changes on this request.</span>
+<br/>
+<span>Are you sure you want to navigate away?</span>
+</mat-dialog-content>
+
+<mat-dialog-actions class="px-3 pb-0 pt-4 justify-content-end">
+  <button mat-stroked-button color="warn" [mat-dialog-close]="false">
+    <fa-icon icon="ban"></fa-icon>&nbsp;<span>No</span>
+  </button>
+
+  <button mat-button color="primary" [mat-dialog-close]="true" class="ms-0">
+    <fa-icon icon="check"></fa-icon>&nbsp;<span>Yes</span>
+  </button>
+</mat-dialog-actions>

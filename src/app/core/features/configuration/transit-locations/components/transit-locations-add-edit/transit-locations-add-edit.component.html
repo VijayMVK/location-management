@@ -1,0 +1,227 @@
+<div class="tight-container m-3">
+  <div class="d-flex justify-content-between">
+    <h4 class="red-border text-overflow me-5" [matTooltip]="transitLocationDescription" matTooltipPosition="above">
+      {{ transitLocationDescription }}
+    </h4>
+    <div class="d-flex">
+      <button mat-raised-button color="warn" class="action-button" (click)="navigateBack()">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp; Back
+      </button>
+      <div class="ms-1" [matTooltip]="FIELDS_CORRECTLY_FILLED_IN" matTooltipPosition="above" [matTooltipDisabled]="addEditForm.valid">
+        <button (click)="save()" [disabled]="addEditForm.pristine || !addEditForm.valid" class="action-button me-0" color="primary" mat-raised-button>
+          <fa-icon icon="save"></fa-icon>&nbsp; Save
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="col-12">
+    <lm-jhi-alert></lm-jhi-alert>
+  </div>
+  @if (transitLocationDescription) {
+    <div class="card widget-card">
+      <form>
+        @for (field of fields; track field) {
+          @if (field | showFieldForDescriptionEdit:requestData:addEditForm) {
+            <div
+              class="row"
+                    [ngClass]="{
+                        'greyed-out':  field.field | isFieldDisabledTransit:field?.formControl?.disabled: addEditForm.controls['country']?.value,
+                        'error-cell':  field | hasCellError: formErrors : addEditForm
+                    }"
+              >
+              <div class="d-flex col-4 align-items-end pb-1">
+                <div class="d-flex pe-2" [matTooltip]="field.tooltip" matTooltipPosition="above">
+                  <mat-icon class="info-icon">info</mat-icon>
+                </div>
+                <span class="font-size-14">
+                  {{ field.label }}
+                  @if (field.mandatory) {
+                    <span class="red">*</span>
+                  }
+                </span>
+              </div>
+              <div class="col-5 align-self-center">
+                @switch (field.inputType) {
+                  @case ('text') {
+                    <mat-form-field class="w-100" floatLabel="never">
+                      <input
+                        id="{{ field.formControlName }}"
+                        matInput
+                        type="text"
+                        [name]="field.formControlName"
+                        placeholder="Type..."
+                        (keyup)="onFieldChange(field, $event)"
+                        [formControl]="field.formControl"
+                        (focus)="onFieldFocus(field)"
+                        (blur)="onFieldBlur(field, $event, field.formControl.value)"
+                        />
+                      </mat-form-field>
+                    }
+                    @case ('multiselect') {
+                      <div class="w-100">
+                        <ng-select id="{{field.formControlName}}" #ngSelect class="ng-select" multiple="true"
+                          [placeholder]="(field.field | isFieldDisabledTransit:field?.formControl?.disabled: addEditForm.controls['country']?.value) ? '' : 'Select...'" [items]="this[field.options]" [virtualScroll]="true"
+                          [closeOnSelect]="false" [compareWith]="configurationFormService.compareObjects" appendTo="body"
+                          [clearOnBackspace]="false" [clearSearchOnAdd]="true" [formControl]="field.formControl"
+                          (change)="onFieldChange(field, $event)" (focus)="onAutocompleteSearch(field, '')" (search)="onAutocompleteSearch(field, $event)">
+                          <ng-template ng-header-tmp>
+                            <mat-checkbox (change)="onFieldSelectAll(field, $event)"
+                              [checked]="allOptionsSelected(field)">
+                              {{allOptionsSelected(field)? 'Deselect': 'Select'}} All
+                            </mat-checkbox>
+                          </ng-template>
+                          <ng-template ng-option-tmp let-item="item">
+                            <mat-checkbox [checked]="isOptionSelected(field, item)">
+                              {{item.label}}
+                            </mat-checkbox>
+                          </ng-template>
+                          <ng-template ng-multi-label-tmp let-items="items">
+                            <div class="ng-value">
+                              <span class="ng-value-label">{{items.length > 1 ? (items.length + ' items selected') : items[0].label}}</span>
+                            </div>
+                          </ng-template>
+                        </ng-select>
+                      </div>
+                    }
+                    @case ('autocomplete') {
+                      <mat-form-field class="w-100">
+                        <input
+                          id="autocomplete_{{ field.formControlName }}"
+                          matInput
+                          jhiLMPreventUnwantedKeys
+                          placeholder="Type to Search"
+                          [matAutocomplete]="generalAutocomplete"
+                          [formControl]="field.formControl"
+                          (focus)="onAutocompleteSearch(field, $event)"
+                          (keyup)="onAutocompleteSearch(field, $event)"
+                          (blur)="onFieldBlur(field, $event, field.formControl.value)"
+                          />
+                          <mat-autocomplete
+                            #generalAutocomplete="matAutocomplete"
+                            (optionSelected)="onFieldChange(field, $event.option)"
+                            [displayWith]="configurationFormService.searchDisplayFn"
+                            class="overflow-auto"
+                            >
+                            @for (option of this[field.options]; track locationManagementTrackByService.trackByVariousProperties($index, option)) {
+                              <mat-option
+                                [value]="option"
+                                >
+                                {{ field.labelToDisplay ? option[field.labelToDisplay] : option }}
+                              </mat-option>
+                            }
+                          </mat-autocomplete>
+                          @if (field?.formControl?.value && !(field.field | isFieldDisabledTransit:field?.formControl?.disabled: addEditForm.controls['country']?.value)) {
+                            <button
+                              matSuffix
+                              mat-icon-button
+                              aria-label="Clear"
+                              (click)="clearField(field, $event); $event.preventDefault(); $event.stopPropagation()"
+                              >
+                              <mat-icon class="close-icon">close</mat-icon>
+                            </button>
+                          }
+                        </mat-form-field>
+                      }
+                      @case ('dropdown') {
+                        <mat-form-field class="w-100">
+                          <mat-select
+                            id="dropdown_{{ field.formControlName }}"
+                            [formControl]="field.formControl"
+                            placeholder="Select..."
+                            (selectionChange)="onFieldChange(field, $event)"
+                            [compareWith]="configurationFormService.compareObjects"
+                            >
+                            @for (option of this[field.options]; track option) {
+                              <mat-option [value]="option">
+                                {{ (field.labelToDisplay ? option[field.labelToDisplay] : option) | titlecase }}
+                              </mat-option>
+                            }
+                          </mat-select>
+                          @if (field?.formControl?.value && !(field.field | isFieldDisabledTransit:field?.formControl?.disabled: addEditForm.controls['country']?.value)) {
+                            <button
+                              matSuffix
+                              mat-icon-button
+                              aria-label="Clear"
+                              (click)="clearField(field, $event); $event.preventDefault(); $event.stopPropagation()"
+                              >
+                              <mat-icon class="close-icon">close</mat-icon>
+                            </button>
+                          }
+                        </mat-form-field>
+                      }
+                      @case ('multiple-lines') {
+                        <mat-form-field class="w-100" floatLabel="never">
+                          <input
+                            id="multipleLines_{{ field.formControlName }}"
+                            matInput
+                            type="text"
+                            name="multipleInput"
+                            placeholder="Type..."
+                            [(ngModel)]="this[field.multipleInputName]"
+                            [maxlength]="field.maxLength || null"
+                            (blur)="(this[field.multipleInputName] || '').trim()"
+                            />
+                          </mat-form-field>
+                        }
+                      }
+                    </div>
+                    @if (field.inputType === 'multiple-lines') {
+                      <div class="col-3 align-self-end ps-3">
+                        <span
+                          [matTooltip]="getAddButtonTooltip(field)"
+                          matTooltipPosition="above"
+                          [matTooltipDisabled]="!(!this[field.multipleInputName] || !transitLocationId)"
+                          >
+                          <button
+                            id="multipleLinesBtn_{{ field.formControlName }}"
+                            mat-raised-button
+                            color="primary"
+                            class="btn-sm"
+                            type="button"
+                            (click)="addInput(field)"
+                            [disabled]="!this[field.multipleInputName] || !transitLocationId"
+                            >
+                            <fa-icon icon="plus"></fa-icon>
+                          </button>
+                        </span>
+                      </div>
+                    }
+                    @if (!(field.field | isFieldDisabledTransit:addEditForm.controls[formControlName]?.disabled:
+                    addEditForm.controls['country']?.value) && (field | getFieldError: formErrors : !!transitLocationId : addEditForm)) {
+                      <div class="col-4 error-message">
+                        <p class="red my-auto">
+                          {{ field | getFieldError: formErrors : !!transitLocationId : addEditForm }}
+                        </p>
+                      </div>
+                    }
+                  </div>
+                  @if (field.inputType === 'multiple-lines') {
+                    <div class="row align-items-end">
+                      <div class="col-4"></div>
+                      @if (!!field.formControl?.controls && !!field.formControl?.controls.length) {
+                        <div
+                          class="col-5 align-self-center terminals-list mt-3"
+                          [ngClass]="{ 'overflow-auto at-least-four-items': field.formControl?.controls.length >= 4 }"
+                          >
+                          @for (control of field.formControl?.controls; track control; let k = $index) {
+                            <div class="d-flex align-items-end">
+                              <span class="col-3 font-size-14">{{ (control?.value)[field.simpleLabel] }}</span>
+                              <div class="d-flex justify-content-end col-9 font-size-14">
+                                <jhi-edit-input
+                                  [type]="requestData.type"
+                                  [value]="(control?.value)[field.inputLabel]"
+                                  (saveEvent)="updateExistingTerminal($event, control)"
+                                ></jhi-edit-input>
+                              </div>
+                            </div>
+                          }
+                        </div>
+                      }
+                    </div>
+                  }
+                }
+              }
+            </form>
+          </div>
+        }
+      </div>

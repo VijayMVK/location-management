@@ -1,0 +1,10 @@
+<div class="tight-container mx-3">
+  <div class="d-flex mt-2">
+    <h4 class="pax-title mt-2" (click)="routeToPaxPage()" [ngClass]="('overview' | paxPageSelected: router?.url) ? 'selected': 'unselected'"
+    (keydown)="($event.key === 'Enter' || $event.key === ' ') && routeToPaxPage()">Pax Overview</h4>
+    &nbsp;&nbsp;&nbsp;&nbsp;
+    <h4 class="pax-title mt-2" (click)="routeToPaxPage('configuration')" [ngClass]="('configuration' | paxPageSelected: router?.url) ? 'selected': 'unselected'"
+    (keydown)="($event.key === 'Enter' || $event.key === ' ') && routeToPaxPage('configuration')">Pax Configuration</h4>
+  </div>
+  <router-outlet></router-outlet>
+</div>

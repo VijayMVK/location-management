@@ -1,0 +1,112 @@
+<div class="site-creation-stage-wizard__header">
+	<h3 class="site-creation-stage-wizard__title">Process stages</h3>
+</div>
+
+<div class="site-creation-stage-wizard__body">
+	<av-wizard
+		class="lm-avolta-wizard site-creation-stage-wizard__wizard"
+		mode="default"
+		variant="large"
+		orientation="horizontal"
+		[activeIndex]="activeIndex()"
+	>
+		@for (step of steps(); track step.stageKey; let i = $index) {
+			<av-wizard-step
+				[label]="step.label"
+				[icon]="step.wizardStatus === 'completed' ? null : step.icon"
+				[status]="step.wizardStatus"
+				avTooltip
+				tooltipPosition="top"
+				[tooltipText]="step.tooltip"
+			>
+				<app-dashboard-progress-tag [data]="statusTag(i)" />
+			</av-wizard-step>
+		}
+	</av-wizard>
+</div>
+
+@if (statusReason(); as reason) {
+	<div class="site-creation-stage-wizard__external-stage">
+		<p class="site-creation-stage-wizard__guidance">
+			<strong class="site-creation-stage-wizard__guidance-title">{{ reason.title }}</strong>
+			{{ reason.text }}
+		</p>
+	</div>
+}
+
+@if (showExternalStage() && activeExternalStageKey(); as stageKey) {
+	<div class="site-creation-stage-wizard__external-stage">
+		@if (externalStage()?.guidanceText) {
+			<p class="site-creation-stage-wizard__guidance">
+				{{ externalStage()?.guidanceText }}
+				@if (externalStage()?.guidanceLink) {
+					<a
+						class="site-creation-stage-wizard__guidance-link"
+						[href]="externalStage()?.guidanceLink!"
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						Open link
+					</a>
+				}
+			</p>
+		}
+
+		@if (isExternalStageCompleted()) {
+			<div class="site-creation-stage-wizard__completed">
+				<div class="site-creation-stage-wizard__completed-row">
+					<span class="site-creation-stage-wizard__completed-label">
+						{{ externalCodeLabel() || 'Site Code' }}
+					</span>
+					<span class="site-creation-stage-wizard__completed-value">
+						{{ externalStage()?.code || '—' }}
+					</span>
+				</div>
+				<div class="site-creation-stage-wizard__completed-row">
+					<span class="site-creation-stage-wizard__completed-label">Entry date</span>
+					<span class="site-creation-stage-wizard__completed-value">
+						{{
+							formatEntryDate(
+								externalStage()?.entryDate || externalStage()?.completedAt
+							)
+						}}
+					</span>
+				</div>
+			</div>
+		} @else {
+			@if (enterCodeError(); as error) {
+				<av-alert
+					class="site-creation-stage-wizard__enter-code-error"
+					severity="negative"
+					[closable]="true"
+					role="alert"
+					(dismissed)="enterCodeErrorDismissed.emit()"
+				>
+					{{ error }}
+				</av-alert>
+			}
+			<div class="site-creation-stage-wizard__stage-actions">
+				@if (canEnterCode()) {
+					<av-button
+						typeSeverity="primary"
+						label="Enter Code"
+						[disabled]="enterCodeInFlight()"
+						[attr.aria-label]="'Enter ' + (externalCodeLabel() || 'code')"
+						(keydown.enter)="onEnterCode(stageKey)"
+						(click)="onEnterCode(stageKey)"
+					></av-button>
+				}
+				@if (showDownloadPackage()) {
+					<av-button
+						typeSeverity="secondary"
+						label="Download Package"
+						[disabled]="downloadInFlight() || !canDownloadPackage()"
+						[attr.aria-label]="downloadPackageAriaLabel() || 'Download package'"
+						(keydown.enter)="onDownloadPackage(stageKey)"
+						(click)="onDownloadPackage(stageKey)"
+					></av-button>
+				}
+			</div>
+		}
+	</div>
+}

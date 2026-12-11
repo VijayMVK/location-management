@@ -1,0 +1,9 @@
+@use 'app/core/features/organic-growth/organic-growth.scss' as *;
+
+.form-icon {
+    font-size: 24px;
+    &:hover {
+        color: $dufry-red;
+        cursor: pointer;
+    }
+}

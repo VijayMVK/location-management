@@ -1,0 +1,47 @@
+<div>
+
+  <h1 mat-dialog-title class="mb-0">
+    Select Effective End Date
+    <button type="button" class="btn-close" mat-dialog-close></button>
+  </h1>
+
+  <div mat-dialog-content class="overflow-hidden">
+    <form>
+      <div class="row">
+        <div class="row col-4 align-items-end pb-1">
+          <span class="font-size-14">
+            End Date
+            <span class="red">*</span>
+          </span>
+        </div>
+        <div class="col-8 align-self-center">
+          <mat-form-field class="w-100">
+            <input id="endDate" matInput readonly type="text" name="endDate" [matDatepicker]="picker"
+              (click)="picker.open()" [(ngModel)]="endDate" [min]="minDate"/>
+              <mat-datepicker-toggle matSuffix [for]="picker">
+              </mat-datepicker-toggle>
+              @if (endDate) {
+                <button matSuffix mat-icon-button aria-label="Clear"
+                  (click)="endDate=null; $event.stopPropagation()">
+                  <mat-icon>close</mat-icon>
+                </button>
+              }
+              <mat-datepicker #picker></mat-datepicker>
+            </mat-form-field>
+          </div>
+        </div>
+
+      </form>
+    </div>
+
+    <div mat-dialog-actions class="p-3 mt-3 justify-content-between">
+      <button mat-button color="accent" mat-dialog-close>
+        Cancel
+      </button>
+
+      <span>
+        <button mat-button color="primary" (click)="save()" [disabled]="!endDate">
+          Save
+        </button>
+      </span>
+    </div>

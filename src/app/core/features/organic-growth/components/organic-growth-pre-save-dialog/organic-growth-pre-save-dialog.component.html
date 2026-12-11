@@ -1,0 +1,26 @@
+<h1 mat-dialog-title class="mb-0">
+    Warning
+</h1>
+
+<mat-dialog-content>
+    <p class="mb-3">
+        By confirming the current Adjustment Reason selection, all impacted locations will be updated as shown in the
+        below tables.
+    </p>
+
+    <jhi-organic-growth-impacted-locations
+        [locations]="data?.locations ?? []"
+        [includedByLocationId]="includedByLocationId"
+        (inclusionChange)="onInclusionChange($event)">
+    </jhi-organic-growth-impacted-locations>
+</mat-dialog-content>
+
+<mat-dialog-actions class="p-3 pb-0 justify-content-end">
+    <button mat-button color="warn" [mat-dialog-close]="false">
+        <fa-icon icon="ban" class="me-2"></fa-icon><span>Cancel</span>
+    </button>
+
+    <button mat-button color="primary" (click)="confirm()">
+        <fa-icon icon="check" class="me-2"></fa-icon><span>Confirm</span>
+    </button>
+</mat-dialog-actions>

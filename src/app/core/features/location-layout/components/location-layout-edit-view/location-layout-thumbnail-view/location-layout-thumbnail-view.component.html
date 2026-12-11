@@ -1,0 +1,63 @@
+<div class="d-flex py-1 location-layout-thumbnail-wrap">
+  @if (!!thumbnails && !!thumbnails.length) {
+    @for (thumbnail of thumbnails; track thumbnail.id) {
+      <mat-card class="location-layout-thumbnail"
+        [class.thumbnail-selected]="thumbnail.isSelected">
+        <mat-card-header></mat-card-header>
+        <span class="d-block text-center">
+          @switch (thumbnail.fileType) {
+            @case ('pdf') {
+              <img src="/location-management/layout-file-icons/PDF.png" height="75px" width="75px" alt="pdf"/>
+            }
+            @case ('dwg') {
+              <img src="/location-management/layout-file-icons/DWG.png" height="75px" width="75px" alt="dwg"/>
+            }
+            @case ('cad') {
+              <img src="/location-management/layout-file-icons/CAD.png" height="75px" width="75px" alt="cad"/>
+            }
+          }
+        </span>
+        <mat-card-content class="mb-0 pt-3 pb-2">
+          <p class="clipped-text" [matTooltip]="thumbnail.name" matTooltipPosition="above">
+            {{thumbnail.name}}
+          </p>
+        </mat-card-content>
+        <mat-card-actions class="d-flex align-items-center justify-content-between">
+          <mat-checkbox [(ngModel)]="thumbnail.isSelected" (change)="onSelect()"
+          class="thumbnail-checkbox pe-2"></mat-checkbox>
+          @if (thumbnail.pendingDeletion) {
+            <mat-icon class="thumbnail-view-icon">delete_forever</mat-icon>
+          }
+          <button class="icon-btn float-right grid-menu thumbnail-menu" [matMenuTriggerFor]="menu" aria-label="Actions" matTooltip="Actions">
+            <mat-icon class="thumbnail-view-icon">more_vert</mat-icon>
+          </button>
+        </mat-card-actions>
+        <mat-menu #menu="matMenu">
+          <button mat-menu-item (click)="openFileDetail(thumbnail)">
+            <span>Details</span>
+          </button>
+          @if (isPageInEditMode | isLayoutMenuOptionVisible: layout) {
+            <button mat-menu-item (click)="openFileDetail(thumbnail, true)">
+              <span>Edit</span>
+            </button>
+          }
+          @if (isPageInEditMode | isLayoutMenuOptionVisible: layout) {
+            <button mat-menu-item (click)="markFile(thumbnail)">
+              <span>{{ thumbnail && thumbnail.pendingDeletion ? 'Restore file' : 'Mark for deletion'}}</span>
+            </button>
+          }
+          <button mat-menu-item (click)="downloadFile(thumbnail)">
+            <span>Download</span>
+          </button>
+          <button mat-menu-item [disabled]="!(thumbnail | isLayoutFilePdf)" (click)="printFile(thumbnail)">
+            <span>Print</span>
+          </button>
+        </mat-menu>
+      </mat-card>
+    }
+  } @else {
+    <b>
+      No requests found.
+    </b>
+  }
+</div>

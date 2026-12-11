@@ -1,0 +1,72 @@
+@if (selectedIndicator) {
+  <div mat-dialog-title class="d-flex justify-content-between align-items-center mb-0 pt-0 px-0">
+    <mat-stepper linear #stepper (selectionChange)="onSelectionChange($event)" class="pax-stepper">
+      <ng-template matStepperIcon="edit" let-index="index">
+        <span>{{ index + 1 }}</span>
+      </ng-template>
+      @for (indicator of uploadIndicators; track indicator) {
+        @if (indicator.isVisible) {
+          <mat-step [completed]="indicator.isCompleted" [label]="indicator.label"
+            [stepControl]="formGroup">
+          </mat-step>
+        }
+      }
+    </mat-stepper>
+    <button type="button" class="btn-close mb-4" [mat-dialog-close]="atLeastOneSuccessfulFile"></button>
+  </div>
+  <div mat-dialog-content class="font-size-14 p-0">
+    <lm-jhi-alert></lm-jhi-alert>
+    @switch (selectedIndicator.value) {
+      @case (PAX_DATA_SELECTION.value) {
+        <jhi-pax-data-upload-validation [showUpload]="false"
+          [formGroup]="formGroup" [data]="data" (formUpdated)="updateFormData($event)"
+          (fileUpdated)="atLeastOneSuccessfulFile = $event">
+        </jhi-pax-data-upload-validation>
+      }
+      @case (QUARTER_VALIDATION.value) {
+        <jhi-pax-data-quarter-validation [formGroup]="formGroup"
+          [data]="data" (indicatorUpdated)="updateIndicator($event)">
+        </jhi-pax-data-quarter-validation>
+      }
+      @case (PAX_UPLOAD_VALIDATION.value) {
+        <jhi-pax-data-upload-validation [showUpload]="true"
+          [formGroup]="formGroup" [data]="data" (formUpdated)="updateFormData($event)"
+          (fileUpdated)="atLeastOneSuccessfulFile = $event">
+        </jhi-pax-data-upload-validation>
+      }
+    }
+  </div>
+  <div mat-dialog-actions class="d-flex justify-content-between">
+    <div>
+      @if (selectedIndicator.showBack) {
+        <button mat-raised-button (click)="stepper.previous()" class="action-button"
+          color="primary"><fa-icon icon="arrow-left" class="me-2"></fa-icon><span>Back</span>
+        </button>
+      }
+    </div>
+    <div class="d-flex">
+      @if (selectedIndicator.showNext) {
+        <button mat-raised-button (click)="stepper.next()" class="action-button"
+          color="primary" [disabled]="formGroup?.invalid">
+          <fa-icon icon="arrow-right" class="me-2"></fa-icon><span>Next</span>
+        </button>
+      }
+      <div [matTooltip]="SKIP_TOOLTIP" [matTooltipDisabled]="!updatedIndicators?.length">
+        @if (selectedIndicator.showSkip) {
+          <button mat-raised-button (click)="stepper.next()" class="action-button"
+            color="primary" [disabled]="!!updatedIndicators?.length">
+            <fa-icon icon="share-square" class="me-2"></fa-icon>Skip
+          </button>
+        }
+      </div>
+      <div [matTooltip]="SAVE_TOOLTIP" [matTooltipDisabled]="!!updatedIndicators?.length">
+        @if (selectedIndicator.showSave) {
+          <button mat-raised-button (click)="save()" class="action-button"
+            color="primary" [disabled]="!updatedIndicators?.length">
+            <fa-icon icon="save" class="me-2"></fa-icon>Save
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+}

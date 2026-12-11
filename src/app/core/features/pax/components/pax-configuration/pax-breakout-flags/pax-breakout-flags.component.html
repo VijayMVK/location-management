@@ -1,0 +1,82 @@
+<div class="card widget-card">
+	@if (!paxBreakoutFlags()) {
+        <div class="d-flex justify-content-center">
+            <mat-spinner [diameter]="30"></mat-spinner>
+        </div>
+    } @else {
+        <form [formGroup]="breakoutFlagsForm">
+            <div class="row align-items-center">
+                <div class="col-4 text-start">PAX by Terminal/Store:</div>
+                <div class="col-8">
+                    <mat-radio-group
+                        formControlName="byTerminalStore"
+                        class="radio-group"
+                        aria-label="PAX by Terminal/Store"
+                        [disabled]="true"
+                    >
+                        <mat-radio-button
+                            class="pe-3"
+                            [value]="true"
+                        >
+                            Yes
+                        </mat-radio-button>
+                    </mat-radio-group>
+                </div>
+
+                <div class="col-4 text-start">PAX by Destination:</div>
+                <div class="col-8">
+                    <mat-radio-group
+                        formControlName="byDestination"
+                        class="radio-group"
+                        aria-label="PAX by Destination"
+                        required
+                    >
+                        @for (option of yesNoOptions; track option.value) {
+                            <mat-radio-button
+                                class="pe-3"
+                                [value]="option.value"
+                            >
+                                {{ option.label }}
+                            </mat-radio-button>
+                        }
+                    </mat-radio-group>
+                </div>
+
+                <div class="col-4 text-start">PAX by Destination by Terminal:</div>
+                <div class="col-8">
+                    <mat-radio-group
+                        formControlName="byDestinationByTerminal"
+                        class="radio-group"
+                        aria-label="PAX by Destination by Terminal"
+                        required
+                    >
+                        @for (option of yesNoOptions; track option.value) {
+                            <mat-radio-button
+                                class="pe-3"
+                                [value]="option.value"
+                            >
+                                {{ option.label }}
+                            </mat-radio-button>
+                        }
+                    </mat-radio-group>
+                </div>
+            </div>
+
+            <div
+                class="d-flex justify-content-end pt-3"
+                [matTooltip]="saveButtonTooltip()"
+                matTooltipPosition="right"
+            >
+                <button
+                    mat-raised-button
+                    color="primary"
+                    type="button"
+                    [disabled]="!isFormValid()"
+                    (click)="onSaveConfiguration()"
+                >
+                    Save Configuration
+                </button>
+            </div>
+        </form>
+    }
+</div>

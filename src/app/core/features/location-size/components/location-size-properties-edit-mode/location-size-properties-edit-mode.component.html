@@ -1,0 +1,10 @@
+<div class="row">
+    @for (property of properties; track property.property.id) {
+    <div class="col-sm-12 col-md-4 col-lg-4 text-center">
+        <jhi-location-size-overview-editable-input [field]="property" panelSection="fbProperty"
+            [locationSqmData]="locationSqmData" [currentUnitOfMeasure]="unitOfMeasure"
+            (valueChange)="updateValue()"
+            (fieldError)="handleFieldError($event)"></jhi-location-size-overview-editable-input>
+    </div>
+    }
+</div>

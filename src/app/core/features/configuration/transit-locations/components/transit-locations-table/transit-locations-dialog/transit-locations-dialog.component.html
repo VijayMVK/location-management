@@ -1,0 +1,69 @@
+<div>
+  <button type="button" class="btn-close" mat-dialog-close></button>
+  <h1 mat-dialog-title class="text-overflow" [matTooltip]="transitLocation.name" matTooltipPosition="above">
+    Terminals associated with: <b>{{transitLocation.name}}</b>
+  </h1>
+
+  <div mat-dialog-content>
+    <p-table #terminalsTable [value]="tableRows" [columns]="tableColumns" [scrollable]="true" scrollHeight="200px"
+      [class.has-vertical-scrollbar]="hasVerticalScrollbar" [resizableColumns]="true"
+      [reorderableColumns]="true" [rowTrackBy]="rowTrackById" [loading]="loading$ | async">
+
+      <ng-template pTemplate="colgroup" let-columns>
+        <colgroup>
+        @for (col of columns; track locationManagementTrackByService.trackByField($index, col)) {
+          <col>
+          }
+        </colgroup>
+      </ng-template>
+
+      <ng-template pTemplate="header" let-columns>
+        <tr class="header-height">
+          @for (col of columns; track locationManagementTrackByService.trackByField($index, col)) {
+            <th class="wrapper-column"
+              pReorderableColumn [pReorderableColumnDisabled]="!col.reorderable" pResizableColumn
+              [pResizableColumnDisabled]="!col.resizable" scope="col">
+              <div class="d-flex justify-content-between header-wrapper">
+                <div class="header-text">{{col.header}}</div>
+              </div>
+            </th>
+          }
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-columns="columns" let-location>
+        <tr class="row-height">
+          @for (col of columns; track locationManagementTrackByService.trackByField($index, col)) {
+            <td
+              [ngClass]="{ 'p-resizable-column': col.resizable }">
+              @switch (col.type) {
+                @case ('string') {
+                  <span [matTooltip]="location[col.field]" matTooltipPosition="above">
+                    {{location[col.field]}}
+                  </span>
+                }
+              }
+            </td>
+          }
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="emptymessage" let-columns>
+        <tr>
+          <td [attr.colspan]="columns.length">
+            <span class="no-record-text">
+              No rows found.
+            </span>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+
+  </div>
+
+  <div mat-dialog-actions class="p-3 justify-content-end">
+    <button mat-button color="primary" mat-dialog-close>
+      <fa-icon icon="check"></fa-icon>&nbsp;<span>OK</span>
+    </button>
+  </div>
+</div>

@@ -1,0 +1,32 @@
+<button
+    *appConfigurationHiddenForRoles="[LM_CONFIGURATION_GUEST]"
+    mat-raised-button
+    color="primary"
+    matTooltip="Add New Operation"
+    matTooltipPosition="above"
+    [routerLink]="['new']"
+    class="me-2 icon-button"
+>
+    <fa-icon icon="plus" class="icon-size"> </fa-icon>
+</button>
+
+<span matTooltip="Download Excel" matTooltipPosition="above">
+    <button
+        id="downloadMenuLocations"
+        mat-raised-button
+        color="primary"
+        [matMenuTriggerFor]="exportMenu"
+        class="me-2 icon-button"
+        [disabled]="!gridHasRows"
+    >
+        <fa-icon icon="download" class="icon-size"></fa-icon>
+    </button>
+    <mat-menu #exportMenu="matMenu" class="actions-menu">
+        <button id="downloadStandardLocations" mat-menu-item (click)="exportExcelOperations()">
+            <fa-icon icon="file-excel" class="primary icon-size"></fa-icon>&nbsp;&nbsp;Operations
+        </button>
+        <button id="downloadStandardTransitLocations" mat-menu-item (click)="exportExcelOperationsTransitLocations()">
+            <fa-icon icon="file-excel" class="primary icon-size"></fa-icon>&nbsp;&nbsp;Operations/Transit Locations
+        </button>
+    </mat-menu>
+</span>

@@ -1,0 +1,62 @@
+<mat-form-field class="w-100">
+	<input
+		#autocompleteInputRef
+		id="autocomplete_{{ field().formControlName }}"
+		matInput
+		jhiLMPreventUnwantedKeys
+		[placeholder]="field() | placeholder"
+		[matAutocomplete]="generalAutocomplete"
+		[formControl]="fc"
+		(focus)="onAutocompleteFocus(field(), $event)"
+		(keyup)="onAutocompleteSearch(field(), $event)"
+		(blur)="onAutocompleteBlur(field(), $event, fc.value)"
+	/>
+	<mat-autocomplete
+		#generalAutocomplete="matAutocomplete"
+		(optionSelected)="
+			onAutocompleteSelected(field(), autocompleteInputRef, $event.option)
+		"
+		[displayWith]="locationFormService.searchDisplayFn"
+		class="autocomplete-field"
+	>
+		<div>
+			<div>
+				@for (
+					option of options;
+					track locationManagementTrackByService.trackByVariousProperties(
+						$index,
+						option
+					);
+					let k = $index
+				) {
+					<mat-option
+						tabindex="0"
+						[value]="option"
+						[disabled]="option.disabled"
+					>
+						{{
+							option && field().labelToDisplay
+								? option[field().labelToDisplay!]
+								: option
+						}}
+					</mat-option>
+				}
+			</div>
+		</div>
+	</mat-autocomplete>
+
+	@if (shouldDisplayClose(field())) {
+		<button
+			matSuffix
+			mat-icon-button
+			aria-label="Clear"
+			(click)="
+				onClearField(field(), $event);
+				$event.preventDefault();
+				$event.stopPropagation()
+			"
+		>
+			<mat-icon class="close-icon">close</mat-icon>
+		</button>
+	}
+</mat-form-field>

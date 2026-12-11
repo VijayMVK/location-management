@@ -1,0 +1,167 @@
+<av-modal-content>
+	<form
+		class="site-creation-admin-form"
+		[formGroup]="form"
+		(ngSubmit)="submit()"
+	>
+		@if (saveError(); as message) {
+			<av-alert
+				severity="negative"
+				icon="error"
+				[closable]="false"
+			>
+				{{ message }}
+			</av-alert>
+		}
+
+		@if (data.isLocked && isEdit) {
+			<av-alert
+				severity="warning"
+				icon="lock"
+				[closable]="false"
+			>
+				{{ lockedHint }} Position, step key and handler cannot be changed; Required and Config can.
+			</av-alert>
+		}
+
+		@if (data.isProtected) {
+			<av-alert
+				severity="warning"
+				icon="warning"
+				[closable]="false"
+			>
+				Application code depends on this step's key. Renaming it needs a code change.
+			</av-alert>
+		}
+
+		<av-fieldset title="Step">
+			<div class="site-creation-admin-form__fields">
+				<div class="site-creation-admin-form__row">
+					<av-form-field
+						label="Position"
+						variant="solid"
+						required
+					>
+						<av-single-select
+							formControlName="sequenceNo"
+							[items]="sequenceOptions"
+							placeholder="Select a position"
+						></av-single-select>
+						<av-hint>Other steps shift to make room.</av-hint>
+						<av-error>{{ sequenceError() }}</av-error>
+					</av-form-field>
+
+					<av-form-field
+						label="Handler"
+						variant="solid"
+						required
+					>
+						<av-single-select
+							formControlName="handlerKey"
+							[items]="handlerOptions"
+							[search]="true"
+							placeholder="Select a handler"
+						></av-single-select>
+						<av-error>{{ handlerError() }}</av-error>
+					</av-form-field>
+				</div>
+
+				<av-form-field
+					label="Step Key"
+					variant="solid"
+					required
+				>
+					<input
+						avInput
+						formControlName="stepKey"
+						aria-label="Step Key"
+						[maxlength]="stepKeyMaxLength"
+						placeholder="e.g. FINANCE_CHECK"
+					/>
+					<av-hint>Unique within the process.</av-hint>
+					<av-error>{{ stepKeyError() }}</av-error>
+				</av-form-field>
+
+				<av-switch
+					label="Required"
+					formControlName="required"
+				></av-switch>
+				<av-hint>{{ notYetAppliedLabel }}: the runtime does not read this flag yet.</av-hint>
+			</div>
+		</av-fieldset>
+
+		@switch (configMode()) {
+			@case ('subProcess') {
+				<av-fieldset title="Sub-process">
+					<div class="site-creation-admin-form__fields">
+						<av-form-field
+							label="Process to run"
+							variant="solid"
+							required
+						>
+							<av-single-select
+								formControlName="subProcessName"
+								[items]="subProcessOptions"
+								[search]="true"
+								placeholder="Select a process definition"
+							></av-single-select>
+							<av-error>{{ subProcessError() }}</av-error>
+						</av-form-field>
+
+						<av-form-field
+							label="Copy up fields"
+							variant="solid"
+							[loading]="childFieldsLoading()"
+						>
+							<av-multi-select
+								formControlName="copyUpFieldKeys"
+								[items]="copyUpOptions()"
+								selectionType="checkbox"
+								[search]="true"
+								placeholder="Select fields"
+							></av-multi-select>
+							<av-hint>Values of these child fields are copied to this process when the sub-process finishes.</av-hint>
+						</av-form-field>
+					</div>
+				</av-fieldset>
+			}
+			@case ('text') {
+				<av-fieldset title="Config">
+					<av-form-field
+						label="Config"
+						variant="solid"
+					>
+						<textarea
+							avTextarea
+							rows="5"
+							formControlName="config"
+							aria-label="Config"
+							class="site-creation-admin-mono"
+						></textarea>
+						@if (selectedHandler()?.configHint; as hint) {
+							<av-hint>{{ hint }}</av-hint>
+						}
+						<av-error>{{ configError() }}</av-error>
+					</av-form-field>
+				</av-fieldset>
+			}
+		}
+	</form>
+</av-modal-content>
+
+<av-modal-footer>
+	<div class="site-creation-admin-dialog__actions">
+		<av-button
+			typeSeverity="secondary"
+			label="Cancel"
+			(keydown.enter)="cancel()"
+			(click)="cancel()"
+		></av-button>
+		<av-button
+			[label]="isEdit ? 'Save' : 'Add Step'"
+			[disabled]="saving()"
+			(keydown.enter)="submit()"
+			(click)="submit()"
+		></av-button>
+	</div>
+</av-modal-footer>

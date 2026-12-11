@@ -1,0 +1,39 @@
+<div class="d-table">
+    <div mat-dialog-title class="p-3 d-flex justify-content-between">
+        <div>
+            <h4 class="modal-title">Scope Status for {{data?.globalName}}</h4>
+            <div class="justify-content-between pt-3 d-flex">
+                <span class="fw-700">Global Shop Code &nbsp;</span>
+                <span>{{data?.globalCode}}</span>
+            </div>
+        </div>
+        <button type="button" class="btn-close" mat-dialog-close></button>
+    </div>
+
+    <div mat-dialog-content>
+        <p-table class="locations-table" [value]="reviewData" [loading]="loading$ | async">
+            <ng-template pTemplate="header">
+                <tr class="header-labels-row">
+                    <th id="month">Month</th>
+                    <th id="sales">Sales Value</th>
+                    <th id="currency">Currency</th>
+                    <th id="discrepancy">Discrepancy %</th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-salesVariation>
+                <tr class="row-height">
+                    <td class="fw-700">{{salesVariation?.month}}</td>
+                    <td>{{ salesVariation?.sale }}</td>
+                    <td>{{ salesVariation?.currency }}</td>
+                    <td>{{ salesVariation?.variation }}</td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+
+    <div mat-dialog-actions class="justify-content-center">
+        <button mat-raised-button color="warn" class="mt-3" mat-dialog-close>
+            <fa-icon icon="ban" class="p-2"></fa-icon>Close
+        </button>
+    </div>
+</div>

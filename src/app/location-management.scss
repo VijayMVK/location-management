@@ -1,0 +1,1354 @@
+@import '../assets/scss/dufry-variables';
+@import '../assets/scss/location-management-global.scss';
+
+/***** General *****/
+
+$purple: $dufry-red;
+::ng-deep.mat-mdc-autocomplete-panel,
+::ng-deep.mat-mdc-select-panel,
+::ng-deep.p-treetable-scrollable-body,
+::ng-deep.overflow-auto,
+::ng-deep.location-module-multiselect .p-multiselect-items-wrapper {
+    &::-webkit-scrollbar-track {
+        -webkit-box-shadow: inset 0 0 2px $night-900;
+        border-radius: 5px;
+        background-color: $white;
+    }
+
+    &::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+        background-color: $white;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        border-radius: 5px;
+        -webkit-box-shadow: inset 0 0 2px $night-900;
+        background-color: $dufry-grey;
+    }
+}
+
+.full-details-edit-button {
+    bottom: 40px;
+}
+
+:host ::ng-deep textarea {
+    min-height: 25px;
+    overflow: hidden !important;
+}
+
+.red-border {
+    padding-bottom: 10px;
+    border-bottom: 1px solid $dufry-red;
+    display: table-cell;
+}
+
+.red {
+    color: $dufry-red;
+}
+
+.active {
+    background-color: $green-lime-500;
+    color: $night-900;
+    border: none;
+}
+
+.inactive {
+    background-color: $dufry-red;
+    color: white;
+}
+
+.open {
+  color: $green-lime-600;
+  font-weight: bold;
+}
+
+.closed,
+.temporary-closed {
+  color: $dufry-red-600;
+  font-weight: bold;
+}
+
+.seasonal {
+  color: $yellow-golden-600;
+  font-weight: bold;
+}
+
+.planned {
+  color: $night-500;
+  font-weight: bold;
+}
+
+.event-shop {
+  color: $orange-sun;
+  font-weight: bold;
+}
+
+.na {
+  color: $avolta-night;
+  font-weight: bold;
+}
+
+/***** Global Search *****/
+
+.input-group {
+    .input-group-append {
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+    }
+}
+
+.icon-button {
+    width: 64px;
+    height: 38px;
+}
+
+.icon-size {
+    font-size: 16px;
+}
+
+/***** Table Heights *****/
+
+.locations-table {
+  ::ng-deep {
+    .p-datatable-wrapper {
+      max-height: calc(100vh - 450px) !important;
+    }
+
+    .mat-mdc-checkbox .mdc-checkbox {
+      width: 16px;
+      height: 16px;
+
+      &:hover {
+        background-color: transparent !important;
+      }
+    }
+  }
+}
+
+.companies-table {
+  ::ng-deep {
+    .p-datatable-wrapper {
+      max-height: calc(100vh - 450px) !important;
+    }
+
+    .mat-mdc-checkbox .mdc-checkbox {
+      width: 16px;
+      height: 16px;
+
+      &:hover {
+        background-color: transparent !important;
+      }
+    }
+  }
+}
+
+.location-size-table {
+    ::ng-deep .p-treetable-scrollable-body {
+        max-height: calc(100vh - 495px) !important;
+    }
+    ::ng-deep .mat-mdc-checkbox .mdc-checkbox {
+      width: 16px;
+      height: 16px;
+
+      &:hover {
+        background-color: transparent !important;
+      }
+    }
+}
+
+/***** Locations Table *****/
+
+.has-vertical-scrollbar::ng-deep .p-table-scrollable-header-box {
+    margin-right: 8px !important;
+}
+
+.has-vertical-scrollbar-unfrozen::ng-deep .p-table-unfrozen-view .p-table-scrollable-header-box {
+    margin-right: 8px !important;
+}
+
+::ng-deep .companies-table,
+::ng-deep .locations-table,
+::ng-deep .location-size-table {
+
+  .p-paginator {
+    padding-top: 20px !important;
+    padding-bottom: 20px !important;
+    width: inherit;
+
+    .p-dropdown-item {
+
+      &.p-focus.p-highlight,
+      &.p-highlight {
+        background-color: $table-row-highlight-color !important;
+        color: $black !important;
+      }
+    }
+  }
+}
+
+.wrapper-column {
+    line-height: 15px !important;
+    .header-wrapper {
+        .header-text {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+    }
+}
+
+.always-visible-column {
+    width: 100px;
+    max-width: 90px;
+    display: inline-block;
+}
+
+.limited-text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.button-row {
+    text-align: center;
+    button {
+        font-size: 11px;
+        line-height: 10px;
+    }
+}
+
+.mat-mdc-chip {
+    border-radius: 4px;
+
+    &.mat-mdc-standard-chip {
+
+            &.mat-warn {
+                background-color: $dufry-red;
+            }
+
+            &.mat-accent {
+                background-color: $orange-sun;
+            }
+
+            &.mat-primary {
+                background-color: $green-lime-500;
+            }
+
+    }
+}
+
+.header-labels-row {
+    height: 33px !important;
+}
+
+.header-filter-row {
+    height: 47px !important;
+}
+
+.row-height {
+    height: 33px !important;
+}
+
+.mat-divider.mat-divider-vertical {
+    height: 24px;
+    border-color: $table-header-background;
+}
+
+:host ::ng-deep.p-table .p-table-loading-icon,
+:host ::ng-deep.p-treetable .p-treetable-loading-icon {
+    font-size: 30px;
+    color: $dufry-red;
+}
+
+::ng-deep p-slider {
+  .p-slider {
+    .p-slider-range {
+      background-color: $dufry-red;
+    }
+
+    .p-slider-handle {
+      height: 1.143em;
+      width: 1.143em;
+      cursor: grab;
+
+      &:focus {
+        box-shadow: none;
+      }
+
+      &:hover {
+        border: 2px solid $dufry-red !important;
+        background-color: $white;
+      }
+    }
+
+    &.p-slider-horizontal {
+      .p-slider-handle {
+        margin-top: -0.36rem;
+      }
+
+      >span.p-slider-handle:nth-child(3) {
+        left: 87%;
+      }
+
+      >span.p-slider-handle:nth-child(2) {
+        margin-left: 0;
+      }
+    }
+  }
+}
+
+::ng-deep .p-datepicker table {
+  margin: 0px;
+}
+
+::ng-deep .p-datepicker-group {
+  .p-datepicker-header {
+    font-size: 12px !important;
+    padding: 0px;
+    .p-datepicker-title {
+      line-height: 0px;
+    }
+  }
+
+  .p-datepicker-calendar {
+    th {
+      padding: 14.5px;
+    }
+
+    td {
+      padding: 2.5px;
+
+      span {
+        font-size: 14px;
+        color: $dufry-dune;
+        font-weight: 700;
+      }
+    }
+
+    span.p-highlight {
+      background-color: $dufry-red !important;
+      color: $white !important;
+    }
+
+    .p-datepicker-today {
+
+      span {
+        background-color: $night-300;
+
+        &:hover {
+          background-color: $night-300;
+        }
+
+        &:focus {
+          box-shadow: none;
+        }
+      }
+    }
+  }
+}
+
+::ng-deep .p-datepicker-buttonbar {
+  .p-button {
+    font-size: 12px !important;
+  }
+
+  &:focus {
+    box-shadow: null;
+  }
+
+  .primary-calendar-button {
+    background-color: $dufry-red !important;
+
+    span {
+      background-color: $dufry-red !important;
+      border: 1px solid $dufry-red !important;
+      color: $white;
+    }
+  }
+
+  .secondary-calendar-button {
+    span {
+      background-color: $dufry-grey !important;
+      border: 1px solid $dufry-grey !important;
+      color: $white;
+    }
+  }
+}
+
+::ng-deep .p-calendar:not(.p-calendar-disabled).p-focus > .p-inputtext {
+  box-shadow: none;
+  border-color: transparent;
+}
+
+.mat-mdc-form-field {
+  height: 50px;
+  width: 100%;
+  
+  &.location-size-calendar {
+    height: unset;
+
+    .mat-mdc-input-element {
+      font-size: 16px !important;
+    }
+  }
+  
+  &.organic-growth-overview-form-field {
+    height: 40px;
+  }
+}
+
+.fixed-width {
+    width: 150px;
+}
+
+.no-record-text {
+    font-weight: bold;
+}
+
+/***** Interactive KPIs *****/
+
+.red-box,
+.yellow-box {
+    padding: 7px;
+    color: $white;
+    min-width: 100px;
+    width: 100px;
+    min-height: 80px;
+    border-radius: 4px;
+    box-shadow: 0 3px 1px -2px $night-900, 0 2px 2px 0 $night-900, 0 1px 5px 0 $night-900;
+    &.selectable {
+        &:hover {
+            transform: scale(1.05);
+        }
+        cursor: pointer;
+    }
+    &.selected-kpi {
+        background-color: $dufry-dark-grey;
+        color: $white;
+        transform: scale(1.05);
+    }
+    p {
+        font-size: 12px;
+        font-weight: 700;
+        margin-top: 0;
+        margin-bottom: 0;
+    }
+}
+
+.red-box {
+    background-color: $dufry-red;
+}
+
+.yellow-box {
+    background-color: $yellow-golden-300;
+    color: $night-900;
+}
+
+/***** Progress Bar *****/
+
+.progress-bar {
+    position: relative;
+    background-color: transparent;
+
+  .mat-mdc-progress-bar {
+    --mdc-linear-progress-active-indicator-height:  1.7em;
+    --mdc-linear-progress-track-height:  1.7em;
+    border-radius: 4px !important;
+    }
+
+    span {
+        position: relative;
+        top: -26px;
+        color: white;
+    }
+}
+
+.location-management-progress {
+  .mat-mdc-progress-bar {
+        top: 12px;
+    }
+
+    span {
+        top: -13px !important;
+    }
+}
+
+/***** Add-Edit *****/
+
+.sticky-header {
+    position: fixed;
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    left: 0;
+    top: 0;
+    background: $white;
+    z-index: 5;
+    align-content: center;
+    transition: 0.15s ease-in;
+    box-shadow: 0 1px 2px -40px $night-900, 0 1px 1px 0 $night-900;
+}
+
+.action-button {
+    height: 40px;
+}
+
+.mat-error {
+    color: $dufry-red;
+}
+
+.dark-frozen-field {
+    background-color: $night-100;
+}
+
+.bright-frozen-field {
+    background-color: $night-100;
+}
+
+::ng-deep label {
+    &.mat-mdc-optgroup-label {
+        margin-bottom: auto;
+        line-height: 25px;
+        height: 25px;
+    }
+}
+
+// Consider deleting this since its only used in location-schedule
+// - in working days-table.component.scss
+.time-field {
+  position: relative;
+  border: 1px solid $night-100;
+  padding: 5px;
+
+  &.time-field-disabled {
+    opacity: 0.6;
+  }
+
+  .time-field-blocker {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    cursor: not-allowed;
+  }
+
+  ::ng-deep {
+    .ngx-timepicker-control__input,
+    .period-control__button,
+    .period-control__button--disabled {
+      font-size: 1rem !important;
+    }
+
+    .period-selector {
+      display: flex;
+      top: calc(50% - 30px);
+      right: calc(50% - 90px);
+    }
+
+    .period-selector__button {
+      padding: 0 10px;
+    }
+  }
+}
+
+.toggle-column {
+  width: 80px;
+}
+
+.calendar {
+  font-size: large;
+  color: orange;
+}
+
+.error-cell {
+  background-color: $dufry-heat-red-100 !important;
+
+    .ng-select .ng-select-container {
+        background-color: inherit;
+    }
+}
+
+.cell-base {
+  display: ruby;
+  padding-top: 10px;
+  padding-bottom: 5px;
+}
+
+.warning-cell {
+  @extend .cell-base;
+  background-color: $yellow-golden-200;
+    .ng-select .ng-select-container {
+      background-color: inherit;
+    }
+}
+
+.warning {
+  color: $yellow-golden-500;
+}
+
+.mat-expansion-panel {
+    ::ng-deep .mat-expansion-indicator::after {
+        color: $dufry-red;
+        height: 16px;
+        width: 16px;
+        border-right-width: 3px;
+        border-bottom-width: 3px;
+    }
+}
+
+.radio-reset-button {
+    font-size: 13px;
+    line-height: 19px;
+}
+
+::ng-deep .actions-menu {
+    fa-icon {
+        &.primary {
+            color: $dufry-red;
+        }
+        &.success {
+            color: $green-success;
+        }
+        &.warn {
+            color: $dufry-dark-grey;
+        }
+    }
+}
+
+
+.reason-line {
+    background-color: $night-200;
+    border-radius: 4px;
+    padding: 10px;
+    font-size: 0.9em;
+    margin-bottom: 0.5rem;
+    word-break: break-word;
+}
+
+.border-timepicker {
+    border-bottom: 1px solid $night-900;
+    margin-left: 10px;
+}
+
+::ng-deep .mat-mdc-select-disabled .mat-mdc-select-value .mat-mdc-select-value-text {
+    font-size: 12px;
+}
+
+::ng-deep .greyed-out .ng-select {
+  top : -5px;
+  pointer-events: none;
+}
+
+::ng-deep .ng-select {
+    width: 100%;
+    &.ng-invalid.ng-touched {
+        .ng-select-container {
+            border-bottom: 1px solid $dufry-red !important;
+        }
+    }
+    .ng-select-container {
+        background-color: inherit !important;
+        .ng-clear-wrapper {
+            font-family: 'Material Icons', sans-serif;
+            font-weight: 600;
+            padding: 1px 2px 3px 2px;
+            color: $night-300 transparent transparent;
+
+            &:hover .ng-clear {
+                color: $night-900;
+            }
+        }
+
+        .ng-value-container {
+            align-self: end;
+            margin-top: 5px;
+
+            .ng-value {
+                border: 1px solid $dufry-grey !important;
+                margin-top: 5px;
+            }
+
+            .ng-placeholder {
+                font-size: 14px !important;
+            }
+        }
+    }
+    .ng-dropdown-panel-items {
+        max-height: 155px !important;
+        &::-webkit-scrollbar-track {
+            -webkit-box-shadow: inset 0 0 2px $night-900;
+            border-radius: 5px;
+            background-color: $white;
+        }
+
+        &::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+            background-color: $white;
+        }
+
+        &::-webkit-scrollbar-thumb {
+            border-radius: 5px;
+            -webkit-box-shadow: inset 0 0 2px $night-900;
+            background-color: $dufry-grey;
+        }
+
+        .ng-option-selected {
+            color: unset !important;
+        }
+    }
+}
+
+::ng-deep .ng-dropdown-panel {
+    .ng-dropdown-header {
+        padding: 5px 10px;
+    }
+}
+
+@mixin greyed-out-cell-base {
+    color: $night-300 !important;
+    background-color: $night-50 !important;
+}
+
+.greyed-out {
+    @extend .cell-base;
+    @include greyed-out-cell-base;
+}
+
+.greyed-out-parent-field {
+  @include greyed-out-cell-base;
+}
+
+.greyed-out-cell-subfield {
+    @include greyed-out-cell-base;
+}
+
+
+.history-tooltip {
+    cursor: pointer;
+}
+
+.invisible {
+    visibility: hidden;
+}
+
+/***** History *****/
+
+.history-table {
+    ::ng-deep {
+
+    .p-treetable-scrollable-header-box {
+        margin-right: 0px !important;
+        padding-right: 0 !important;
+    }
+
+    .p-treetable-tbody>tr {
+      line-height: 12px;
+    }
+
+    .p-treetable-scrollable-body {
+      overflow-y: auto !important;
+    }
+  }
+}
+
+.has-vertical-scrollbar-tree-table ::ng-deep .p-treetable-scrollable-header-box {
+    margin-right: 8px !important;
+}
+
+::ng-deep .mat-mdc-dialog-container {
+    overflow: hidden;
+    .mat-error {
+        color: $dufry-red;
+    }
+}
+
+::ng-deep .main-store-dialog {
+    .mat-mdc-dialog-container {
+        overflow: auto !important;
+    }
+}
+
+::ng-deep .location-size-pop-up {
+    .mat-mdc-dialog-container {
+        overflow: overlay !important;
+    }
+}
+
+::ng-deep .p-treetable {
+    .pi {
+        &.p-table-reorder-indicator-up {
+            display: none !important;
+        }
+        &.p-table-reorder-indicator-down {
+            display: none !important;
+        }
+    }
+}
+
+/***** Location Size *****/
+
+@media only screen and (max-width: 1330px) {
+    .full-row-media {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+}
+
+.location-details-section {
+    background-color: $night-100;
+    border: 1px solid $night-300;
+}
+
+.orange {
+    color: $orange-sun;
+    font-size: 16px;
+}
+
+.yellow-color {
+    color: $yellow-golden-300 !important;
+}
+
+.cursor-help {
+    cursor: help;
+}
+
+:host::ng-deep {
+
+  ngx-mat-intl-tel-input {
+    display: block;
+    width: fit-content;
+
+    .mat-mdc-input-element {
+      padding-left: 0 !important;
+      padding-top: 5px !important;
+    }
+
+    .ngx-mat-tel-input-container {
+      display: flex;
+    }
+
+    .country-selector-code {
+      font-size: 14px;
+      padding: 0 16px !important;
+    }
+
+    .country-selector {
+      height: 25px;
+      position: relative;
+      width: fit-content;
+      padding-right: 12px;
+      display: flex;
+      justify-content: start;
+      min-width: 0 !important;
+    }
+  }
+
+  .mat-mdc-checkbox .mdc-checkbox__native-control {
+    width: 16px;
+    height: 16px;
+  }
+
+  .p-multiselect {
+    .p-multiselect-trigger {
+      width: 1.357rem;
+    }
+
+    .p-icon {
+      width: 12px;
+      color: #848484;
+    }
+  }
+
+  .mat-mdc-form-field {
+
+    .mat-mdc-form-field-required-marker {
+      display: none;
+    }
+
+    mat-label {
+      font-size: 14px;
+    }
+  }
+
+  .mat-mdc-floating-label.mdc-floating-label--float-above {
+    display: none;
+  }
+
+  &.organic-growth-overview-form-field {
+    .mat-mdc-floating-label.mdc-floating-label--float-above {
+      display: inline-block;
+    }
+    .mat-mdc-select-min-line {
+      padding-left: 1rem;
+      font-size: 16px;
+    }
+    .mdc-text-field--no-label .mat-mdc-form-field-infix {
+      padding-top: 10px;
+    }
+  }
+
+  .select-field-font-size .mat-mdc-select-value-text {
+    font-size: 14px;
+  }
+
+  .mdc-text-field--no-label .mat-mdc-form-field-infix {
+    padding-top: 24px;
+  }
+}
+
+::ng-deep {
+  .select-reason-field {
+    mat-error {
+      display: flex !important;
+    }
+
+    .mat-mdc-floating-label.mdc-floating-label--float-above {
+      mat-label {
+        display: none !important;
+      }
+
+      .mat-mdc-form-field-required-marker {
+        display: none !important;
+      }
+    }
+  }
+
+  .mat-mdc-autocomplete-panel {
+    overflow: hidden !important;
+  }
+
+  .mat-mdc-option .mdc-list-item__primary-text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .right-panel-card {
+    overflow-y: auto;
+    max-height: 705px;
+    &::-webkit-scrollbar-track {
+        -webkit-box-shadow: inset 0 0 2px $night-900;
+        border-radius: 5px;
+        background-color: $white;
+    }
+
+    &::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+        background-color: $white;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        border-radius: 5px;
+        -webkit-box-shadow: inset 0 0 2px $night-900;
+        background-color: $dufry-grey;
+    }
+  }
+
+  .info-icon {
+    font-size: 24px;
+  }
+
+  .tight-container .mat-mdc-form-field.mat-form-field-disabled .mat-mdc-input-element {
+    display: inline-block !important;
+  }
+
+  .mat-mdc-option {
+    min-height: 36px !important;
+  }
+
+  .mat-mdc-optgroup {
+    .mat-mdc-option {
+      min-height: 36px;
+    }
+
+    .mat-mdc-optgroup-label {
+      color: $dufry-rgba-08a;
+      min-height: 36px;
+    }
+  }
+
+  form .mat-mdc-form-field .mat-mdc-input-element {
+    font-size: 14px !important;
+  }
+
+  div.mat-mdc-autocomplete-panel {
+
+    &.autocomplete-field {
+      overflow: auto !important;
+    }
+
+    &.overflow-auto {
+      overflow: auto !important;
+    }
+  }
+}
+
+/***** Right Panel *****/
+
+.red-underline {
+    border-bottom: 2px solid $dufry-red;
+}
+
+.yellow-underline {
+    border-bottom: 2px solid $yellow;
+}
+
+.green-underline {
+    border-bottom: 2px solid $green;
+}
+
+.grey-underline {
+    border-bottom: 2px solid $dufry-grey;
+}
+
+.purple-underline {
+    border-bottom: 2px solid $purple;
+}
+
+.input-label {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.shop-link-icon {
+  font-size: 25px;
+}
+
+.shop-link {
+    color: $blue-sea-500;
+    padding-top: 1px;
+}
+
+.shop-link-name {
+    border-bottom: 1px solid $white;
+    &:hover {
+        color: $blue-sea-500;
+        border-bottom: 1px solid $blue-sea-500;
+    }
+}
+
+.href-style {
+  color: $blue-sea-500 !important;
+}
+
+/***** Mass Update Dialog *****/
+
+.disabled-button {
+    background-color: $dufry-red;
+    cursor: default;
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+.fixed-height-action {
+   height: 38px;
+   color: $white;
+   display: flex;
+   align-items: center;
+   padding: 0 16px;
+   border-radius: 4px;
+   background-color: $dufry-red;
+   cursor: pointer;
+}
+
+.upload-summary {
+    > p {
+        font-weight: 700;
+        margin-bottom: 0;
+        font-size: 14px;
+        line-height: 21px;
+    }
+    .red-text {
+        color: $dufry-red;
+    }
+}
+
+.green-text {
+  color: $green-lime-600;
+}
+
+.partial-submitted-paginator {
+    height: 40px;
+}
+
+.no-borders-small-text-table {
+  th {
+      font-size: 10px !important;
+      background-color: #efefef !important;
+      border-width: 0px !important;
+  }
+  td {
+      div {
+          font-size: 11px !important;
+      }
+      font-size: 11px !important;
+      border-width: 0.5px !important;
+      border-left-width: 0px !important;
+      border-right-width: 0px !important;
+  }
+}
+
+.mat-mdc-table {
+    &.mapping-errors-table {
+        .mat-mdc-header-row {
+            min-height: auto;
+            height: 30px;
+            .mat-mdc-header-cell {
+                color: $dufry-dark-grey;
+                font-family: $regular-font, sans-serif;
+                font-size: 15px;
+                font-weight: 700;
+                padding-left: 10px;
+
+                &.mat-column-row {
+                    flex: 0 0 15%;
+                }
+
+                &.mat-column-locationName {
+                    flex: 0 0 35%;
+                }
+
+                &.mat-column-errorList {
+                    flex: 0 0 50%;
+                }
+            }
+        }
+
+        .mat-mdc-row {
+            &.single-error-row-height {
+                height: 50px;
+            }
+            &.multiple-error-row-height {
+                height: auto;
+            }
+            min-height: 32px;
+            padding: 5px 0;
+
+            .mat-mdc-cell {
+                padding-left: 10px;
+
+                &.mat-column-row {
+                    flex: 0 0 15%;
+                }
+
+                &.mat-column-locationName {
+                    flex: 0 0 35%;
+                }
+
+                &.mat-column-errorList {
+                    flex: 0 0 50%;
+                }
+            }
+        }
+    }
+}
+
+::ng-deep.update-dialog-panel {
+  .mat-mdc-dialog-container {
+    & .mdc-dialog__surface {
+      padding-bottom: 0 !important;
+      padding-top: 24px !important;
+    }
+
+    & .mdc-dialog__content {
+      color: black;
+    }
+  }
+
+    .mat-mdc-progress-spinner circle {
+        stroke: $dufry-red;
+    }
+
+    .carousel-control-next-icon,
+    .carousel-control-prev-icon {
+        filter: invert(1);
+        width: 25px;
+        height: 25px;
+    }
+
+    .carousel-item {
+        padding: 15px;
+        height: 215px;
+    }
+
+    .carousel-inner {
+        padding-bottom: 25px;
+        padding-left: 50px;
+        padding-right: 50px;
+        background-color: $night-100;
+        border: 1px solid $night-950;
+        border-radius: 3%;
+    }
+
+    .carousel-indicators {
+        button {
+            height: 5px;
+            border: 1px solid $night-950;
+            background-color: $dufry-heat-red-100;
+            &.active {
+                background-color: $dufry-red;
+            }
+        }
+    }
+}
+
+.mdc-dialog__title::before {
+  display: none !important;
+}
+
+.text-overflow {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pop-up-grid-btn {
+    height: 22px;
+    font-size: 12px;
+    padding: 0 16px;
+}
+
+::ng-deep.p-overlaypanel {
+    &.location-closable-panel {
+        height: 400px;
+        overflow-y: scroll;
+        overflow-x: clip;
+        .p-overlaypanel-close {
+            background-color: $dufry-red !important;
+        }
+        &::-webkit-scrollbar-track {
+            -webkit-box-shadow: inset 0 0 2px $night-900;
+            border-radius: 5px;
+            background-color: $white;
+        }
+
+        &::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+            background-color: $white;
+        }
+
+        &::-webkit-scrollbar-thumb {
+            border-radius: 5px;
+            -webkit-box-shadow: inset 0 0 2px $night-900;
+            background-color: $dufry-grey;
+        }
+    }
+}
+
+::ng-deep.location-closable-panel {
+    &.p-overlaypanel-flipped:after,
+    &.p-overlaypanel-flipped:before {
+        display: none;
+    }
+}
+
+.visible-divider {
+    border-top: 2px solid $night-900;
+}
+
+.terminals-list {
+    border: 1px solid $night-200;
+    border-radius: 3%;
+    &.at-least-four-items {
+        height: 180px;
+    }
+
+    &::-webkit-scrollbar-track {
+        -webkit-box-shadow: inset 0 0 2px $night-900;
+        border-radius: 5px;
+        background-color: $white;
+    }
+
+    &::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+        background-color: $white;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        border-radius: 5px;
+        -webkit-box-shadow: inset 0 0 2px $night-900;
+        background-color: $dufry-grey;
+    }
+}
+
+/***** New location form *****/
+
+.mat-mini-fab {
+  box-shadow: none;
+}
+
+.mat-drawer-container {
+  background-color: white;
+
+  .mat-drawer {
+      background-color: #efefef;
+  }
+}
+
+.avolta-purple {
+  color: $avolta-purple;
+}
+
+.custom-paginator {
+  ::ng-deep .ui-paginator {
+      padding: 0 0 !important;
+      min-height: 0px !important;
+      background-color: inherit;
+      border-width: 0px;
+      .ui-paginator-element {
+          color: $table-header-color;
+      }
+  }
+}
+
+.dialog-close-btn {
+  font-size: 24px !important;
+}
+
+.circle {
+  height: 25px;
+  width: 25px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.unverified {
+  background-color: $unverified;
+}
+
+.estimated {
+  background-color: $estimated;
+}
+
+.verified {
+  background-color: $verified;
+}
+
+.dataValidation {
+  display: flex;
+  margin-left: -20px;
+}
+
+.fixed-size {
+  width: 700px;
+  height: 300px;
+  overflow-y: scroll;
+}
+
+.top-spacing {
+  padding-top: 40px;
+}
+
+.sub-field-label {
+  display: inline-block;
+  min-width: 75px;
+  text-align: left;
+}
+
+.add-properties-btn {
+  color: $white;
+}

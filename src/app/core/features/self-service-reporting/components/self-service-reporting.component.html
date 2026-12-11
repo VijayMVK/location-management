@@ -1,0 +1,17 @@
+<div class="tight-container mx-3">
+  <div class="d-flex mt-2">
+    <h4 class="self-service-title mt-2" (click)="routeToReporting()"
+      (keydown)="($event.key === 'Enter' || $event.key === ' ') && routeToReporting()"
+    [ngClass]="router?.url?.includes('reporting') ? 'selected': 'unselected'">Reporting</h4>
+    &nbsp;&nbsp;&nbsp;&nbsp;
+    <h4 class="self-service-title mt-2" (click)="routeToDownloadableReports()"
+      (keydown)="($event.key === 'Enter' || $event.key === ' ') && routeToDownloadableReports()"
+      [ngClass]="router?.url?.includes('downloadable-reports') ? 'selected': 'unselected'">
+      Downloadable Reports
+      @if (selfService.isNotification) {
+        <mat-icon class="red-bell">notification_important</mat-icon>
+      }
+    </h4>
+  </div>
+  <router-outlet></router-outlet>
+</div>

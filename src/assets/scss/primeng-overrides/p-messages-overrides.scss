@@ -1,0 +1,20 @@
+p-messages > .p-messages.p-component {
+    font-size: 14px !important;
+}
+
+.custom-messages .p-message {
+    line-height: 17px;
+    background-color: $night-50;
+    color: $dufry-red;
+    border: solid $dufry-red;
+    border-width: 0 0 0 6px;
+    margin-right: 4px;
+
+    .p-message-wrapper {
+        padding: 0.5rem 1rem;
+
+        .p-message-icon {
+            color: $dufry-red;
+        }
+    }
+}

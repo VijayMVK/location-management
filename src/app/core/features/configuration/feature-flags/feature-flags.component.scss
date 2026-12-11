@@ -1,0 +1,97 @@
+:host {
+	::ng-deep .feature-flags-table {
+		.wrapper-column,
+		th {
+			line-height: 15px;
+		}
+
+		.header-wrapper {
+			width: 100%;
+		}
+
+		.description-column {
+			width: 35rem;
+			min-width: 35rem;
+			max-width: 35rem;
+		}
+
+		.description-text {
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+		}
+
+		.header-text {
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+		}
+
+		.p-datatable-thead > tr:nth-child(2) {
+			height: 47px;
+		}
+
+		.p-column-filter .p-inputtext,
+		.p-column-filter .p-dropdown,
+		.p-column-filter .p-multiselect,
+		.p-column-filter .p-datepicker .p-inputtext {
+			height: 23px;
+			min-height: 23px;
+		}
+
+		.p-column-filter .p-multiselect {
+			display: flex;
+			align-items: center;
+		}
+
+		.p-column-filter .p-multiselect-label-container,
+		.p-column-filter .p-multiselect-label,
+		.p-column-filter .p-multiselect-trigger,
+		.p-column-filter .p-dropdown-label,
+		.p-column-filter .p-dropdown-trigger {
+			height: 23px;
+			line-height: 12px;
+		}
+
+		.p-column-filter .p-checkbox {
+			display: inline-flex;
+			align-items: center;
+			height: 23px;
+		}
+
+        $icon-color: #6d6d6d;
+
+		.p-column-filter-menu-button {
+			color: $icon-color;
+            background-color: transparent;
+		}
+
+        .p-column-filter-clear-button .p-icon,
+		.p-column-filter-clear-button .pi,
+		.p-column-filter-clear-button svg,
+		.p-column-filter-menu-button .p-icon,
+		.p-column-filter-menu-button .pi,
+		.p-column-filter-menu-button svg {
+			color: $icon-color;
+			fill: currentColor;
+		}
+
+		.p-column-filter-menu-button:hover {
+			color: black;
+		}
+
+        .p-column-filter-clear-button:hover .p-icon,
+		.p-column-filter-clear-button:hover .pi,
+		.p-column-filter-clear-button:hover svg,
+		.p-column-filter-menu-button:hover .p-icon,
+		.p-column-filter-menu-button:hover .pi,
+		.p-column-filter-menu-button:hover svg {
+			color: black;
+			fill: currentColor;
+		}
+
+        .row-disabled {
+            opacity: 0.64;
+        }
+	}
+}

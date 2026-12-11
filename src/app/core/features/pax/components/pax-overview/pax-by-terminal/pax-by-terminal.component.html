@@ -1,0 +1,14 @@
+<div class="card widget-card">
+  <jhi-pax-tab-ribbon-export-rule-config
+    [configuration]="configuration"
+    [paxDataType]="paxByTerminal"
+    (gridRefreshed)="refreshGrid()"
+    (periodUpdated)="updatePeriod($event)"
+    (granularityUpdated)="updateGranularity($event)">
+  </jhi-pax-tab-ribbon-export-rule-config>
+  @if (!updateInProgress && !!period) {
+    <jhi-pax-by-terminal-grid #paxByTerminalGrid [configuration]="configuration"
+      [period]="period" [granularity]="granularity">
+    </jhi-pax-by-terminal-grid>
+  }
+</div>

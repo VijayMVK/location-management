@@ -1,0 +1,178 @@
+@for (
+	field of fields;
+	track locationManagementTrackByService.trackByField(i, field);
+	let i = $index
+) {
+	<div>
+		@if (
+			locationManagementVisibilityService.isFieldVisible(
+				field,
+				store.requestData(),
+				store.isFormInFinalStatus(),
+				addEditForm
+			)
+		) {
+			<div
+				class="row"
+				[ngClass]="{
+					'error-cell':
+						field
+						| hasLocationCellError
+							: store.formErrors()
+							: addEditForm,
+					'warning-cell': field.warning,
+					'greyed-out': isFieldDisabled(field),
+					'align-items-baseline': field.saveType === 'object'
+				}"
+			>
+				<app-field-label-column
+					[field]="field"
+					(openHistoryPopUp)="openHistoryPopUp.emit($event)"
+				></app-field-label-column>
+
+				<div
+					[ngClass]="{
+						'd-flex align-items-end pt-3':
+							field.inputType === 'radio'
+					}"
+					class="col-5 col-lg-5 col-xl-4 pe-2"
+				>
+					<div
+						class="d-flex tel-input-container"
+						[ngClass]="{ 'flex-column': !field.adjacentField }"
+						[matTooltipDisabled]="!isFieldDisabled(field)"
+						[matTooltip]="
+							field
+								| locationFieldTooltip
+									: store.requestData()
+									: addEditForm
+						"
+						matTooltipPosition="above"
+					>
+						@switch (field.inputType) {
+							@case ('dropdown') {
+								<app-dropdown-field
+									[field]="field"
+									[isFieldDisabled]="isFieldDisabled(field)"
+									(fieldChange)="fieldChange.emit($event)"
+									(fieldBlur)="fieldBlur.emit($event)"
+									(clearField)="clearField.emit($event)"
+								></app-dropdown-field>
+							}
+							@case ('wsrl3') {
+								<app-wsrl3-fields
+									[field]="field"
+									[unitOfMeasure]="unitOfMeasure"
+									[addEditForm]="addEditForm"
+									[isFieldDisabled]="isFieldDisabled"
+									(fieldChange)="onWsrl3FieldsChange($event)"
+									(fieldBlur)="
+										fieldBlur.emit({
+											field: $event.field!,
+											event: $event.event
+										})
+									"
+									(fieldPaste)="
+										fieldPaste.emit({
+											subfield: $event.subfield,
+											event: $event.event
+										})
+									"
+								></app-wsrl3-fields>
+							}
+							@case ('radio') {
+								<div class="w-100">
+									<app-radio-group-field
+										[field]="field"
+										[options]="
+											locationManagementFormDataService[
+												field.options!
+											]
+										"
+										(fieldChange)="fieldChange.emit($event)"
+									></app-radio-group-field>
+								</div>
+							}
+							@case ('date') {
+								<app-date-field
+									[field]="field"
+									[isDisabled]="
+										helperService.fieldHasValue(
+											field,
+											addEditForm
+										) && !isFieldDisabled(field)
+									"
+									[matDatepickerFilter]="
+										this[field.dateFilterMethod!]
+									"
+									(fieldChange)="fieldChange.emit($event)"
+									(clearField)="clearField.emit($event)"
+								></app-date-field>
+							}
+							@default {
+								<app-default-input-field
+									[field]="field"
+									(removeZero)="
+										removeZero($event, field, null)
+									"
+									(fieldBlur)="
+										fieldBlur.emit({
+											field,
+											event: $event
+										})
+									"
+									(fieldChange)="
+										fieldChange.emit({
+											field: field,
+											eventValue: $event
+										})
+									"
+									(fieldPaste)="
+										fieldPaste.emit({
+											field,
+											event: $event
+										})
+									"
+									(preventTypingOverMaxSize)="
+										preventTypingOverMaxSize($event, field)
+									"
+								></app-default-input-field>
+							}
+						}
+					</div>
+				</div>
+
+				<div class="col-1">
+					@if (field.inputType === 'wsrl3') {
+						<button
+							id="wsrl3_{{ field.formControlName }}"
+							style="top: -20px"
+							mat-raised-button
+							color="primary"
+							class="btn-sm"
+							type="button"
+							(click)="toggleWsrl3FieldsVisibility()"
+							[disabled]="!store.isLocationSupervisor()"
+						>
+							<fa-icon
+								[icon]="
+									locationManagementVisibilityService.wsrl3FieldsVisible
+										? 'check'
+										: 'pencil-alt'
+								"
+							></fa-icon>
+						</button>
+					}
+				</div>
+			</div>
+			@if (!isFieldDisabled(field)) {
+				<div class="col-lg-12 error-message d-flex ps-2 mt-2">
+					<app-field-error-message
+						[field]="field"
+						[addEditForm]="addEditForm"
+					></app-field-error-message>
+				</div>
+			}
+		}
+	</div>
+}

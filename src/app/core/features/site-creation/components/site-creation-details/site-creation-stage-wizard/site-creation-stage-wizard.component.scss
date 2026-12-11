@@ -1,0 +1,174 @@
+.site-creation-stage-wizard {
+	display: block;
+	width: 100%;
+	padding: 0.75rem 1rem 1rem;
+	box-sizing: border-box;
+
+	&__header {
+		margin-bottom: 0.75rem;
+	}
+
+	&__title {
+		margin: 0;
+		font-size: 1rem;
+		font-weight: 600;
+	}
+
+	&__body {
+		overflow-x: auto;
+	}
+
+	&__wizard {
+		min-width: 720px;
+	}
+
+	.av-wizard-step {
+		av-button {
+			margin-top: 0.5rem;
+		}
+	}
+
+	/* Full-width panel under the stepper (Profit / Cost Centre only). */
+	&__external-stage {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.75rem;
+		margin-top: 1rem;
+		width: 100%;
+	}
+
+	&__guidance {
+		text-align: center;
+	}
+
+	&__guidance-title {
+		font-weight: 700;
+		margin-right: 0.25rem;
+	}
+
+	&__guidance-link {
+		margin-left: 0.35rem;
+		white-space: nowrap;
+	}
+
+	&__enter-code-error {
+		width: 100%;
+		text-align: center;
+
+		/* Keep the severity icon beside the message (library body is flex:1 by default). */
+		.av-alert {
+			justify-content: center;
+			position: relative;
+		}
+
+		.av-alert--body {
+			flex: 0 1 auto;
+		}
+
+		.av-alert--close {
+			position: absolute;
+			right: 0.75rem;
+			top: 50%;
+			transform: translateY(-50%);
+			margin: 0;
+		}
+	}
+
+	/* Same horizontal action row as LM Process Review / Reject / Return. */
+	&__stage-actions {
+		display: flex;
+		flex-wrap: wrap;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+		gap: 0.5rem;
+		margin: 0;
+		padding: 0.25rem 0.25rem 0.5rem;
+		width: 100%;
+	}
+
+	&__completed {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		min-width: 16rem;
+		padding: 0.5rem 0.75rem;
+	}
+
+	&__completed-row {
+		display: flex;
+		justify-content: space-between;
+		gap: 1rem;
+	}
+
+	&__completed-label {
+		font-weight: 600;
+		color: var(--avl-color-main-night, #1a1a1a);
+	}
+
+	&__completed-value {
+		color: var(--avl-color-night-400, #888);
+		text-align: right;
+	}
+
+	/* Current stage: blue highlight (library defaults to filled dark circle). */
+	.av-wizard-step--status-active {
+		&.av-wizard-step--variant-large .av-wizard-step__indicator,
+		&.av-wizard-step--variant-small .av-wizard-step__indicator {
+			background-color: var(--avl-color-blue-50, #e3f2fd);
+			border: 0.125rem solid var(--avl-color-blue-500, #2196f3);
+		}
+
+		.av-wizard-step__icon,
+		.av-wizard-step__number {
+			color: var(--avl-color-blue-600, #1e88e5);
+		}
+
+		.av-wizard-step__label {
+			color: var(--avl-color-blue-700, #1976d2);
+			font-weight: 600;
+		}
+	}
+
+	/* Rejected / blocked / cancelled: red highlight so the current stage stands out. */
+	.av-wizard-step--status-error {
+		&.av-wizard-step--variant-large .av-wizard-step__indicator,
+		&.av-wizard-step--variant-small .av-wizard-step__indicator {
+			background-color: var(--avl-color-red-50, #ffebee);
+			border: 0.125rem solid var(--avl-color-red-500, #f44336);
+		}
+
+		.av-wizard-step__icon,
+		.av-wizard-step__number {
+			color: var(--avl-color-red-600, #e53935);
+		}
+
+		.av-wizard-step__label {
+			color: var(--avl-color-red-700, #c62828);
+			font-weight: 600;
+		}
+	}
+
+	/* Completed / skipped: green outline check (library defaults to filled dark circle). */
+	.av-wizard-step--status-completed {
+		&.av-wizard-step--variant-large .av-wizard-step__indicator,
+		&.av-wizard-step--variant-small .av-wizard-step__indicator {
+			background-color: var(--avl-color-green-50, #e8f5e9);
+			border: 0.125rem solid var(--avl-color-green-500, #4caf50);
+		}
+
+		.av-wizard-step__icon,
+		.av-wizard-step__number {
+			color: var(--avl-color-green-600, #43a047);
+		}
+
+		.av-wizard-step__connector {
+			background-color: var(--avl-color-green-500, #4caf50);
+		}
+
+		.av-wizard-step__label {
+			color: var(--avl-color-green-700, #2e7d32);
+		}
+	}
+}

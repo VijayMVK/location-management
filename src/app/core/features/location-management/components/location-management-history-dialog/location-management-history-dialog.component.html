@@ -1,0 +1,164 @@
+<div class="d-table">
+    <div mat-dialog-title class="p-3 d-flex justify-content-between">
+        <h4 class="modal-title" [innerHTML]="(selectedField.label | unitSymbol: unitOfMeasure) + ' - Track Changes'">
+         Track Changes
+        </h4>
+        <button type="button" class="btn-close" mat-dialog-close></button>
+    </div>
+
+    <div class="d-table" mat-dialog-content>
+        <p-treeTable #historyTreeTable class="history-table" [value]="rows" [columns]="tableColumns" [scrollable]="true"
+            scrollHeight="320px" [ngClass]="treeTableVerticalScrollbarClass" [reorderableColumns]="true"
+            [resizableColumns]="true">
+            <ng-template pTemplate="colgroup" let-columns>
+                <colgroup>
+                    @for (col of columns; track locationManagementTrackByService.trackByField($index, col)) {
+                        <col  [ngStyle]="{ width: col.type === 'expandable' && (selectedField.field | historyFieldExpandable) ? col.columnSize + 'px' : 'auto' }" />
+                    }
+                </colgroup>
+            </ng-template>
+            <ng-template pTemplate="header" let-columns>
+                <tr>
+                    @for (col of columns; track locationManagementTrackByService.trackByField($index, col)) {
+                        <th [ttSortableColumn]="col.sortField" [ttSortableColumnDisabled]="!col.sortable" ttResizableColumn
+                            [ttResizableColumnDisabled]="!col.resizable" ttReorderableColumn
+                            [ttReorderableColumnDisabled]="!col.reorderable" class="wrapper-column" scope="col">
+                            <div class="d-flex justify-content-between header-wrapper">
+                                <div class="header-text">{{ col.header }}</div>
+                                @switch (col.type) {
+			                              @case ('expandable') {
+                                        <div>
+                                            @if (!(selectedField.field | historyFieldExpandable)) {
+                                                <p-treeTableSortIcon [field]="col.field" class="float-end"></p-treeTableSortIcon>
+                                            }
+                                        </div>
+                                    }
+                                    @default {
+                                        <div>
+                                            @if (col.sortable) {
+                                                <p-treeTableSortIcon [field]="col.field" class="float-end"></p-treeTableSortIcon>
+                                            }
+                                        </div>
+                                    }
+                                }
+                            </div>
+                        </th>
+                    }
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-rowNode let-rowData="rowData" let-columns="columns">
+                <tr>
+                    @for (col of columns; track locationManagementTrackByService.trackByField($index, col)) {
+                        <td>
+                            @switch (col.type) {
+                                @case ('expandable') {
+                                    <div>
+                                        @if (selectedField.field | historyFieldExpandable) {
+                                            <div class="text-center">
+                                                <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
+                                            </div>
+                                        } @else {
+                                            <div>
+                                                @switch (selectedField.inputType) {
+                                                    @case ('radio') {
+                                                        <div>
+                                                            {{ rowData[col.field] | yesNo }}
+                                                        </div>
+                                                    }
+                                                    @case ('checkbox') {
+                                                        <div>
+                                                            {{ rowData[col.field] | yesNo }}
+                                                        </div>
+                                                    }
+                                                    @case ('date') {
+                                                        <div>
+                                                            {{ rowData[col.field] | date: 'dd/MM/yyyy' }}
+                                                        </div>
+                                                    }
+                                                    @case ('dialogInput') {
+                                                        <div>
+                                                            @if (isUnitAwareHistoryField()) {
+                                                                {{ rowData[col.field] | number: '1.2-2' }}
+                                                            } @else {
+                                                                {{ rowData[col.field] | unitConversion: SQM_VALUE:unitOfMeasure | number: '1.2-2' }}
+                                                            }
+                                                        </div>
+                                                    }
+                                                    @case ('number') {
+                                                        <div>
+                                                            @if (isUnitAwareHistoryField()) {
+                                                                {{ rowData[col.field] | number: '1.2-2' }}
+                                                            } @else {
+                                                                {{ rowData[col.field] | unitConversion: SQM_VALUE:unitOfMeasure | number: '1.2-2' }}
+                                                            }
+                                                        </div>
+                                                    }
+                                                    @default {
+                                                        <div [matTooltip]="rowData[col.field]" class="text-overflow">
+                                                            {{ rowData[col.field] }}
+                                                        </div>
+                                                    }
+                                                }
+                                            </div>
+                                        }
+                                    </div>
+                                }
+                                @case ('datetime') {
+                                    <div>
+                                        {{ rowData[col.field] | date: 'dd/MM/yyyy hh:mm:ss a' }}
+                                    </div>
+                                }
+                                @case ('date') {
+                                    <div>
+                                        {{ rowData[col.field] | date: 'dd/MM/yyyy' }}
+                                    </div>
+                                }
+                                @case ('user') {
+                                    <div>
+                                        {{ rowData[col.field] | titlecase }}
+                                    </div>
+                                }
+                                @case ('day') {
+                                    <div>
+                                        {{ rowData[col.field] | titlecase }}
+                                    </div>
+                                }
+                                @case ('time') {
+                                    <div>
+                                        {{ rowData[col.field] | uppercase }}
+                                    </div>
+                                }
+                                @case ('multiple-lines') {
+                                    <div>
+                                        @for (line of rowData[col.field]; track locationManagementTrackByService.trackByVariousProperties($index, line)) {
+                                            <div>
+                                                {{ col.labelToDisplay ? line[col.labelToDisplay] : line }}
+                                            </div>
+                                        }
+                                    </div>
+                                }
+                                @default {
+                                    <div>
+                                        {{ rowData[col.field] }}
+                                    </div>
+                                }
+                            }
+                        </td>
+                    }
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage" let-columns>
+                <tr>
+                    <td [attr.colspan]="columns.length" class="no-record-text fs-6">
+                        No rows found
+                    </td>
+                </tr>
+            </ng-template>
+        </p-treeTable>
+    </div>
+
+    <div mat-dialog-actions class="p-3 justify-content-end">
+        <button mat-button color="primary" mat-dialog-close><fa-icon
+                icon="check"></fa-icon>&nbsp;<span>OK</span></button>
+    </div>
+</div>

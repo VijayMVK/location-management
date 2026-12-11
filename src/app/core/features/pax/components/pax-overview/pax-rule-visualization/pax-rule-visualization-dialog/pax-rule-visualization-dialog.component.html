@@ -1,0 +1,22 @@
+<div>
+  <h1 mat-dialog-title class="mb-0 pt-0">
+    Aggregated Rule
+  </h1>
+
+  <div mat-dialog-content>
+    @if (this.rule) {
+      <span>PAX for {{configuration.companies.length >1 ? 'Country' : 'Company'}}</span>
+      <span class="red"> {{configuration.companies.length >1 ? configuration.countries[0].label : configuration.companies[0].label}}</span>
+      <span>=</span>
+      <span [innerHTML]="rule" class="green-lime"></span>
+    } @else {
+      No data for selected configuration.
+    }
+  </div>
+
+  <div mat-dialog-actions class="p-3 justify-content-end">
+    <button mat-raised-button color="primary" mat-dialog-close>
+      <fa-icon icon="check"></fa-icon>&nbsp;<span>Ok</span>
+    </button>
+  </div>
+</div>

@@ -1,0 +1,99 @@
+// Shared layout rules for the LM Site Creation wizard step components.
+// Each site-creation-wizard-* component adds this file's host class alongside its own
+// and includes it via `styleUrls`, keeping the common form/fieldset rules in one place.
+.site-creation-wizard-step {
+	display: flex;
+	flex-direction: column;
+	gap: 1.5rem;
+
+	av-fieldset {
+		display: block;
+	}
+
+	.context-hint,
+	.skip-hint {
+		margin: 0 0 1rem;
+		font-size: 0.875rem;
+		color: var(--avl-color-text-secondary, #6b6b6b);
+	}
+
+	form {
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+	}
+
+	av-checkbox {
+		margin-bottom: 0.5rem;
+	}
+
+	.classification-fields {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1.5rem;
+		align-items: start;
+
+		&__column {
+			display: flex;
+			flex-direction: column;
+			gap: 0.2rem;
+
+			&--derived {
+				border-left: 1px solid var(--avl-color-border, #d0d0d0);
+				padding-left: 1.5rem;
+			}
+		}
+	}
+
+	.classification-field {
+		display: flex;
+
+		&--inactive {
+			opacity: 0.8;
+
+			> * {
+				pointer-events: none;
+			}
+		}
+
+		.av-form-field {
+			.av-label-wrapper {
+				height: 20.4px;
+			}
+		}
+	}
+
+	.half-width-fields {
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+		max-width: 50%;
+		padding-right: 1rem;
+	}
+
+	av-form-field[avTooltip][tooltipPosition='top'],
+	div[avTooltip][tooltipPosition='top'] {
+		position: relative;
+
+		&:hover::before {
+			position: absolute;
+			top: 0;
+			right: 0;
+			left: 0;
+			border-top: 1px dashed var(--avl-color-border, #d0d0d0);
+			content: '';
+			pointer-events: none;
+		}
+	}
+
+	av-form-field[required] {
+		.av-label::after {
+			display: inline-block;
+			position: relative;
+			height: 12px;
+			color: var(--avl-color-danger, #d9534f);
+			font-size: 1rem;
+			content: '*';
+		}
+	}
+}

@@ -1,0 +1,35 @@
+<div class="site-creation-details-summary__header">
+	<h3 class="site-creation-details-summary__title">Request overview</h3>
+</div>
+
+@if (loading()) {
+	<p class="site-creation-details-summary__status" aria-busy="true">Loading request details…</p>
+} @else if (row()) {
+	<div class="site-creation-details-summary__identity">
+		<div class="site-creation-details-summary__identity-status">
+			<span class="site-creation-details-summary__label">Overall status</span>
+			<app-dashboard-progress-tag [data]="overallStatusTag()" />
+		</div>
+		<dl class="summary-rows">
+			@for (field of identityRows(); track field.label) {
+				<div class="summary-rows__item">
+					<dt>{{ field.label }}</dt>
+					<dd>{{ field.value }}</dd>
+				</div>
+			}
+		</dl>
+		@if (priorStageRows().length) {
+			<h4 class="site-creation-details-summary__section-title">Prior stage</h4>
+			<dl class="summary-rows summary-rows--prior-stage">
+				@for (field of priorStageRows(); track field.label) {
+					<div class="summary-rows__item">
+						<dt>{{ field.label }}</dt>
+						<dd>{{ field.value }}</dd>
+					</div>
+				}
+			</dl>
+		}
+	</div>
+} @else {
+	<p class="site-creation-details-summary__placeholder">Overview summary will be added.</p>
+}

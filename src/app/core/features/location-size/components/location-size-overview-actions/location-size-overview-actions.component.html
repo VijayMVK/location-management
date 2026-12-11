@@ -1,0 +1,51 @@
+<div class="d-flex justify-content-end">
+        <span matTooltip="Export/Import for Mass Update" matTooltipPosition="above" *appSizeHiddenForRoles="[USER_ROLE_TYPES.LOCATION_SIZE_GUEST]">
+            <button mat-raised-button color="primary" class="me-2 icon-button" (click)="openMassUpdateDialog()">
+                <fa-icon icon="plus" class="icon-size"> </fa-icon>
+            </button>
+        </span>
+
+        <span matTooltip="Download Excel" matTooltipPosition="above">
+            <button
+                id="downloadMenuLocationsSize"
+                mat-raised-button
+                color="primary"
+                [matMenuTriggerFor]="exportMenu"
+                class="me-2 icon-button"
+                [disabled]="!gridHasRows"
+            >
+                <fa-icon icon="download" class="icon-size"></fa-icon>
+            </button>
+            <mat-menu #exportMenu="matMenu" class="actions-menu">
+                <button
+                    id="filteredView"
+                    mat-menu-item
+                    (click)="exportExcel(true)"
+                    matTooltipPosition="above"
+                    [matTooltip]="LOCATION_SIZE_FILTERED_VIEW_TOOLTIP"
+                >
+                    <fa-icon icon="file-excel" class="primary icon-size"></fa-icon>&nbsp;&nbsp;Filtered View
+                </button>
+                <button
+                    id="detailedView"
+                    mat-menu-item
+                    (click)="exportExcel(false)"
+                    matTooltipPosition="below"
+                    [matTooltip]="LOCATION_SIZE_DETAILED_VIEW_TOOLTIP"
+                >
+                    <fa-icon icon="file-excel" class="primary icon-size"></fa-icon>&nbsp;&nbsp;Detailed View
+                </button>
+            </mat-menu>
+        </span>
+    </div>
+    <mat-form-field appearance="outline" class="month-year-picker ps-2 me-2 mt-n3 location-size-calendar">
+        <mat-label>Select Month</mat-label>
+        <input matInput readonly [matDatepicker]="periodPicker" (click)="periodPicker.open()" [(ngModel)]="selectedPeriod" />
+        <mat-datepicker-toggle matSuffix [for]="periodPicker" class="location-size-calendar"></mat-datepicker-toggle>
+        <mat-datepicker
+            panelClass="month-year-picker"
+            (monthSelected)="updateModel($event, periodPicker)"
+            #periodPicker
+            startView="multi-year"
+        ></mat-datepicker>
+    </mat-form-field>

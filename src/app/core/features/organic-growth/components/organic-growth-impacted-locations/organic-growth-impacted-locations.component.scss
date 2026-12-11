@@ -1,0 +1,105 @@
+@use 'app/core/features/organic-growth/organic-growth.scss' as *;
+
+:host {
+    display: block;
+    width: 100%;
+}
+
+:host ::ng-deep .impacted-locations-table {
+    width: 100%;
+}
+
+:host ::ng-deep .impacted-locations-table .p-datatable-wrapper {
+    border: 1px solid $dufry-iron;
+    border-radius: 4px;
+}
+
+:host ::ng-deep .impacted-locations-table table {
+    width: 100%;
+}
+
+:host ::ng-deep .impacted-locations-table th,
+:host ::ng-deep .impacted-locations-table td {
+    padding: 0.5rem 0.45rem;
+    border: 1px solid $dufry-iron;
+    font-size: 12px;
+    line-height: 1.2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+:host ::ng-deep .impacted-locations-table th:not([class]),
+:host ::ng-deep .impacted-locations-table td:not([class]) {
+    width: auto;
+    min-width: unset;
+}
+
+:host ::ng-deep .impacted-locations-table th.w-auto,
+:host ::ng-deep .impacted-locations-table td.w-auto {
+    width: auto;
+    min-width: unset;
+    max-width: unset;
+}
+
+$checkbox-cell-width: 30px;
+
+:host ::ng-deep .impacted-locations-table .include-cell {
+    width: $checkbox-cell-width;
+    min-width: $checkbox-cell-width;
+    max-width: $checkbox-cell-width;
+    text-align: center;
+    overflow: visible;
+}
+
+:host ::ng-deep .impacted-locations-table .header-row th {
+    background-color: $night-200;
+    color: $table-header-color;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    height: 2.5rem;
+}
+
+:host ::ng-deep .impacted-locations-table .include-cell.no-ellipsis {
+    text-overflow: clip;
+
+    .mat-mdc-checkbox .mdc-checkbox:hover {
+        background-color: transparent !important;
+    }
+}
+
+:host ::ng-deep .impacted-locations-table .current-row td {
+    background-color: $dufry-soft-peach;
+}
+
+:host ::ng-deep .impacted-locations-table .status-cell {
+    font-weight: 700;
+}
+
+$-status-cell-width: 72px;
+
+:host ::ng-deep .impacted-locations-table .status-col {
+    min-width: $-status-cell-width;
+    width: $-status-cell-width;
+    max-width: $-status-cell-width;
+}
+
+:host ::ng-deep .impacted-locations-table .current-status {
+    color: $dufry-medium-green;
+}
+
+:host ::ng-deep .impacted-locations-table .impacted-status {
+    color: $yellow-golden-500;
+}
+
+:host ::ng-deep .impacted-locations-table .emphasized-cell {
+    font-style: italic;
+    font-weight: 700;
+}
+
+:host ::ng-deep .impacted-locations-table .p-datatable-frozen-tbody {
+    z-index: 99;
+}
+

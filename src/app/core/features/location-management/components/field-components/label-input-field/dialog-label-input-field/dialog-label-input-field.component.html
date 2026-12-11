@@ -1,0 +1,55 @@
+<div class="d-flex align-items-baseline justify-content-between">
+	@if (isHistoryVisible) {
+		<span
+			class="d-flex align-self-center pe-3"
+			[ngClass]="field | locationHistoryClass"
+			matTooltip="Show Field History"
+			matTooltipPosition="above"
+			(keydown)="
+				($event.key === 'Enter' || $event.key === ' ') &&
+					openHistoryPopUp.emit(field)
+			"
+			(click)="openHistoryPopUp.emit(field)"
+		>
+			<mat-icon class="info-icon">history</mat-icon>
+		</span>
+	}
+	@if (isMandatory && field?.label) {
+		<span [innerHTML]="field | fieldLabelWithMandatoryStar | unitSymbol: unitOfMeasure"></span>
+	} @else if (field?.label) {
+		<span [innerHTML]="field.label | unitSymbol: unitOfMeasure"></span>
+	}
+	<span
+		class="d-flex w-50"
+		[ngClass]="{
+			'ps-5': field?.label
+		}"
+	>
+		<mat-form-field>
+			<input
+				matInput
+				id="{{ field.formControlName }}"
+				[name]="field.field!"
+				[formControl]="fc"
+				(focus)="removeZero.emit($event)"
+				(blur)="fieldBlur.emit($event)"
+				(change)="onFieldChange($event)"
+				[readonly]="field?.readonly"
+				(paste)="fieldPaste.emit($event)"
+				[placeholder]="field | placeholder"
+				(wheel)="$event.preventDefault()"
+			/>
+		</mat-form-field>
+        
+		<button
+			class="mt-4 ms-3 view-button"
+			mat-button
+			type="button"
+			color="primary"
+			[disabled]="disableTotalOperationalSpace"
+			(click)="openTotalOperationDialog.emit(field)"
+		>
+			Change
+		</button>
+	</span>
+</div>

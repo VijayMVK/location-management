@@ -1,0 +1,111 @@
+<div class="pb-2 d-flex justify-content-end">
+  <button id="clearFiltersButton" mat-button color="warn" class="grid-btn mr-2" (click)="clearFilters()">
+    <fa-icon icon="filter"></fa-icon> &nbsp;
+    <span>Clear filters</span>
+  </button>
+</div>
+<p-table #downloadableTable [value]="tableRows" [columns]="gridScrollableCols"
+  [scrollable]="true" scrollHeight="500px" [paginator]="!!tableRows.length" [rows]="rowsPerPage"
+  [totalRecords]="totalRecords" [rowTrackBy]="rowTrackById" [lazy]="true" (onLazyLoad)="lazyLoad($event)"
+  [resizableColumns]="true" [reorderableColumns]="true" filterDelay="1000" [rowsPerPageOptions]="[10,20,50]"
+  [loading]="loading$ | async">
+  <ng-template pTemplate="colgroup" let-columns>
+    <colgroup>
+    @for (col of columns; track col.header) {
+      <col
+        [ngStyle]="{'width.px': col.columnSize ? col.columnSize : 200}">
+    }
+  </colgroup>
+</ng-template>
+
+<ng-template pTemplate="header" let-columns>
+  <tr class="header-labels-row">
+    @for (col of columns; track col.header) {
+      <th class="wrapper-column"
+        [pSortableColumn]="col.sortField || col.field" [pSortableColumnDisabled]="!col.sortable" pReorderableColumn
+        [pReorderableColumnDisabled]="!col.reorderable" pResizableColumn [pResizableColumnDisabled]="!col.resizable" scope="col">
+        <div class="d-flex align-items-center header-wrapper"
+          [ngClass]="col.type === 'buttons' ? 'justify-content-center' : 'justify-content-between'">
+          <div class="header-text">{{col.header}}</div>
+          @if (col.sortable) {
+            <p-sortIcon class="float-right" [field]="col.sortField">
+            </p-sortIcon>
+          }
+        </div>
+      </th>
+    }
+  </tr>
+  </ng-template>
+
+  <ng-template pTemplate="body" let-columns="columns" let-reporting>
+    <tr class="row-height">
+      @for (col of columns; track col.header) {
+        <td
+          [ngClass]="{ 'ui-resizable-column': col.resizable }">
+        @switch (col.type) {
+          @case ('object') {
+            <span [matTooltip]="reporting[col.field][col.labelToDisplay]"
+              matTooltipPosition="above">
+              {{ reporting[col.field][col.labelToDisplay] }}
+            </span>
+          }
+          @default {
+            <span [ngClass]="{ 'text-right': col.type === 'number' }" [matTooltip]="reporting[col.field]"
+              matTooltipPosition="above">
+              {{col.shouldBeTitleCase ? (reporting[col.field] | titlecase): (reporting[col.field])}}
+            </span>
+          }
+          @case ('date') {
+            <span [matTooltip]="reporting[col.field] | date : 'medium'" matTooltipPosition="above">
+              {{reporting[col.field] | date : 'medium'}}
+            </span>
+          }
+          @case ('status') {
+            <div class="button-row">
+              <button
+                class="btn btn-sm w-75"
+                disabled
+                [ngClass]="reporting[col.field] | reportStatusClass"
+                style="opacity: 1;">
+                {{ (reporting[col.field] || 'UNKNOWN') }}
+              </button>
+            </div>
+          }
+          @case ('buttons') {
+            <div class="d-flex justify-content-around action-btn">
+              @if (reporting.status === ReportStatus.PROCESSED) {
+                <button id="downloadButton" mat-button class="download"
+                  matTooltip="Download" matTooltipPosition="above"
+                  (click)="download(reporting[col.field][col.labelToDisplay], reporting[col.field][col.filterMatchMode])">
+                  <fa-icon icon="file-excel" class="pe-1 icon-size"></fa-icon>
+                  <span>Download</span>
+                </button>
+              }
+            </div>
+          }
+        }
+      </td>
+    }
+  </tr>
+</ng-template>
+
+<ng-template pTemplate="emptymessage" let-frozen="frozen">
+  <tr>
+    @if (!totalRecords) {
+      <td [attr.colspan]="gridScrollableCols.length">
+        <span class="no-record-text">
+          No requests found.
+        </span>
+      </td>
+    }
+  </tr>
+</ng-template>
+<ng-template pTemplate="paginatorright">
+  @if (tableRows && tableRows.length) {
+    <div>
+      <b>{{firstRecord}} - {{lastRecord}}</b> out of <b>{{totalRecords}}</b>
+      records
+    </div>
+  }
+</ng-template>
+</p-table>

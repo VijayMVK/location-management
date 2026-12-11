@@ -1,0 +1,18 @@
+<div class="card widget-card">
+	<jhi-pax-tab-ribbon-export-rule-config
+		[configuration]="configuration"
+		[paxDataType]="paxByDestinationByTerminal"
+		(gridRefreshed)="refreshGrid()"
+		(periodUpdated)="updatePeriod($event)"
+		(granularityUpdated)="updateGranularity($event)"
+	></jhi-pax-tab-ribbon-export-rule-config>
+
+	@if (!updateInProgress() && period(); as selectedPeriod) {
+		<jhi-pax-by-destination-by-terminal-grid
+			#paxByDestinationByTerminalGrid
+			[configuration]="configuration"
+			[period]="selectedPeriod"
+			[granularity]="granularity()"
+		></jhi-pax-by-destination-by-terminal-grid>
+	}
+</div>

@@ -1,0 +1,113 @@
+<div
+	class="scroll-anchor"
+	[id]="'scroll-anchor-' + requestCode()"
+></div>
+
+<lm-jhi-alert></lm-jhi-alert>
+
+<div class="site-creation-details__layout">
+	<div class="site-creation-details__left">
+		<div class="site-creation-details__identification">
+			<div class="site-creation-details__heading">{{ requestCode() }}</div>
+			<div class="site-creation-details__field site-creation-details__field--emphasized">
+				<span class="site-creation-details__label">Location Name</span>
+				<span class="site-creation-details__value">{{ identificationName() }}</span>
+			</div>
+		</div>
+
+		<app-site-creation-timeline
+			[entries]="timeline()"
+			[loading]="timelineLoading()"
+			[error]="timelineError()"
+		/>
+	</div>
+
+	<div class="site-creation-details__right">
+		<!-- Wizard + decisions always render; overview API is optional (may 405). -->
+		@if (stages().length) {
+			<app-site-creation-stage-wizard
+				[stages]="stages()"
+				[statusReason]="statusReason()"
+				[canEnterCode]="canEnterCode()"
+				[enterCodeInFlight]="enterCodeInFlight()"
+				[enterCodeError]="enterCodeError()"
+				[externalStage]="externalStage()"
+				[activeExternalStageKey]="activeManualCodeStage()"
+				[externalCodeLabel]="activeManualCodeConfig()?.codeLabel ?? null"
+				[downloadPackageAriaLabel]="activeManualCodeConfig()?.packageAriaLabel ?? null"
+				[showExternalStage]="showExternalStage()"
+				[showDownloadPackage]="showDownloadPackage()"
+				[canDownloadPackage]="canDownloadPackage()"
+				[downloadInFlight]="downloadInFlight()"
+				(enterCode)="onEnterCode($event)"
+				(downloadPackage)="onDownloadPackage($event)"
+				(enterCodeErrorDismissed)="clearEnterCodeError()"
+			/>
+		}
+
+		@if (showDecisionActions()) {
+			<fieldset class="site-creation-details__decision-actions">
+				<legend class="site-creation-details__decision-actions-legend">Request decisions</legend>
+				@if (canReviewAndApprove()) {
+					<av-button
+						typeSeverity="primary"
+						label="Review and Approve"
+						[disabled]="decisionInFlight()"
+						[attr.aria-label]="'Review and Approve ' + requestCode()"
+						(keydown.enter)="onReviewAndApprove()"
+						(click)="onReviewAndApprove()"
+					></av-button>
+				}
+				@if (canReject()) {
+					<av-button
+						typeSeverity="secondary"
+						label="Reject"
+						[negative]="true"
+						[disabled]="decisionInFlight()"
+						[attr.aria-label]="'Reject ' + requestCode()"
+						(keydown.enter)="onReject()"
+						(click)="onReject()"
+					></av-button>
+				}
+				@if (canReturn()) {
+					<av-button
+						typeSeverity="secondary"
+						label="Return"
+						[negative]="true"
+						[disabled]="decisionInFlight()"
+						[attr.aria-label]="'Return ' + requestCode()"
+						(keydown.enter)="onReturn()"
+						(click)="onReturn()"
+					></av-button>
+				}
+			</fieldset>
+		}
+
+		@if (reviewApproveOpen()) {
+			<app-site-creation-review-approve-form
+				[initialValues]="reviewApproveInitialValues()"
+				[submitInFlight]="decisionInFlight()"
+				(approved)="onReviewApproveSubmit($event)"
+				(cancelled)="onReviewApproveCancel()"
+			/>
+		}
+
+		<div class="site-creation-details__summary-host">
+			@if (overviewLoading()) {
+				<p class="site-creation-details__loading" aria-busy="true">Loading request details…</p>
+			} @else if (overviewError() && !summaryRequest()) {
+				<p class="site-creation-details__error" role="alert">
+					Request overview could not be loaded.
+				</p>
+			} @else if (summaryRequest()) {
+				<app-site-creation-summary
+					title="Summary"
+					[allowActions]="false"
+					[siteCreationRequest]="summaryRequest()!"
+					[leadingSections]="summaryLeadingSections()"
+					[omitEnrichmentFieldLabels]="summaryOmitEnrichmentLabels()"
+				/>
+			}
+		</div>
+	</div>
+</div>

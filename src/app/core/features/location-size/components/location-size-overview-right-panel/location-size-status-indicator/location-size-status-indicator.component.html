@@ -1,0 +1,4 @@
+<div [ngClass]="{'location-management-progress': isDialog,'w-25': isInfo,'w-100': !isInfo}" class="progress-bar mx-3">
+    <mat-progress-bar mode="determinate" [value]="100" [ngClass]="_dataAccuracyStatusClass"></mat-progress-bar>
+    <span>{{_dataAccuracyStatus}}</span>
+</div>

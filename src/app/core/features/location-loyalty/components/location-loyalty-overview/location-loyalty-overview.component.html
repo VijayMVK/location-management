@@ -1,0 +1,25 @@
+<div class="tight-container mx-3">
+  <div class="d-flex justify-content-between pe-2 mt-3">
+    <div class="d-flex">
+      <h4 class="red-border me-3">
+        {{LOCATION_LOYALTY}}
+      </h4>
+    </div>
+  </div>
+  <div class="row">
+    <div [ngClass]="rightPanelSelection?.id ? 'col-7' : 'col-12'">
+      <div class="card widget-card">
+        <app-loyalty-overview-table>
+        </app-loyalty-overview-table>
+      </div>
+    </div>
+    @if (rightPanelSelection?.id) {
+      <div class="col-5 ps-2">
+        <div class="card widget-card">
+          <app-location-loyalty-panel [rightPanelSelection]="rightPanelSelection">
+          </app-location-loyalty-panel>
+        </div>
+      </div>
+    }
+  </div>
+</div>

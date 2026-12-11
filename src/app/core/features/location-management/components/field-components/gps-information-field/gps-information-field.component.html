@@ -1,0 +1,62 @@
+@for (
+	subfield of field.subFields;
+	track locationManagementTrackByService.trackByField(i, subfield);
+	let i = $index
+) {
+	<div
+		[ngClass]="{
+			'error-cell':
+				subfield
+				| hasLocationCellError: store.formErrors() : addEditForm,
+			'warning-cell': subfield.warning,
+			'greyed-out-cell-subfield': isFieldDisabled(subfield)
+		}"
+		[matTooltip]="
+			subfield | locationFieldTooltip: store.requestData() : addEditForm
+		"
+		matTooltipPosition="above"
+	>
+		@switch (subfield.inputType) {
+			@case ('number') {
+				<app-label-input-field
+					[field]="subfield"
+					[unitOfMeasure]="unitOfMeasure"
+					[isHistoryVisible]="store.isHistoryVisible()"
+					[isMandatory]="store.isMandatoryStarDisplayed(subfield)"
+					(removeZero)="
+						removeZero.emit({
+							event: $event,
+							subfield: subfield
+						})
+					"
+					(fieldBlur)="
+						fieldBlur.emit({
+							field: subfield,
+							event: $event
+						})
+					"
+					(fieldChange)="
+						fieldChange.emit({
+							subfield,
+							event: $event
+						})
+					"
+					(fieldPaste)="
+						fieldPaste.emit({
+							subfield,
+							event: $event
+						})
+					"
+					(openHistoryPopUp)="openHistoryPopUp.emit($event)"
+				></app-label-input-field>
+			}
+		}
+	</div>
+
+	<div class="error-message">
+		<app-field-error-message
+			[field]="subfield"
+			[addEditForm]="addEditForm"
+		></app-field-error-message>
+	</div>
+}

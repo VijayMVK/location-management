@@ -1,0 +1,84 @@
+<div mat-dialog-title class="pt-0 pb-0 mb-0 d-flex justify-content-between align-items-center">
+    <h5 class="modal-title mb-0">
+        Add {{propertyType}} Properties
+    </h5>
+
+    <button mat-icon-button aria-label="close dialog" mat-dialog-close>
+        <mat-icon class="dialog-close-btn">close</mat-icon>
+    </button>
+</div>
+<div mat-dialog-content class="pt-0 py-0">
+    <form [formGroup]="propertiesForm" class="d-flex align-items-end justify-content-between pb-4">
+        <mat-form-field class="w-40">
+            <mat-select [ngClass]="{'greyed-out': !hasAvailableProperties}" placeholder="Select Area" formControlName="selectedProperty" (selectionChange)="updateFormControlsState()">
+                @for(option of properties | propertiesDisplay: tableData; track option) {
+                <mat-option [value]="option">{{option.name}}</mat-option>
+                }
+            </mat-select>
+            @if(!!propertiesForm.controls['selectedProperty'].value) {
+            <button matSuffix mat-icon-button aria-label="Clear" (click)="resetSelectedProperty();">
+                <mat-icon class="close-icon">close</mat-icon>
+            </button>
+            }
+        </mat-form-field>
+        <mat-form-field class="w-25 mx-5">
+            <input [ngClass]="{'greyed-out pt-3': !hasAvailableProperties}" type="text" placeholder="Input" matInput jhiDigitsOnly formControlName="area">
+        </mat-form-field>
+        <button mat-button class="me-0" color="primary" [disabled]="!propertiesForm.valid"
+            (click)="addPropertyToTable()">
+            <fa-icon icon="plus"></fa-icon>&nbsp;<span>Add</span>
+        </button>
+    </form>
+
+    <p-table [value]="tableData" [paginator]="true" [rows]="5">
+        <ng-template pTemplate="header">
+            <tr>
+                <th scope="col" class="del-column"></th>
+                <th scope="col" class="area-column">Area</th>
+                <th scope="col" class="value-column">Value (<span
+                        [innerHTML]="'m<sup>2</sup>' | unitSymbol: unitOfMeasure"></span>)
+                </th>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-row>
+            <tr>
+                <td class="text-center del-column">
+                    @if(!row.id){
+                    <mat-icon class="big-icon cursor-pointer" matTooltip="Discard Property"
+                        matTooltipPosition="above" (click)="deletePropertyFromTable(row)"
+                        (keypress)="deletePropertyFromTable(row)">delete_forever</mat-icon>
+                    }
+                </td>
+                <td class="area-column">{{ row?.property?.name }}</td>
+                <td class="value-column" [pEditableColumn]="row?.propertyValue" pEditableColumnField="propertyValue"
+                    [pEditableColumnDisabled]="row.id">
+                    <p-cellEditor [ngClass]="{'cursor-pointer': !row.id}">
+                        <ng-template pTemplate="input">
+                            <input matInput type="text" [(ngModel)]="row.propertyValue" [min]="0" jhiDigitsOnly />
+                        </ng-template>
+                        <ng-template pTemplate="output">
+                            {{ row?.propertyValue | number: '1.2-2'}}
+                        </ng-template>
+                    </p-cellEditor>
+                </td>
+            </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+            <tr>
+                <td colspan="3">
+                    <span class="no-record-text">
+                        No rows found.
+                    </span>
+                </td>
+            </tr>
+        </ng-template>
+    </p-table>
+</div>
+<div mat-dialog-actions class="justify-content-between">
+    <button mat-button color="warn" mat-dialog-close>
+        <fa-icon icon="ban"></fa-icon>&nbsp;<span>Close</span>
+    </button>
+    <button mat-button color="primary" [disabled]="!tableData?.length" (click)="insertProperties()">
+        <fa-icon icon="file-import"></fa-icon>&nbsp;<span>Insert</span>
+    </button>
+</div>

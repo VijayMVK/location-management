@@ -1,0 +1,217 @@
+<div class="site-creation-grid__host">
+	<av-grid
+        #gridRef
+		[dataKey]="'requestCode'"
+		[columns]="columns"
+		[data]="data"
+		[filterOptions]="filterOptions"
+		[tree]="true"
+		[(expandedKeys)]="expandedKeys"
+		[heading]="'Request list'"
+		[headerToolbarActions]="true"
+		[showRowFilters]="true"
+        [scrollHeight]="gridHeight()"
+		[lazy]="true"
+		[pagination]="true"
+		[totalRecords]="totalRecords"
+		[(pageIndex)]="pageIndex"
+		(lazyLoad)="onLazyLoad($event)"
+        virtualScroll="false"
+        [virtualScrolling]="false"
+		[loading]="loading()"
+		noDataMessage="No site creation requests are available."
+		ariaLabel="Site creation request list"
+	>
+		<ng-template
+			avGridHeaderToolbarDefaultRightTpl
+			let-headerToolbarActions="headerToolbarActions"
+		>
+			<div class="site-creation-grid__list-filters">
+				@if (headerToolbarActions) {
+					<av-grid-header-toolbar-actions />
+				}
+				<app-site-creation-operational-tabs
+					[selected]="selectedTabId()"
+					[filters]="listFilters()"
+					(selectedTabChange)="selectedTabChange.emit($event)"
+				/>
+			</div>
+		</ng-template>
+        <ng-template avGridHeaderRowTpl
+             let-visibleColumns="visibleColumns"
+             let-shouldAutoFillEmptySpace="shouldAutoFillEmptySpace"
+             let-emptySpaceWidth="emptySpaceWidth"
+             let-shouldShowCheckbox="shouldShowCheckbox"
+             let-shouldShowIndentationSpace="shouldShowIndentationSpace"
+             let-shouldShowExpandButton="shouldShowExpandButton"
+             let-getColumnOptions="getColumnOptions"
+             let-handleColumnOption="handleColumnOption"
+             let-isRowGroupColumn="isRowGroupColumn"
+             let-filterIsApplied="filterIsApplied">
+            <div avGridHeaderRow>
+                @for (column of visibleColumns; track column.field; let columnIndex = $index) {
+
+                <div avGridHeaderCell
+                    #headerCell
+                    [index]="columnIndex"
+                    [width]="column.width"
+                    [field]="column.field"
+                    [horizontalAlign]="column.horizontalAlign"
+                    [isFirstInGroup]="column.isFirstInGroup">
+                    @if (shouldShowIndentationSpace(columnIndex)) {
+                    <av-grid-row-indentation></av-grid-row-indentation>
+                    }
+                    @if (shouldShowCheckbox(columnIndex)) {
+                    <av-grid-select-row></av-grid-select-row>
+                    }
+                    @if (shouldShowExpandButton(columnIndex)) {
+                    <av-grid-expand-row [isHeader]="true"></av-grid-expand-row>
+                    }
+
+                    @switch (column.fieldType) {
+                        @case ('progress') {
+                            <app-progress-cell [steps]="steps()" />
+                        }
+                        @default {
+                            <span [attr.title]="column.name">{{ column.name }}</span>
+                        }
+                    }
+
+                    @if (filterIsApplied(column.field)) {
+                    <av-badge-host severity="info"></av-badge-host>
+                    }
+                    @if (column.sortable) {
+                    <av-grid-sort-icon
+                        [field]="column.field"
+                        (keydown.enter)="headerCell.sortBy()"
+                        (click)="headerCell.sortBy()">
+                    </av-grid-sort-icon>
+                    }
+                    @if (!isRowGroupColumn(column.field)) {
+                    <av-grid-column-options
+                        [field]="column.field"
+                        [items]="getColumnOptions()"
+                        [hideable]="column.hideable"
+                        (columnOptionSelected)="handleColumnOption($event)">
+                    </av-grid-column-options>
+                    }
+                </div>
+                }
+                @if (shouldAutoFillEmptySpace) {
+                    <div avGridEmptyColumn [width]="emptySpaceWidth"></div>
+                }
+            </div>
+            </ng-template>
+        <ng-template avGridBodyRowTpl
+            let-shouldAutoFillEmptySpace="shouldAutoFillEmptySpace"
+            let-visibleColumns="visibleColumns"
+            let-visibleRows="visibleRows"
+            let-shouldShowIndentationSpace="shouldShowIndentationSpace"
+            let-shouldShowExpandButton="shouldShowExpandButton"
+            let-toggleExpandByItem="toggleExpandByItem"
+            let-dataKey="dataKey"
+            let-numberFormat="numberFormat"
+            let-dateFormat="dateFormat"
+            let-trueLabel="trueLabel"
+            let-falseLabel="falseLabel"
+            let-isValueDefined="isValueDefined"
+            let-emptySpaceWidth="emptySpaceWidth">
+
+            @for (rowWrapper of visibleRows; track rowWrapper.key; let rowIndex = $index) {
+                @let rowData = rowWrapper.data;
+                @let itemKey = rowData[dataKey];
+
+                <div avGridBodyRow
+                    [id]="'grid-row-' + itemKey"
+                    [index]="rowIndex"
+                    [rowKey]="itemKey"
+                    [depth]="rowWrapper.depth"
+                    class="h-auto"
+                    >
+
+                    @if (rowWrapper.depth == 0) {
+                        @for (column of visibleColumns; track column.field; let columnIndex = $index) {
+                            @let value = rowData[column.field];
+
+                            <div avGridBodyCell
+                                [rowKey]="itemKey"
+                                [index]="columnIndex"
+                                [field]="column.field"
+
+                                [width]="column.width"
+                                [prefix]="column.prefix"
+                                [valueIsDefined]="cellValueIsDefined(column, rowData, value)"
+                                [suffix]="column.suffix"
+                                [horizontalAlign]="column.horizontalAlign"
+                                [isFirstInGroup]="column.isFirstInGroup"
+                                [tooltip]="!!column.tooltip">
+                            @if (shouldShowIndentationSpace(columnIndex)) {
+                                <av-grid-row-indentation [depth]="rowWrapper.depth"></av-grid-row-indentation>
+                            }
+                            @if (shouldShowExpandButton(columnIndex, rowWrapper.hasChildren)) {
+                                <av-grid-expand-row
+                                    (keydown.enter)="rowToggled(rowData, toggleExpandByItem)"
+                                    (click)="rowToggled(rowData, toggleExpandByItem)"
+                                    [expanded]="rowWrapper.expanded">
+                                </av-grid-expand-row>
+                            }
+                            @switch (column.fieldType) {
+                                @case ('string') {
+                                    @if (column.field === 'requestCode') {
+                                        <span style="padding-right: 15px;" [attr.title]="value">{{ value }}</span>
+                                        @if (canEdit(rowData)) {
+                                        <av-button
+                                            typeSeverity="tertiary"
+                                            leftIcon="edit"
+                                            [attr.aria-label]="'Edit site request ' + rowData.requestCode"
+                                            (keydown.enter)="editSiteRequest.emit(rowData.requestCode)"
+                                            (click)="editSiteRequest.emit(rowData.requestCode)"
+                                        ></av-button>
+                                        }
+                                    } @else if (column.field === 'overallStatus') {
+                                        <app-dashboard-progress-tag [data]="rowData.overallStatusTag" />
+                                    } @else {
+                                        <span [attr.title]="value">{{ value }}</span>
+                                    }
+                                }
+                                @case ('boolean') {
+                                    @if (value === true) {
+                                        {{ column.trueLabel ?? trueLabel }}
+                                    } @else if (value === false) {
+                                        {{ column.falseLabel ?? falseLabel }}
+                                    }
+                                }
+                                @case ('number') {
+                                    {{ value | number: column.numberFormat ?? numberFormat }}
+                                }
+                                @case ('date') {
+                                    {{ value | avDateFormat: column.dateFormat ?? dateFormat }}
+                                }
+                                @case ('progress') {
+                                    <app-progress-cell [steps]="value" />
+                                }
+                                @default {
+                                    {{ value }}
+                                }
+                            }
+                            </div>
+                        }
+                    } @else {
+                        <app-site-creation-details
+                            [requestCode]="rowData.parentRequestCode"
+                            [availableActions]="rowData.availableActions"
+                            [overallStatus]="rowData.overallStatus"
+                            [locationName]="rowData.globalName"
+                            [processStages]="rowData.processStages"
+                            (rowRefreshed)="onDrillInRowRefreshed($event)"
+                            (overviewLoaded)="onOverviewLoaded($event)"
+                            (decisionCompleted)="decisionCompleted.emit()"
+                        />
+                    }
+                    
+                </div>
+            }
+        </ng-template>
+    </av-grid>
+
+</div>

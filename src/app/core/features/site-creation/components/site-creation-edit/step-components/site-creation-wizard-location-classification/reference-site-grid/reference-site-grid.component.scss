@@ -1,0 +1,29 @@
+.reference-site-grid {
+	display: block;
+	min-width: 0;
+
+	&__row {
+		cursor: pointer;
+	}
+
+	&__selected-row {
+		height: 24px;
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+
+		> span {
+			max-width: calc(100% - 24px - 1rem);
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+		}
+	}
+
+	&__selected-indicator {
+		margin-inline-start: 1rem;
+		vertical-align: middle;
+		height: 24px;
+	}
+}

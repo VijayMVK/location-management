@@ -1,0 +1,22 @@
+@import 'src/app/location-management.scss';
+
+.limited-text {
+    max-width: 0px;
+}
+.upload-history-card {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    border-radius: 12px !important;
+}
+
+.upload-history-title {
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: $night-900;
+}
+
+.upload-history-content {
+    width: 550px;
+    min-height: 225px;
+}

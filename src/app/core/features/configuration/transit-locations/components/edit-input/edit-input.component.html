@@ -1,0 +1,20 @@
+<div class="edit-input d-flex align-items-baseline">
+  <mat-form-field class="pe-4">
+    <div class="d-flex align-items-baseline">
+      @if (!!iataCode) {
+        <span matTextPrefix class="fw-700">{{ iataCode }}&nbsp;-&nbsp;</span>
+      }
+      <input name="input" matInput type="text" [(ngModel)]="currentValue" (keyup)="checkChanges()" />
+    </div>
+  </mat-form-field>
+  <span
+    class="col-3"
+    [matTooltip]="NO_CHANGES_TO_BE_SAVED_TOOLTIP"
+    matTooltipPosition="above"
+    [matTooltipDisabled]="valueChanged"
+    >
+    <button class="small-button" mat-raised-button color="primary" (click)="onSave()" [disabled]="!valueChanged || !currentValue">
+      <fa-icon icon="save"></fa-icon>
+    </button>
+  </span>
+</div>

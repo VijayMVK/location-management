@@ -1,0 +1,51 @@
+<div
+	[title]="title"
+	[ngClass]="containerClass"
+>
+	@if (items?.length) {
+		<ul
+			class="context-summary__list"
+			aria-label="Context summary"
+		>
+			@for (item of items; track item.label + item.value) {
+				<li class="context-summary__item">
+					<span class="context-summary__label">
+						{{ item.label }}
+					</span>
+					<div
+						class="context-summary__value-row"
+						avTooltip
+						tooltipType="black_night"
+						[tooltipText]="item.info"
+						tooltipPosition="top"
+					>
+						@if (item.info) {
+							<svg
+								class="context-summary__info-icon"
+								viewBox="0 0 16 16"
+								[attr.aria-label]="item.info"
+							>
+								<text
+									x="8"
+									y="12"
+									text-anchor="middle"
+									fill="currentColor"
+								>i</text>
+							</svg>
+						} @else {
+							<span
+								class="context-summary__info-icon"
+								aria-hidden="true"
+							>
+								i
+							</span>
+						}
+						<span class="context-summary__value">
+							{{ item.value }}
+						</span>
+					</div>
+				</li>
+			}
+		</ul>
+	}
+</div>

@@ -1,0 +1,30 @@
+<div class="d-flex align-items-baseline">
+	@if (isMandatory && field?.label) {
+		<span
+			[innerHTML]="field | fieldLabelWithMandatoryStar"
+		></span>
+	} @else if (field?.label) {
+		<span [innerHTML]="field.label"></span>
+	}
+	<span
+		class="d-flex w-100"
+		[ngClass]="{
+			'ps-5': field?.label
+		}"
+	>
+		<mat-form-field>
+			<input
+				matInput
+				id="{{ field.formControlName }}"
+				[type]="field.inputType!"
+				[name]="field.field!"
+				[formControl]="fc"
+				(blur)="fieldBlur.emit($event)"
+				(change)="onFieldChange($event)"
+				(paste)="fieldPaste.emit($event)"
+				[placeholder]="field | placeholder"
+				(wheel)="$event.preventDefault()"
+			/>
+		</mat-form-field>
+	</span>
+</div>

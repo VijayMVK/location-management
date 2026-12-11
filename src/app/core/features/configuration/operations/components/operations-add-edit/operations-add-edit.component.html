@@ -1,0 +1,208 @@
+<div class="tight-container m-3">
+  <div class="d-flex justify-content-between">
+    <h4 class="red-border">
+      {{ operationDescription }}
+    </h4>
+    <div class="d-flex">
+      <button mat-raised-button color="warn" class="action-button" (click)="navigateBack()">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp; Back
+      </button>
+      <div class="ms-1" [matTooltip]="FIELDS_CORRECTLY_FILLED_IN" matTooltipPosition="above"
+        [matTooltipDisabled]="addEditForm.valid">
+        <button (click)="save()" [disabled]="addEditForm.pristine || !addEditForm.valid" class="action-button me-0"
+          color="primary" mat-raised-button>
+          <fa-icon icon="save"></fa-icon>&nbsp; Save
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12">
+    <lm-jhi-alert></lm-jhi-alert>
+  </div>
+
+  @if (operationDescription) {
+    <div class="card widget-card">
+      <form>
+        @for (field of fields; track locationManagementTrackByService.trackByVariousProperties($index, field);) {
+          <div class="row" [ngClass]="{
+                'greyed-out': field.field | isFieldDisabledOperations:addEditForm:requestData,
+                'error-cell': field | hasCellError: formErrors : addEditForm
+              }">
+            <div class="d-flex col-4 align-items-end pb-1">
+              <div class="d-flex pe-2" [matTooltip]="field.tooltip" matTooltipPosition="above">
+                <mat-icon class="info-icon">info</mat-icon>
+              </div>
+              <span class="font-size-14">
+                {{ field.label }}
+                @if (field.mandatory) {
+                  <span class="red">*</span>
+                }
+              </span>
+            </div>
+
+            <div class="col-5 align-self-center" [ngClass]="{ 'd-flex align-items-end pt-3': field.inputType === 'radio' }">
+              @switch (field.inputType) {
+			          @case ('text') {
+                  @if (!operationId) {
+                    <mat-form-field class="w-100">
+                      <input id="{{ field.formControlName }}" matInput type="text" [name]="field.formControlName"
+                        placeholder="Type..." (keyup)="onFieldChange(field, $event)" [formControl]="field.formControl"
+                        (blur)="onFieldBlur(field, $event, field.formControl.value)" />
+                    </mat-form-field>
+                  } @else {
+                    <div class="d-flex align-items-end">
+                      <span class="w-25">
+                        {{ requestData[field.simpleLabel] }}
+                      </span>
+                      <mat-form-field class="w-75">
+                        <input id="text_{{ field.formControlName }}" matInput type="text" [name]="field.formControlName"
+                          placeholder="Type..." (keyup)="onFieldChange(field, $event)" [formControl]="field.formControl"
+                          (blur)="onFieldBlur(field, $event, field.formControl.value)" />
+                      </mat-form-field>
+                    </div>
+                  }
+                }
+                @case ('multiselect') {
+                  <div class="w-100">
+                    <ng-select id="multiselect_{{ field.formControlName }}" #ngSelect class="ng-select" multiple="true"
+                      [placeholder]="(field.field | isFieldDisabledOperations:addEditForm:requestData) ? '' : 'Select...'"
+                      [items]="this[field.options]" [virtualScroll]="true" [closeOnSelect]="false"
+                      [compareWith]="configurationFormService.compareObjects" appendTo="body" [clearOnBackspace]="false"
+                      [clearSearchOnAdd]="true" [formControl]="field.formControl" (change)="onFieldChange(field, $event)"
+                      (focus)="onAutocompleteSearch(field, '')" (search)="onAutocompleteSearch(field, $event)">
+                      <ng-template ng-header-tmp>
+                        <mat-checkbox (change)="onFieldSelectAll(field, $event)" [checked]="allOptionsSelected(field)">
+                          {{ allOptionsSelected(field) ? 'Deselect' : 'Select' }} All
+                        </mat-checkbox>
+                      </ng-template>
+                      <ng-template ng-option-tmp let-item="item">
+                        <mat-checkbox [checked]="isOptionSelected(field, item)">
+                          {{ item.label }}
+                        </mat-checkbox>
+                      </ng-template>
+                      <ng-template ng-multi-label-tmp let-items="items">
+                        <div class="ng-value">
+                          <span class="ng-value-label">
+                            {{
+                            items.length > 1
+                            ? items.length + ' items selected'
+                            : items[0].label
+                            }}
+                          </span>
+                        </div>
+                      </ng-template>
+                    </ng-select>
+                  </div>
+                }
+                @case ('autocomplete') {
+                  <mat-form-field class="w-100 font-size-14">
+                    <input id="autocomplete_{{ field.formControlName }}" matInput jhiLMPreventUnwantedKeys placeholder="Type to Search"
+                      [matAutocomplete]="generalAutocomplete" [formControl]="field.formControl"
+                      (focus)="onAutocompleteSearch(field, $event)" (keyup)="onAutocompleteSearch(field, $event)"
+                      (blur)="onFieldBlur(field, $event, field.formControl.value)" />
+                    <mat-autocomplete #generalAutocomplete="matAutocomplete"
+                      (optionSelected)="onFieldChange(field, $event.option)"
+                      [displayWith]="configurationFormService.searchDisplayFn" class="overflow-auto">
+                      @for (option of this[field.options]; track locationManagementTrackByService.trackByVariousProperties($index, option);) {
+                        <mat-option [value]="option">
+                          {{
+                          field.labelToDisplay
+                          ? option[field.labelToDisplay]
+                          : option
+                          }}
+                        </mat-option>
+                      }
+                    </mat-autocomplete>
+
+                    @if (field?.formControl?.value && !(field.field | isFieldDisabledOperations:addEditForm:requestData)) {
+                      <button matSuffix mat-icon-button aria-label="Clear"
+                        (click)="clearField(field, $event); $event.preventDefault(); $event.stopPropagation()">
+                        <mat-icon class="close-icon">close</mat-icon>
+                      </button>
+                    }
+                  </mat-form-field>
+                }
+                @case ('multiple-lines') {
+                  <mat-form-field class="w-100">
+                    <input id="multipleLines_{{ field.formControlName }}" matInput jhiLMPreventUnwantedKeys placeholder="Type to Search"
+                      [matAutocomplete]="generalAutocomplete" [(ngModel)]="this[field.multipleInputName]" name="multipleInput"
+                      [disabled]="(field.field | isFieldDisabledOperations:addEditForm:requestData)"
+                      (focus)="onAutocompleteSearch(field, $event)" (keyup)="onAutocompleteSearch(field, $event)"
+                      (blur)="onFieldBlur(field, $event, this[field.multipleInputName])" />
+                    <mat-autocomplete #generalAutocomplete="matAutocomplete"
+                      (optionSelected)="onFieldChange(field, $event.option)"
+                      [displayWith]="configurationFormService.searchDisplayFn" class="overflow-auto">
+                      @for (option of this[field.options]; track locationManagementTrackByService.trackByVariousProperties($index, option);) {
+                        <mat-option [value]="option">
+                          {{
+                          field.labelToDisplay
+                          ? option[field.labelToDisplay]
+                          : option
+                          }}
+                        </mat-option>
+                      }
+                    </mat-autocomplete>
+
+                    @if (!!this[field.multipleInputName]) {
+                      <button matSuffix mat-icon-button aria-label="Clear"
+                        (click)="this[field.multipleInputName] = null; $event.preventDefault(); $event.stopPropagation()">
+                        <mat-icon class="close-icon">close</mat-icon>
+                      </button>
+                    }
+                  </mat-form-field>
+                }
+                @case ('radio') {
+                  <div class="w-100">
+                    <mat-radio-group id="radio_{{ field.formControlName }}" [formControl]="field.formControl"
+                      (change)="onFieldChange(field, $event)" class="d-flex operations-included-in-pax-radio">
+                      @for (option of this[field.options]; track locationManagementTrackByService.trackByVariousProperties($index, option);) {
+                        <mat-radio-button [value]="option.value" class="me-3 location-management-radio-button">
+                          {{ option[field.labelToDisplay] }}
+                        </mat-radio-button>
+                      }
+                    </mat-radio-group>
+                  </div>
+                }
+              }
+            </div>
+
+            @if (field.inputType === 'multiple-lines') {
+              <div class="col-3 align-self-end ps-3" [matTooltip]="getAddButtonTooltip(field)"
+                matTooltipPosition="above" [matTooltipDisabled]="!(!this[field.multipleInputName] || !operationId)">
+                <button id="multipleLinesBtn_{{ field.formControlName }}" mat-raised-button color="primary" class="btn-sm" type="button"
+                  (click)="addInput(field)" [disabled]="!this[field.multipleInputName] || !operationId">
+                  <fa-icon icon="plus"></fa-icon>
+                </button>
+              </div>
+            }
+
+            @if (!(field.field | isFieldDisabledOperations:addEditForm:requestData) && (field | getFieldError: formErrors : !!operationId : addEditForm)) {
+              <div class="col-4 error-message">
+                  <p class="red my-auto">
+                    {{ field | getFieldError: formErrors : !!operationId : addEditForm }}
+                  </p>
+              </div>
+            }
+          </div>
+
+          @if (field.inputType === 'multiple-lines') {
+            <div class="row align-items-end">
+              <div class="col-4"></div>
+              <div class="col-5 align-self-center">
+                @for (control of field.formControl?.controls; track locationManagementTrackByService.trackByVariousProperties(k, control); let k = $index) {
+                  <span class="row align-items-end">
+                    <mat-form-field class="w-100 font-size-12 px-0">
+                      <input id="{{ field.formControlName }}-{{ k }}" matInput type="text"
+                        [value]="(control?.value)[field.inputLabel]" disabled />
+                    </mat-form-field>
+                  </span>
+                }
+              </div>
+            </div>
+          }
+        }
+      </form>
+    </div>
+  }
+</div>

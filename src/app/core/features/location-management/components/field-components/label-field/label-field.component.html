@@ -1,0 +1,41 @@
+<div class="d-flex justify-content-between">
+	<span class="d-flex align-items-end">
+		<span class="d-flex align-self-center pe-3">
+			<mat-icon
+				[matTooltip]="CHANGED_FROM_SIZE_MODULE"
+				matTooltipPosition="above"
+				class="yellow-color info-icon"
+			>
+				help
+			</mat-icon>
+		</span>
+		@if (isMandatory) {
+			<ng-container [ngTemplateOutlet]="mandatoryStar"></ng-container>
+		} @else {
+			<ng-container [ngTemplateOutlet]="notMandatoryStar"></ng-container>
+		}
+		<ng-template #mandatoryStar>
+			<span
+				[innerHTML]="field | fieldLabelWithMandatoryStar"
+			></span>
+		</ng-template>
+		<ng-template #notMandatoryStar>
+			<span [innerHTML]="field.label! | unitSymbol: unitOfMeasure"></span>
+		</ng-template>
+	</span>
+	<p class="d-flex align-items-end mb-0 red fw-700">
+		{{ fc?.value | number: '1.2-2' }}
+		<span class="ms-2">
+			<button
+				class="text-nowrap view-button"
+				mat-button
+				color="primary"
+				(click)="openLocationSizeDataDialog.emit()"
+				[disabled]="isOpenLocationSizeDisabled"
+				type="button"
+			>
+				View Size Breakdown
+			</button>
+		</span>
+	</p>
+</div>

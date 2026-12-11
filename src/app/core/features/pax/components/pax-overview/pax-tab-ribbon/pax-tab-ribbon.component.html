@@ -1,0 +1,22 @@
+<div class="row me-0 align-items-center">
+  <jhi-pax-tab-ribbon-base
+    class="row px-0"
+    [configuration]="configuration"
+    [paxDataType]="paxDataType"
+    (periodUpdated)="updatePeriod($event)"
+    (granularityUpdated)="updateGranularity($event)"
+    (gridRefreshed)="emitRefreshGrid()"
+    >
+    <div ribbon-right-content>
+      @if (configuration && paxDataType && canViewRuleConfig()) {
+        <jhi-rule-visualization
+          [paxDataType]="paxDataType"
+          [configuration]="configuration"
+          [period]="period"
+          [granularity]="granularity"
+          >
+        </jhi-rule-visualization>
+      }
+    </div>
+  </jhi-pax-tab-ribbon-base>
+</div>

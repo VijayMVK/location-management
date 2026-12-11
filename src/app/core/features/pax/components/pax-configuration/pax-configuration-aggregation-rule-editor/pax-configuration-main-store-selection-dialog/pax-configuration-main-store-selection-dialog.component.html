@@ -1,0 +1,134 @@
+<div>
+  <h1 mat-dialog-title class="mb-0">
+    Select main store for terminal: <b>{{ rule?.terminal?.name }}</b>
+  </h1>
+
+  <div mat-dialog-content class="pb-0">
+    <div class="row pb-3 pt-1">
+      <div class="input-group col-12">
+        <input class="form-control" #searchInput type="text" [(ngModel)]="currentSearch" placeholder="Search..." />
+
+        <button
+          mat-button
+          color="primary"
+          class="input-group-append icon-button"
+          (click)="emitCurrentSearch()"
+          matTooltipPosition="above"
+          matTooltip="Search"
+          >
+          <fa-icon icon="search" class="icon-size"></fa-icon>
+        </button>
+
+        <span matTooltipPosition="above" matTooltip="Delete Current Search">
+          <button mat-button color="primary" class="ms-1 icon-button" [disabled]="!currentSearch" (click)="clearSearch()">
+            <fa-icon icon="trash-alt" class="icon-size"></fa-icon>
+          </button>
+        </span>
+      </div>
+    </div>
+
+    <p-table
+      #mainStoreTable
+      class="main-store-table"
+      [columns]="tableColumns"
+      [value]="tableRows"
+      [scrollable]="true"
+      scrollHeight="260px"
+      [resizableColumns]="true"
+      [reorderableColumns]="true"
+      [paginator]="!!tableRows.length"
+      [rows]="rowsPerPage"
+      [totalRecords]="totalRecords"
+      paginatorDropdownAppendTo="body"
+      [class.has-orizontal-scrollbar]="(mainStoreTable | paxScrollbar:true)"
+      [class.has-vertical-scrollbar]="(mainStoreTable | paxScrollbar:false)"
+      [rowTrackBy]="rowTrackById"
+      [lazy]="true"
+      (onLazyLoad)="lazyLoad($event)"
+      [rowsPerPageOptions]="[10, 20, 50]"
+      [loading]="loading$ | async"
+      >
+
+      <ng-template pTemplate="header" let-columns>
+        <tr class="header-labels-row">
+          @for (col of columns; track col) {
+            <th
+              scope="colgroup"
+              class="wrapper-column"
+              [pSortableColumn]="col.sortableKey || col.field"
+              [pSortableColumnDisabled]="!col.sortable"
+              pReorderableColumn
+              [pReorderableColumnDisabled]="!col.reorderable"
+              pResizableColumn
+              [pResizableColumnDisabled]="!col.resizable"
+              [ngStyle]="{ 'width.px': col.columnSize ? col.columnSize : 200 }"
+              >
+              <div class="d-flex justify-content-between align-items-center header-wrapper">
+                <div class="header-text" [innerHTML]="col.header"></div>
+                @if (col.sortable) {
+                  <p-sortIcon class="float-end" [field]="col.sortableKey || col.field"> </p-sortIcon>
+                }
+              </div>
+            </th>
+          }
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-columns="columns" let-store>
+        <tr class="row-height">
+          @for (col of columns; track col) {
+            <td
+              [ngClass]="{ 'p-resizable-column': col.resizable, 'text-center': col.type === 'radio' }"
+              [ngStyle]="{ 'width.px': col.columnSize ? col.columnSize : 200 }"
+              >
+              @switch (col.type) {
+                @case ('radio') {
+                  <div class="d-flex justify-content-center align-items-center">
+                    <mat-radio-button
+                      class="no-label-radio-button d-flex justify-content-center"
+                      [checked]="mainStore?.id === store?.id"
+                      (change)="setMainStore(store)">
+                    </mat-radio-button>
+                  </div>
+                }
+                @default {
+                  <span [matTooltip]="store[col.field]" matTooltipPosition="above">
+                    {{ store[col.field] }}
+                  </span>
+                }
+              }
+            </td>
+          }
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="emptymessage" let-frozen="frozen">
+        <tr>
+          @if (!totalRecords) {
+            <td [attr.colspan]="tableColumns.length">
+              <span class="no-record-text">
+                No requests found.
+              </span>
+            </td>
+          }
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="paginatorright">
+        @if (tableRows && tableRows.length) {
+          <div>
+            <b>{{ firstRecord }} - {{ lastRecord }}</b> out of <b>{{ totalRecords }}</b>
+            records
+          </div>
+        }
+      </ng-template>
+    </p-table>
+  </div>
+  <div mat-dialog-actions class="px-3 pb-0 pt-4 justify-content-between">
+    <button mat-raised-button color="warn" mat-dialog-close><fa-icon icon="ban"></fa-icon>&nbsp;<span>Cancel</span></button>
+    <div matTooltip="No changes to be saved" matTooltipPosition="above" [matTooltipDisabled]="mainStoreChanged">
+      <button mat-raised-button color="primary" class="me-0" [mat-dialog-close]="mainStore" [disabled]="!mainStoreChanged">
+        <fa-icon icon="save"></fa-icon>&nbsp;<span>Save</span>
+      </button>
+    </div>
+  </div>
+</div>

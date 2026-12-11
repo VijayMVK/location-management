@@ -1,0 +1,236 @@
+<div class="card widget-card">
+  <p-toast #toast position='bottom-center' styleClass="location-management-toast"/>
+  <lm-jhi-alert></lm-jhi-alert>
+  <p-overlayPanel #overlayPanelUserFilters appendTo="body" styleClass="location-closable-panel">
+    <jhi-user-filters [userFilters]="userFilters" (userFiltersSaved)="saveUserFilters($event)">
+    </jhi-user-filters>
+  </p-overlayPanel>
+  <p-overlayPanel #overlayPanel appendTo="body">
+    <jhi-organic-growth-table-overlay-panel>
+    </jhi-organic-growth-table-overlay-panel>
+  </p-overlayPanel>
+
+  <div class="pb-2 d-flex justify-content-between pb-2">
+    <div class="d-flex align-items-center">
+      <mat-icon class="yellow-color me-1 cursor-help info-icon" (click)="overlayPanel.toggle($event)" (keypress)="overlayPanel.toggle($event)">help</mat-icon>
+
+      Show Location Discrepancies: {{ showDiscrepanciesControl?.value | yesNo | uppercase }}
+      &nbsp;
+      <mat-slide-toggle [formControl]="showDiscrepanciesControl"></mat-slide-toggle>
+    </div>
+    <span>
+      <button mat-button color="primary" class="grid-btn clear-filters-btn"
+        (click)="overlayPanelUserFilters.toggle($event)">
+        <mat-icon>desktop_windows</mat-icon>
+        Show/Hide Columns
+      </button>
+      <button id="clearFiltersButton" mat-button color="warn" class="grid-btn clear-filters-btn"
+        (click)="clearFilters()">
+        <fa-icon icon="filter"></fa-icon> &nbsp;
+        <span>Clear filters</span>
+      </button>
+    </span>
+  </div>
+  <p-table id="organicGrowthTable" #organicGrowthTable class="locations-table" [value]="tableRows" [columns]="allCols"
+    [scrollable]="isScrollable" scrollHeight="500px" [paginator]="!!tableRows.length" [rows]="rowsPerPage"
+    [totalRecords]="totalRecords" [rowTrackBy]="rowTrackById" [lazy]="true" (onLazyLoad)="lazyLoad($event)" (onFilter)="selectionService.clearSelections()"
+    [reorderableColumns]="true" filterDelay="1000" [rowsPerPageOptions]="[10, 20, 50]" [loading]="loading$ | async">
+
+    <ng-template pTemplate="header" let-columns>
+      <tr class="header-labels-row">
+        @for (col of columns; track locationManagementTrackByService.trackByField($index, col)) {
+          <th [id]="col.field"
+            class="wrapper-column" pFrozenColumn [frozen]="col.frozen"
+            [pSortableColumn]="col.sortField" [pSortableColumnDisabled]="!col.sortable" pReorderableColumn
+            [pReorderableColumnDisabled]="!col.reorderable"
+            [style]="{ 'min-width': col.columnSize ? col.columnSize + 'px' : '40px' }">
+            @switch (col.field) {
+              @case ('checkbox') {
+                <div class="text-center">
+                  <mat-checkbox [(ngModel)]="selectionService.allSelectedOnPage" (change)="selectionService.selectAllOnPage($event, tableRows);" [disabled]="!tableRows || tableRows?.length === 0">
+                  </mat-checkbox>
+                </div>
+              }
+              @default {
+                <div class="d-flex justify-content-between align-items-center header-wrapper">
+                  <div class="header-text">{{col.header}}</div>
+                  @if (col.sortable) {
+                    <p-sortIcon class="float-right" [field]="col.sortableKey || col.field">
+                    </p-sortIcon>
+                  }
+                </div>
+              }
+            }
+          </th>
+        }
+      </tr>
+      <tr class="header-filter-row">
+        @for (col of columns; track locationManagementTrackByService.trackByField($index, col)) {
+          <th [id]="col.field"
+            class="header-height" pFrozenColumn [frozen]="col.frozen" style="min-width: 40px">
+            @switch (col.filterType) {
+              @case (FILTER_TYPE.CLEAR_CHECKBOX) {
+                <div class="text-center">
+                  <app-clear-selection></app-clear-selection>
+                </div>
+              }
+              @case ('multiselect') {
+                <div class="aligned-filter">
+                  <p-multiSelect #multiselectFilters [options]="this[col.filterOptions]"
+                    placeholder="Select..." appendTo="body" [style]="{'width': '100%'}" dataKey="id"
+                    [(ngModel)]="filters[col.filterField]" filterPlaceholder="Type To Search"
+                    class="location-management-multiselect"
+                    panelStyleClass="location-module-multiselect"
+                    (onChange)="organicGrowthTable.filter($event.value, col.filterField, 'equals'); isSearchFilter = true"
+                    maxSelectedLabels="0"
+                    optionLabel="name">
+                    <ng-template let-item pTemplate="item">
+                      <span>{{col.showUnderscore ? item.name : (item.name | removeUnderscorePipe)}}</span>
+                    </ng-template>
+                  </p-multiSelect>
+                </div>
+              }
+              @case ('text') {
+                <div>
+                  <input pInputText class="filter-input" type="text" placeholder="Type to Search..."
+                    (input)="organicGrowthTable.filter($event.target.value, col.filterField, 'contains'); isSearchFilter = true;"
+                    [(ngModel)]="filters[col.filterField]">
+                  </div>
+                }
+                @case ('dateRange') {
+                  <div>
+                    <p-calendar appendTo="body" selectionMode="range" readonlyInput="true"
+                      monthNavigator="true" showButtonBar="true" placeholder="Select Range..." [showOtherMonths]="false"
+                      [(ngModel)]="filters[col.filterField]" todayButtonStyleClass="primary-calendar-button"
+                      clearButtonStyleClass="secondary-calendar-button" dateFormat="dd/mm/yy"
+                      (onSelect)="organicGrowthTable.filter($event, col.filterField, 'contains'); isSearchFilter = true"
+                      (onClearClick)="organicGrowthTable.filter($event, col.filterField, 'contains'); isSearchFilter = true">
+                    </p-calendar>
+                  </div>
+                }
+              }
+            </th>
+          }
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-columns="columns" let-organicGrowth>
+        <tr class="row-height">
+          @for (col of columns; track locationManagementTrackByService.trackByField($index, col)) {
+            <td
+              alignFrozen="left" pFrozenColumn [frozen]="col.frozen"
+              [style]="{ 'max-width': col.columnSize ? col.columnSize - 20 + 'px' : '40px' }" class="limited-text">
+            @switch (col.type) {
+              @case ('checkbox') {
+                <div class="text-center">
+                  <mat-checkbox [checked]="selectionService.selectedIds | rowSelected: organicGrowth?.id" (change)="selectionService.selectItem($event, organicGrowth?.id, tableRows);">
+                  </mat-checkbox>
+                </div>
+              }
+              @case ('boolean') {
+                <div class="text-center button-row">
+                  <button mat-button class="always-visible-column p-0 btn btn-sm" matTooltip="Change Inclusion Status"
+                    matTooltipPosition="right" [ngClass]="organicGrowth[col.field] ? 'active-btn' : 'inactive-btn'"
+                    (click)="changeStatus(organicGrowth)" [disabled]="!isOgContributor">
+                    {{ organicGrowth[col.field] | yesNo | uppercase }}
+                  </button>
+                </div>
+              }
+              @case ('review') {
+                <div class="d-flex justify-content-around">
+                  <button class="icon-btn" (click)="openReviewDialog(organicGrowth)">
+                    <mat-icon class="review-icon" matTooltip="Review Scope Status"
+                    matTooltipPosition="above">trending_up</mat-icon>
+                  </button>
+                </div>
+              }
+              @case ('buttons') {
+                <div>
+                  <div class="d-flex justify-content-around"
+                    [ngClass]="{'px-2': allCols.length <= minNumberOfScrollableColumns}">
+                    <button class="icon-btn" (click)="openRightPanel(organicGrowth.id, RIGHT_PANEL_OPENING_MODS.VIEW)">
+                      <fa-icon icon="eye" matTooltip="View Organic Growth" matTooltipPosition="above">
+                      </fa-icon>
+                    </button>
+                    @if (isOgContributor) {
+                      <mat-divider [vertical]="true"></mat-divider>
+                    }
+                    @if (isOgContributor) {
+                      <button class="icon-btn"
+                        [ngClass]="{'greyed-out pt-0': !(organicGrowth | OGEditable)}"
+                        (click)="openRightPanel(organicGrowth.id, RIGHT_PANEL_OPENING_MODS.EDIT)"
+                        [disabled]="!(organicGrowth | OGEditable)">
+                        <fa-icon icon="edit"
+                          [matTooltip]="(organicGrowth | organicGrowthTooltip)"
+                          matTooltipPosition="above">
+                        </fa-icon>
+                      </button>
+                    }
+                  </div>
+                </div>
+              }
+              @case ('scope') {
+                <div class="scope">
+                  <span [matTooltip]="organicGrowth[col.field] | scope" matTooltipPosition="above">
+                  {{organicGrowth[col.field] | scope}}</span>
+                  @if (organicGrowth.ogDiscrepancies | warning) {
+                    <fa-icon class="red float-end"
+                      icon="exclamation-triangle" [pTooltip]="organicGrowth.ogDiscrepancies | warning" tooltipPosition="right"
+                      tooltipStyleClass="og-tooltip">
+                    </fa-icon>
+                  }
+                </div>
+              }
+              @case ('date') {
+                <span [matTooltip]="organicGrowth[col.field] | date: 'dd/MM/yyyy'"
+                  matTooltipPosition="above">
+                  {{organicGrowth[col.field] | date: 'dd/MM/yyyy'}}
+                </span>
+              }
+              @case ('object') {
+                <div [matTooltip]="organicGrowth[col.field][col.labelToDisplay]"
+                  matTooltipPosition="above">
+                  {{ organicGrowth[col.field][col.labelToDisplay] }}
+                </div>
+              }
+              @default {
+                <div [ngClass]="{ 'text-right': col.type === 'number' }">
+                  @if (col?.field === 'globalName') {
+                    <span [matTooltip]="organicGrowth[col.field]" matTooltipPosition="above">
+                      {{organicGrowth[col.field]}}
+                    </span>
+                  } @else {
+                    <span matTooltipPosition="above"
+                      [matTooltip]="col.showUnderscore ? organicGrowth[col.field] : (organicGrowth[col.field] | removeUnderscorePipe)">
+                      {{col.showUnderscore ? organicGrowth[col.field] : (organicGrowth[col.field] | removeUnderscorePipe)}}
+                    </span>
+                  }
+                </div>
+              }
+            }
+          </td>
+        }
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="emptymessage" let-frozen="frozen">
+      <tr>
+        @if (!totalRecords) {
+          <td [attr.colspan]="allCols.length">
+            <span class="no-record-text">
+              No requests found.
+            </span>
+          </td>
+        }
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="paginatorright">
+      @if (tableRows && tableRows.length) {
+        <div>
+          <b>{{firstRecord}} - {{lastRecord}}</b> out of <b>{{totalRecords}}</b>
+          records
+        </div>
+      }
+    </ng-template>
+  </p-table>
+</div>

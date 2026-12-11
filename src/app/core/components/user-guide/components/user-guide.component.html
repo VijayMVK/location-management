@@ -1,0 +1,19 @@
+<p-toast #toast position='bottom-center' styleClass="location-management-toast"/>
+<div (click)="downloadUserGuide()" (keypress)="downloadUserGuide()" class="footer-button-container" [ngbPopover]="tooltipContent"
+    placement="top-left" triggers="mouseenter:mouseleave" [openDelay]="100" [closeDelay]="100">
+    <div class="footer-button-overlay"></div>
+    @if(loading) {
+        <div class="white-spinner">
+            <mat-spinner class="me-2" [diameter]="27"></mat-spinner>
+        </div>
+    } @else {
+        <i class="material-icons footer-button-icon">cloud_download</i>
+    }
+    <span class="footer-button-text">Download User Guide</span>
+</div>
+<ng-template #tooltipContent>
+    <p class="fw-700">Download Full User Guide</p>
+    <p>We're here to help!</p>
+    <p>Use the Download Full User Guide button to learn more about working inside Avolta Location Management Portal.</p>
+</ng-template>
+

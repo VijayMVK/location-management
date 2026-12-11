@@ -1,0 +1,10 @@
+<div class="d-flex" [ngClass]="isView ? 'w-100 justify-content-center' : 'justify-content-around'">
+  <button mat-raised-button color="warn" (click)="close()"><fa-icon icon="ban" class="mx-2"></fa-icon>Close</button>
+  @if (!isView) {
+    <div>
+      <button (click)="save()" [disabled]="loyaltyForm.pristine || !loyaltyForm.valid" color="primary" mat-raised-button>
+        <fa-icon icon="save" class="mx-2"></fa-icon>Save
+      </button>
+    </div>
+  }
+</div>

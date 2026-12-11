@@ -1,0 +1,58 @@
+import { IGridColumn } from 'app/shared/models/grid-column.model';
+import { FILTER_TYPE } from 'app/shared/enums/filter-type.enum';
+
+export const LOCATION_BRAND_ALL_COLUMNS: IGridColumn[] = [
+    {
+        header: '',
+        field: 'checkbox',
+        columnSize: 45,
+        type: 'checkbox',
+        filterType: FILTER_TYPE.CLEAR_CHECKBOX,
+        resizable: true,
+        frozen: true,
+    },
+    {
+        header: '',
+        field: 'buttons',
+        type: 'buttons',
+        columnSize: 40,
+        resizable: true,
+        frozen: true,
+    },
+    {
+        header: 'Location Brand',
+        field: 'locationBrand',
+        sortable: true,
+        sortField: 'locationBrand',
+        filterField: 'locationBrand',
+        filterType: 'text',
+        type: 'string',
+        columnSize: 300,
+        reorderable: true,
+        resizable: true,
+    },
+    {
+        header: 'Display Brand',
+        field: 'displayBrand',
+        sortable: true,
+        sortField: 'displayBrand',
+        filterField: 'displayBrand',
+        filterType: 'text',
+        type: 'string',
+        columnSize: 300,
+        reorderable: true,
+        resizable: true,
+    },
+    {
+        header: 'Brand Region',
+        field: 'brandRegion',
+        sortable: true,
+        sortField: 'brandRegion',
+        filterField: 'brandRegion',
+        filterType: 'text',
+        type: 'string',
+        columnSize: 220,
+        reorderable: true,
+        resizable: true,
+    },
+];

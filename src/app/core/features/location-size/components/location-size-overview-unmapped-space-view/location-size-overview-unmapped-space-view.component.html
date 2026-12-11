@@ -1,0 +1,29 @@
+<div class="d-flex pb-1 pt-2 ms-4 fw-700 purple-underline">
+  <mat-icon [matTooltip]="UNMAPPED_SPACE_FORMULA_TOOLTIP" matTooltipPosition="above" class="yellow-color me-1 info-icon"
+    >help</mat-icon
+    >
+    <span>
+      Unmapped Space: &nbsp;
+      {{ locationSqmData?.unmappedSpaceDisplayed ?? locationSqmData?.unmappedSpace ?? 0 | number: '1.2-2' }}
+      <span [innerHTML]="'m<sup>2</sup>' | unitSymbol: unitOfMeasure"></span>
+    </span>
+  </div>
+  <div class="row">
+    @for (
+      unmappedSpaceField of unmappedSpaceFields; track locationManagementTrackByService.trackByField($index,
+      unmappedSpaceField)) {
+      <div
+        class="col-sm-12 col-md-12 col-lg-12 d-flex font-size-14"
+        >
+        <div class="col-sm-6 col-md-6 col-lg-6 text-end fw-500" [ngStyle]="{ color: unmappedSpaceField?.rgbValue }"
+          [ngClass]="isFbPanel ? 'col-xl-2' : 'col-xl-9'">
+          {{ unmappedSpaceField?.fieldLabel }}:
+        </div>
+        &nbsp;&nbsp;
+        <div class="col-sm-6 col-md-6 col-lg-6 col-xl-3 fw-700">
+          {{ locationSqmData?.[unmappedSpaceField?.displayedField] ?? locationSqmData?.[unmappedSpaceField?.field] ?? 0 | number: '1.2-2' }}
+          <span [innerHTML]="'m<sup>2</sup>' | unitSymbol: unitOfMeasure"></span>
+        </div>
+      </div>
+    }
+  </div>

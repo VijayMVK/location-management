@@ -1,0 +1,121 @@
+<app-company-table-select-field
+	[confirmedCompany]="confirmedCompany()"
+	(confirmedCompanyChange)="onConfirmedCompanyChange($event)"
+></app-company-table-select-field>
+
+@if (this.confirmedCompany(); as company) {
+	<av-fieldset title="Section 2 - Company context">
+		<dl class="derived-fields">
+			<div class="derived-fields__item">
+				<dt>Region</dt>
+				<dd>
+					{{ company.region.code }}
+					<span>({{ company.region.name }})</span>
+				</dd>
+			</div>
+			<div class="derived-fields__item">
+				<dt>Subregion</dt>
+				<dd>
+					{{ company.subregion.code }}
+					<span>({{ company.subregion.name }})</span>
+				</dd>
+			</div>
+			<div class="derived-fields__item">
+				<dt>Business Unit</dt>
+				<dd>
+					{{ company.businessUnit.code }}
+					<span>({{ company.businessUnit.name }})</span>
+				</dd>
+			</div>
+		</dl>
+
+		<form
+			class="selection-fields"
+			[formGroup]="selectionForm"
+		>
+			<dl class="derived-fields__item mb-0">
+				<dt>Group</dt>
+				<dd>{{ company.group }}</dd>
+			</dl>
+			<dl class="derived-fields__item mb-0">
+				<dt>Company CFIN Code</dt>
+				<dd>{{ company.cfinCode }}</dd>
+			</dl>
+
+			<av-form-field
+				label="Country"
+				avTooltip
+				tooltipType="black_night"
+				[tooltipText]="locationCountryTooltip"
+				[tooltipScrollable]="true"
+				tooltipPosition="top"
+				required
+			>
+				<av-single-select
+					formControlName="country"
+					[items]="locationCountryOptions()"
+					[search]="true"
+					placeholder="Select a Country"
+				></av-single-select>
+				<av-error>Country is required.</av-error>
+			</av-form-field>
+
+			<av-form-field
+				label="Operation"
+				avTooltip
+				tooltipType="black_night"
+				[tooltipText]="operationTooltip"
+				tooltipPosition="top"
+				required
+			>
+				<av-single-select
+					formControlName="operation"
+					[items]="operationOptions()"
+					[search]="true"
+					placeholder="Select an Operation"
+				></av-single-select>
+				<av-error>Operation is required.</av-error>
+			</av-form-field>
+
+			<av-form-field
+				label="Branch"
+				avTooltip
+				tooltipType="black_night"
+				[tooltipText]="branchTooltip"
+				[tooltipScrollable]="true"
+				tooltipPosition="top"
+				[attr.required]="isDufryCompany() ? '' : null"
+			>
+				<av-single-select
+					formControlName="branch"
+					[items]="branchOptions()"
+					[search]="true"
+					placeholder="Select a Branch"
+				></av-single-select>
+				@if (isDufryCompany()) {
+					<av-error>Branch is required.</av-error>
+				}
+			</av-form-field>
+
+			<av-form-field
+				label="Back-Office"
+				avTooltip
+				tooltipType="black_night"
+				[tooltipText]="backOfficeTooltip"
+				[tooltipScrollable]="true"
+				tooltipPosition="top"
+				[attr.required]="isDufryCompany() ? '' : null"
+			>
+				<av-single-select
+					formControlName="backOffice"
+					[items]="backOfficeOptions()"
+					[search]="true"
+					placeholder="Select a Back-Office"
+				></av-single-select>
+				@if (isDufryCompany()) {
+					<av-error>Back-Office is required.</av-error>
+				}
+			</av-form-field>
+		</form>
+	</av-fieldset>
+}

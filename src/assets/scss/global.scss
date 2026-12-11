@@ -1,0 +1,1499 @@
+@import 'bootstrap-variables';
+@import 'dufry-variables';
+@import 'bootstrap/scss/bootstrap';
+@import './material-overrides.scss';
+@import './material-overrides/mat-badge-overrides.scss';
+@import './primeng-overrides.scss';
+@import './primeng-overrides/p-inputswitch-overrides.scss';
+@import './primeng-overrides/p-overlayPanel-overrides.scss';
+@import './primeng-overrides/p-progressbar-overrides.scss';
+@import './primeng-overrides/p-tooltip-overrides.scss';
+@import './primeng-overrides/p-messages-overrides.scss';
+@import './primeng-overrides/p-table-spinner-overrides.scss';
+@import './avolta/wizard.scss';
+@import './avolta/tag.scss';
+@import './avolta/tooltip.scss';
+
+@font-face {
+  font-family: "Avolta-Display-SemiBold";
+  font-display: swap;
+  src: url("../fonts/Avolta_Display/AvoltaDisplay-SemiBold.ttf")
+    format("truetype");
+}
+
+@font-face {
+  font-family: "Avolta-Saans-Regular";
+  font-display: swap;
+  src: url("../fonts/Avolta_Saans/Saans-Regular.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Avolta Saans";
+  font-display: swap;
+  src: url("../fonts/Avolta_Saans/Saans-Regular.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Avolta-Saans-Medium";
+  font-display: swap;
+  src: url("../fonts/Avolta_Saans/Saans-Medium.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Avolta-Saans-Light";
+  font-display: swap;
+  src: url("../fonts/Avolta_Saans/Saans-Light.ttf") format("truetype");
+  font-weight: 300;
+}
+
+@font-face {
+  font-family: 'Avolta Saans';
+  font-display: swap;
+  font-style: normal;
+  font-weight: 300; /* Light */
+  src: url('../fonts/avolta-saans/Saans-Light.woff2') format('woff2'), /* Super Modern Browsers */ url('../fonts/avolta-saans/Saans-Light.woff') format('woff'); /* Modern Browsers */
+}
+ 
+@font-face {
+  font-family: 'Avolta Saans';
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400; /* Regular */
+  src: url('../fonts/avolta-saans/Saans-Regular.woff2') format('woff2'), /* Super Modern Browsers */ url('../fonts/avolta-saans/Saans-Regular.woff') format('woff'); /* Modern Browsers */
+}
+ 
+@font-face {
+  font-family: 'Avolta Saans';
+  font-display: swap;
+  font-style: normal;
+  font-weight: 500; /* Medium */
+  src: url('../fonts/avolta-saans/Saans-Medium.woff2') format('woff2'), /* Super Modern Browsers */ url('../fonts/avolta-saans/Saans-Medium.woff') format('woff'); /* Modern Browsers */
+}
+ 
+@font-face {
+  font-family: 'Avolta Saans';
+  font-display: swap;
+  font-style: normal;
+  font-weight: 600; /* SemiBold */
+  src: url('../fonts/avolta-saans/Saans-SemiBold.woff2') format('woff2'), /* Super Modern Browsers */ url('../fonts/avolta-saans/Saans-SemiBold.woff') format('woff'); /* Modern Browsers */
+}
+
+
+/* ==============================================================
+Bootstrap tweaks
+===============================================================*/
+html,
+body {
+  height: 100%;
+  background-color: $white;
+  color: $dufry-dark;
+}
+
+html {
+  &::-webkit-scrollbar-track {
+    border-radius: 5px;
+    background-color: $table-header-color;
+  }
+
+  &::-webkit-scrollbar {
+    width: 8px;
+    background-color: $table-header-color;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    border-radius: 1px;
+    -webkit-box-shadow: inset 0 0 1px $dufry-rgba-080;
+    background-color: $yellow-golden-400;
+  }
+
+  /* Scrollbar arrow buttons */
+  &::-webkit-scrollbar-button:single-button {
+    background-color: $table-header-color;
+    display: block;
+    border-style: solid;
+    height: 10px;
+    width: 8px;
+  }
+
+  /* Up */
+  &::-webkit-scrollbar-button:single-button:vertical:decrement {
+    border-width: 0 4px 4px 4px;
+    border-color: transparent transparent $yellow-golden-400 transparent;
+  }
+
+  /* Down */
+  &::-webkit-scrollbar-button:single-button:vertical:increment {
+    border-width: 4px 4px 0 4px;
+    border-color: $yellow-golden-400 transparent transparent transparent;
+  }
+}
+
+body {
+  width: 100vw;
+  overflow-x: hidden;
+  font-family: $regular-font;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 400;
+}
+
+h1,
+h2,
+h3,
+h5,
+h6 {
+  font-family: $regular-font;
+}
+
+h4 {
+  font-family: $h4-font;
+}
+
+a {
+  color: $dufry-water-blue;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+a:hover {
+  font-weight: bold;
+  text-decoration: underline;
+  /* make sure browsers use the pointer cursor for anchors, even with no href */
+  cursor: pointer;
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.btn-primary {
+  background-color: $dufry-dark-theme;
+  border-color: $dufry-dark-theme;
+  color: $white;
+
+  &:hover,
+  &:focus,
+  &:active,
+  &:not(:disabled):not(.disabled):active,
+  &:not(:disabled):not(.disabled).active {
+    background-color: $dufry-zeus;
+    border-color: $dufry-zeus;
+    color: $white;
+  }
+
+  &.disabled,
+  &:disabled {
+    background-color: $dufry-lemon-grass;
+    border-color: $dufry-lemon-grass;
+    color: $white;
+  }
+}
+
+.btn-info,
+.btn-secondary {
+  color: $white;
+  background-color: $dufry-grey;
+  border-color: $dufry-grey;
+
+  &:hover,
+  &:focus,
+  &:active,
+  &:not(:disabled):not(.disabled):active,
+  &:not(:disabled):not(.disabled).active {
+    background-color: $dufry-strom-dust;
+    border-color: $dufry-strom-dust;
+    color: $white;
+  }
+}
+
+.btn-success {
+  color: $white;
+  background-color: $dufry-medium-green;
+  border-color: $dufry-medium-green;
+
+  &:hover,
+  &:focus,
+  &:active,
+  &:not(:disabled):not(.disabled):active,
+  &:not(:disabled):not(.disabled).active {
+    color: $white;
+    background-color: $dufry-deep-sea;
+    border-color: $dufry-deep-sea;
+  }
+
+  &.disabled,
+  &:disabled {
+    color: $white;
+  }
+}
+
+.btn-warning {
+  color: $white;
+  background-color: $yellow;
+  border-color: $yellow;
+
+  &:hover,
+  &:focus,
+  &:active,
+  &:not(:disabled):not(.disabled):active,
+  &:not(:disabled):not(.disabled).active {
+    color: $white;
+    background-color: $dufry-rgb-c00;
+    border-color: $dufry-rgb-c00;
+  }
+}
+
+th {
+  font-size: 12px;
+  text-align: left;
+}
+
+.form-control[readonly] {
+  background-color: $white;
+  font-size: 14px;
+}
+
+.form-control {
+  background-color: $white;
+}
+
+.form-control:focus {
+  border-color: $dufry-red;
+  box-shadow: 0 0 0 0.2rem $dufry-red;
+  background-color: $white;
+}
+
+@media (min-width: 992px) {
+  .modal-lg,
+  .modal-xl {
+    max-width: 700px;
+  }
+}
+
+.tight-container [class*="col-"] {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.tight-container .row {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+/* container adjusted */
+.tight-container .container {
+  width: 100%;
+  max-width: none;
+  padding: 0;
+}
+
+/* ==========================================================================
+Browser Upgrade Prompt
+========================================================================== */
+.browserupgrade {
+  margin: 0.2em 0;
+  background: $dufry-pastel-grey;
+  color: $black;
+  padding: 0.2em 0;
+}
+
+/* ==========================================================================
+Generic styles
+========================================================================== */
+
+/* other generic styles */
+
+.jh-card {
+  margin-top: 20px;
+  border: none;
+  background-color: transparent;
+
+  &.home-card {
+    margin-top: 0px;
+  }
+}
+
+.tight-container {
+  margin: 0.5%;
+}
+
+.widget-card {
+  background-color: $white;
+  border: none !important;
+  padding: 15px !important;
+  border-radius: 2px !important;
+  -webkit-box-shadow:
+    0 3px 1px -2px $dufry-rgba-033,
+    0 2px 2px 0 $dufry-rgba-024,
+    0 1px 5px 0 $dufry-rgba-01f;
+  -moz-box-shadow:
+    0 3px 1px -2px $dufry-rgba-033,
+    0 2px 2px 0 $dufry-rgba-024,
+    0 1px 5px 0 $dufry-rgba-01f;
+  box-shadow:
+    0 3px 1px -2px $dufry-rgba-033,
+    0 2px 2px 0 $dufry-rgba-024,
+    0 1px 5px 0 $dufry-rgba-01f;
+  width: 100% !important;
+}
+
+.close-button {
+  font-size: 1.5rem;
+  font-weight: 900;
+  line-height: 1;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.red {
+  color: $dufry-red;
+}
+
+.green {
+  color: $green;
+}
+
+.error {
+  color: $white;
+  background-color: $dufry-red;
+}
+
+.pad {
+  padding: 10px;
+}
+
+.m_0 {
+  margin: 0;
+}
+
+.ml_10 {
+  margin-left: 10px;
+}
+
+.mb_10 {
+  margin-bottom: 10px !important;
+}
+
+.mb_20 {
+  margin-bottom: 20px;
+}
+
+.w-40 {
+  width: 40% !important;
+}
+
+.w-60 {
+  width: 60% !important;
+}
+
+.w-100 {
+  width: 100% !important;
+}
+
+.template-name-input {
+  font-weight: 600;
+  text-align: center;
+}
+
+.break {
+  white-space: normal;
+  word-break: break-all;
+}
+
+.text-pre-line {
+  white-space: pre-line;
+}
+
+.footer {
+  border-top: 1px solid $dufry-rgba-020;
+}
+
+.hand,
+[jhisortby] {
+  cursor: pointer;
+}
+
+.main-content {
+  min-height: calc(100vh - 3em);
+}
+
+.grid-btn {
+  line-height: 30px;
+  font-size: 14px;
+  white-space: normal;
+  font-family: $table-font;
+}
+
+.return-btn-row {
+  margin-top: -25px;
+}
+
+.form-buttons {
+  margin-top: 7px;
+  height: 48px;
+  text-align: center;
+}
+
+.btn-width {
+  width: 120px;
+}
+
+.btn-red {
+  background-color: $dufry-red;
+  border-color: $dufry-red;
+  color: $white;
+
+  &:hover,
+  &:focus,
+  &:active {
+    background-color: $dufry-intense-red;
+    border-color: $dufry-intense-red;
+    color: $white;
+  }
+}
+
+*:focus {
+  outline: 0 !important;
+}
+
+.icon-btn {
+  cursor: pointer;
+  padding: 0;
+  background-color: transparent;
+  border: none;
+  outline: none;
+  color: $dufry-grey !important;
+
+  img {
+    height: 15px;
+    cursor: pointer;
+    opacity: 0.7;
+  }
+
+  fa-icon {
+    font-size: 15px;
+  }
+}
+
+.href-style {
+  color: $dufry-water-blue !important;
+}
+
+.href-style:hover {
+  color: $dufry-navy-blue !important;
+  text-decoration: underline !important;
+}
+
+.view-mode-icon {
+  padding-left: 0;
+  padding-right: 0;
+  height: 100%;
+  cursor: pointer;
+  background-color: transparent;
+  color: $dufry-grey;
+  border-color: $dufry-pastel-grey !important;
+
+  .icon-button-content-wrapper {
+    margin-bottom: 0 !important;
+  }
+
+  fa-icon {
+    font-size: 24px !important;
+  }
+}
+
+.active-view-mode,
+.icon-btn fa-icon:hover {
+  color: $dufry-red !important;
+}
+
+.custom-control-input:checked ~ .custom-control-label::before {
+  color: $white;
+  border-color: $dufry-red;
+  background-color: $dufry-red;
+}
+
+.custom-control-input:focus ~ .custom-control-label::before,
+.btn-red:focus {
+  box-shadow: 0 0 0 0.2rem $dufry-red;
+}
+
+.btn-primary:focus,
+.btn-info:focus {
+  box-shadow: 0 0 0 0.2rem $dufry-black-russian;
+}
+
+.centered-buttons {
+  display: flex;
+  justify-content: space-around;
+}
+
+.date-container {
+  display: flex;
+  justify-content: space-around;
+}
+
+.selectable-text {
+  -moz-user-select: text;
+  -khtml-user-select: text;
+  -webkit-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+}
+
+input:disabled {
+  color: $black !important;
+  border: none;
+  font-size: 12px !important;
+  background-color: transparent;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  box-shadow: 0 0 0 30px $white inset !important;
+  -webkit-box-shadow: 0 0 0 30px $white inset !important;
+}
+
+// Keep the app-wide autofill fill from painting over outlined form-field borders.
+.av-form-field--outlined .av-form-field-input input:-webkit-autofill {
+  margin: 0;
+}
+
+.item-description {
+  font-weight: bold;
+  color: $dufry-rgb-ad9;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.fw-500 {
+  font-weight: 500;
+}
+
+.fw-700 {
+  font-weight: 700;
+}
+
+::highlight(tree-table-search-highlight) {
+  background-color: var(--bs-warning, #ffc107);
+  color: inherit;
+  font-weight: 700;
+}
+
+@media only screen and (max-width: 1486px) {
+  .lock-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+
+    .view-mode-icon {
+      margin-bottom: 10px;
+    }
+
+    button {
+      align-self: flex-end;
+    }
+  }
+}
+
+/* ==========================================================================
+Custom alerts for notification
+========================================================================== */
+.alerts {
+  .alert {
+    text-overflow: ellipsis;
+
+    pre {
+      background: none;
+      border: none;
+      font: inherit;
+      color: inherit;
+      padding: 0;
+      margin: 0;
+    }
+
+    .popover pre {
+      font-size: 10px;
+    }
+  }
+
+  .toast {
+    position: fixed;
+    width: 100%;
+
+    &.left {
+      left: 5px;
+    }
+
+    &.right {
+      right: 5px;
+    }
+
+    &.top {
+      top: 55px;
+    }
+
+    &.bottom {
+      bottom: 55px;
+    }
+  }
+}
+
+.custom-label {
+  color: $dufry-rgba-08a;
+  font-weight: 300;
+  font-family: $table-font;
+}
+
+.font-size-12 {
+  font-size: 12px;
+}
+
+.font-size-14 {
+  font-size: 14px !important;
+}
+
+@media screen and (min-width: 480px) {
+  .alerts .toast {
+    width: 50%;
+  }
+}
+
+/* ==========================================================================
+entity tables helpers
+========================================================================== */
+
+/* Remove Bootstrap padding from the element
+http://stackoverflow.com/questions/19562903/remove-padding-from-columns-in-bootstrap-3 */
+@mixin no-padding($side) {
+  @if $side== "all" {
+    .no-padding {
+      padding: 0 !important;
+    }
+  } @else {
+    .no-padding-#{$side} {
+      padding-#{$side}: 0 !important;
+    }
+  }
+}
+
+@include no-padding("left");
+@include no-padding("right");
+@include no-padding("top");
+@include no-padding("bottom");
+@include no-padding("all");
+
+/* bootstrap 3 input-group 100% width
+http://stackoverflow.com/questions/23436430/bootstrap-3-input-group-100-width */
+.width-min {
+  width: 1% !important;
+}
+
+/* Makes toolbar not wrap on smaller screens
+http://www.sketchingwithcss.com/samplechapter/cheatsheet.html#right */
+.flex-btn-group-container {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-direction: row;
+  flex-direction: row;
+  -webkit-justify-content: flex-end;
+  justify-content: flex-end;
+}
+
+/* ==========================================================================
+entity detail page css
+========================================================================== */
+.row.jh-entity-details > {
+  dd {
+    margin-bottom: 15px;
+  }
+}
+
+@media screen and (min-width: 768px) {
+  .row.jh-entity-details > {
+    dt {
+      margin-bottom: 15px;
+    }
+
+    dd {
+      border-bottom: 1px solid $night-100;
+      padding-left: 180px;
+      margin-left: 0;
+    }
+  }
+}
+
+/* ==========================================================================
+ui bootstrap tweaks
+========================================================================== */
+.nav,
+.pagination,
+.carousel,
+.panel-title a {
+  cursor: pointer;
+  justify-content: center;
+  .page-link {
+    background-color: $white;
+  }
+  .page-item.active .page-link {
+    color: $white;
+  }
+}
+
+.datetime-picker-dropdown > li.date-picker-menu div > table .btn-default,
+.uib-datepicker-popup > li > div.uib-datepicker > table .btn-default {
+  border: 0;
+}
+
+.datetime-picker-dropdown > li.date-picker-menu div > table:focus,
+.uib-datepicker-popup > li > div.uib-datepicker > table:focus {
+  outline: none;
+}
+
+.thread-dump-modal-lock {
+  max-width: 450px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.custom-control.custom-radio {
+  cursor: pointer;
+
+  .custom-control-label {
+    padding-top: 3px;
+    cursor: pointer;
+  }
+}
+
+/* jhipster-needle-scss-add-main JHipster will add new css style */
+
+/* ==========================================================================
+Tabs
+========================================================================== */
+.nav-tabs {
+  &.home-tabs {
+    margin-top: -10px;
+
+    .nav-item {
+      margin-right: 3px;
+
+      .nav-link {
+        border-top-left-radius: 4px;
+        border-top-right-radius: 4px;
+        border: none;
+        font-weight: 500;
+        font-size: 14px;
+
+        &.active {
+          background-color: $white;
+          color: $dufry-dune;
+          font-weight: 700;
+          border-top: 1px solid $dufry-red !important;
+          border-right: 1px solid $dufry-red !important;
+        }
+      }
+
+      .nav-link:not(.active) {
+        background-color: $dufry-red;
+        color: $dufry-rgba-fa6;
+      }
+
+      .nav-link:not(.active):hover,
+      .nav-link:not(.active):focus {
+        background-color: $dufry-red;
+        color: $dufry-rgba-fd9;
+      }
+
+      &:not(:first-child) {
+        .nav-link {
+          &.active {
+            border-left: 1px solid $dufry-red !important;
+          }
+        }
+      }
+    }
+  }
+}
+
+/* ==========================================================================
+Custom multiselects
+========================================================================== */
+.infinite-scroll.ng-select {
+  &.ng-select-focused:not(.ng-select-opened) {
+    > .ng-select-container {
+      box-shadow: unset !important;
+    }
+  }
+}
+
+.ng-select.ng-select-multiple,
+.ng-select.ng-select-single {
+  font-family: $table-font !important;
+
+  .ng-select-container {
+    max-height: 100px;
+    outline: none;
+    cursor: pointer;
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+    border-top: none;
+
+    .ng-value-container {
+      padding: 0;
+
+      .ng-input {
+        padding-left: 0 !important;
+      }
+
+      .ng-value-label {
+        font-size: 14px;
+      }
+
+      .ng-value {
+        border-radius: 5px !important;
+        background-color: $white !important;
+        border: 1px solid $night-200 !important;
+        margin-bottom: 0 !important;
+        font-size: 14px !important;
+        padding: 2px 0 !important;
+
+        .ng-value-icon {
+          padding: 1px 4px;
+        }
+
+        .ng-value-icon.right {
+          border-color: $dufry-rgb-9c9;
+        }
+
+        .ng-value-label.more-values {
+          background-color: $dufry-white-smoke !important;
+          color: $dufry-lemon-grass;
+        }
+      }
+
+      .ng-placeholder {
+        line-height: 36px;
+        font-size: 16px;
+        padding-left: 0;
+        color: $dufry-rgba-08a;
+      }
+    }
+  }
+
+  &.ng-select-focused:not(.ng-select-opened) {
+    > .ng-select-container {
+      border-color: $dufry-grey;
+      box-shadow:
+        inset 0 1px 1px rgba($color: $black, $alpha: 0.075),
+        0 0 0 3px rgba($color: $dufry-grey, $alpha: 0.1);
+      border-bottom: 2px solid $dufry-red;
+    }
+  }
+}
+
+// business case
+
+.business-case-fieldset {
+  .ng-select.ng-select-multiple,
+  .ng-select.ng-select-single {
+    &.ng-select-focused:not(.ng-select-opened) {
+      > .ng-select-container {
+        box-shadow: none;
+      }
+    }
+  }
+
+  .ng-select.ng-select-single
+    .ng-select-container
+    .ng-value-container
+    .ng-value {
+    border-radius: none !important;
+    border: none !important;
+  }
+}
+
+// admin - user mgmt
+.ng-select-user-mgmt.ng-select.ng-select-multiple.ng-select-focused:not(
+    .ng-select-opened
+  )
+  > .ng-select-container {
+  box-shadow: unset !important;
+}
+
+.ng-select .ng-clear-wrapper {
+  align-self: flex-end;
+}
+
+.ng-select .ng-arrow-wrapper {
+  padding-right: 0;
+  height: 20px;
+  width: 17px;
+  align-self: flex-end;
+}
+
+.ng-dropdown-panel-items .ng-option.ng-option-selected {
+  color: $dufry-red !important;
+}
+
+.ng-dropdown-panel {
+  .ng-dropdown-panel-items {
+    .ng-option {
+      font-size: 14px;
+      padding: 2px 10px;
+
+      .mat-mdc-checkbox {
+        pointer-events: none;
+      }
+
+      &.ng-option-selected {
+        background-color: $white;
+
+        .ng-option-label {
+          font-weight: 500 !important;
+        }
+
+        &.ng-option-marked {
+          background-color: $white;
+        }
+      }
+
+      &.ng-option-marked {
+        background-color: $white;
+      }
+    }
+  }
+}
+
+/* ==========================================================================
+Error Page
+========================================================================== */
+
+.error-page-container {
+  .app-crash-container {
+    margin-top: 5%;
+
+    h1 {
+      font-size: 5rem;
+    }
+
+    h1,
+    h3,
+    p {
+      margin-bottom: 3rem;
+      text-align: justify;
+    }
+  }
+}
+
+/* ==========================================================================
+Material tweaks
+========================================================================== */
+.mat-mdc-button,
+.mat-mdc-raised-button,
+.mat-mdc-outlined-button {
+  &.grid-btn {
+    line-height: 30px;
+    font-size: 14px;
+    white-space: normal;
+    font-family: $table-font;
+  }
+}
+
+#clearFiltersButton {
+  color: $white;
+}
+
+.mat-mdc-progress-bar {
+  &.bulk-update-progress-bar {
+    height: 20px !important;
+  }
+}
+
+.mat-expansion-panel-header-title {
+  font-family: $table-font !important;
+}
+
+.mat-expansion-panel-spacing {
+  margin: 0 0 10px !important;
+}
+
+.autocomplete-dropdown {
+  ::ng-deep .ng-dropdown-panel .scroll-host {
+    font-size: 13px;
+    max-height: 165px;
+    line-height: 12px;
+  }
+}
+
+.mat-primary .mat-pseudo-checkbox-checked {
+  background: $dufry-red;
+}
+
+/* TODO(mdc-migration): The following rule targets internal classes of option that may no longer apply for the MDC version.*/
+.mat-primary .mat-mdc-option.mat-selected:not(.mat-option-disabled) {
+  color: $dufry-rgba-0de;
+}
+
+.page-item .page-link {
+  color: $dufry-dark;
+  font-weight: 400;
+}
+
+.page-item.active .page-link {
+  background-color: $dufry-red;
+  border-color: $dufry-light-grey;
+}
+
+.page-link:focus {
+  box-shadow: 0 0 0 0.2rem $dufry-heat-red-100;
+}
+
+.mat-mdc-option.right-panel-option {
+  /* TODO(mdc-migration): The following rule targets internal classes of option that may no longer apply for the MDC version.*/
+  .mat-option-text {
+    font-size: 12px;
+  }
+}
+
+.right-panel-field {
+  /* TODO(mdc-migration): The following rule targets internal classes of select that may no longer apply for the MDC version.*/
+  .mat-select-value-text {
+    font-size: 12px;
+  }
+}
+/* ==========================================================================
+Disabled form override
+========================================================================== */
+
+.mat-mdc-select-disabled .mat-mdc-select-value {
+  color: $dufry-rgba-0de;
+}
+
+/* TODO(mdc-migration): The following rule targets internal classes of form-field that may no longer apply for the MDC version.*/
+.mat-form-field-appearance-legacy.mat-form-field-disabled
+  .mat-form-field-underline {
+  background-color: $dufry-rgba-06b !important;
+  background-image: none;
+}
+
+.ng-select.ng-select-disabled > .ng-select-container {
+  background-color: transparent !important;
+  color: $dufry-rgba-0de;
+  cursor: pointer;
+}
+
+body .p-disabled,
+body .p-component:disabled {
+  opacity: 0.9;
+}
+
+.mat-mdc-input-element:disabled {
+  color: $dufry-rgba-0de;
+}
+
+/* TODO(mdc-migration): The following rule targets internal classes of form-field that may no longer apply for the MDC version.*/
+.form-inputs .mat-form-field-suffix {
+  color: $dufry-rgba-0de;
+}
+
+.mat-mdc-icon-button[disabled][disabled] {
+  color: $dufry-rgba-08a;
+}
+
+/* TODO(mdc-migration): The following rule targets internal classes of select that may no longer apply for the MDC version.*/
+.mat-mdc-form-field .mat-mdc-select.mat-select-disabled .mat-select-arrow {
+  color: $dufry-rgba-08a;
+}
+
+.custom-control-input:disabled ~ .custom-control-label {
+  color: $black !important;
+}
+
+.custom-radio
+  .custom-control-input:disabled:checked
+  ~ .custom-control-label::before {
+  color: $white;
+  border-color: $dufry-red;
+  background-color: $dufry-red;
+}
+
+/* TODO(mdc-migration): The following rule targets internal classes of form-field that may no longer apply for the MDC version.*/
+.mat-form-field-suffix {
+  color: $dufry-rgba-0de !important;
+}
+
+.mindit-hyperlink {
+  button {
+    width: 100%;
+    padding-right: 7px;
+    .mdc-button__label {
+      text-decoration: underline;
+      text-underline-position: under;
+      text-decoration-style: solid;
+      color: $blue-sea;
+      font-size: 12px;
+      font-weight: 600;
+      //
+      text-overflow: ellipsis;
+      text-align: left;
+      width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      display: block;
+    }
+    &:hover .mdc-button__label {
+      color: $green-lime-800;
+    }
+  }
+}
+
+.btn-sm.mat-mdc-raised-button {
+  padding: 0.25rem 0.5rem !important;
+  line-height: 1.5 !important;
+}
+
+.cdk-global-scrollblock {
+  overflow-y: visible;
+}
+
+.theme-green {
+  .bs-datepicker-head {
+    background-color: $dufry-red-600 !important;
+  }
+
+  .bs-datepicker-body table td span.selected {
+    background-color: $dufry-red !important;
+  }
+}
+
+.bs-datepicker .bs-media-container > bs-days-calendar-view:first-child {
+  padding-right: 10px;
+}
+
+.inline-error {
+  display: inline-flex !important;
+}
+
+.hyperlink-underline-style {
+  text-decoration: underline;
+  color: $dufry-water-blue !important;
+  font-weight: 700 !important;
+}
+
+.hyperlink-style {
+  color: $dufry-water-blue !important;
+  font-weight: 700 !important;
+}
+
+.plain-text-style {
+  font-weight: 400;
+  color: $black;
+
+  &:hover {
+    color: $black;
+    font-weight: 400;
+    text-decoration: none;
+    cursor: default;
+  }
+}
+
+/* TODO(mdc-migration): The following rule targets internal classes of select that may no longer apply for the MDC version.*/
+.mat-select-search-panel.no-overflow {
+  overflow-y: hidden !important;
+}
+
+.p-dropdown .p-dropdown-label {
+  display: block;
+  border: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  font-weight: normal;
+  padding-right: 2.5em;
+  width: 70% !important;
+  text-overflow: ellipsis !important;
+}
+
+.vis-auto-small-column {
+  .p-dropdown .p-dropdown-label {
+    display: block;
+    border: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    font-weight: normal;
+    padding-right: 2.5em;
+    width: 50% !important;
+    text-overflow: ellipsis !important;
+  }
+}
+
+.legacy-ng-select {
+  .ng-select-container {
+    .ng-value-container {
+      .ng-placeholder {
+        line-height: 32px !important;
+        font-size: 14px !important;
+        margin-left: 0 !important;
+        color: $dufry-lemon-grass !important;
+      }
+    }
+  }
+}
+
+.inline-form-error {
+  color: $dufry-red-border-darker;
+  font-size: 1.5em;
+}
+
+.inline-error-popover {
+  width: 300px;
+  max-width: 320px;
+
+  .popover-header {
+    font-size: 12px;
+    text-align: justify;
+  }
+
+  .popover-body {
+    font-size: 12px;
+    font-family: $table-font;
+  }
+}
+
+.error-cell-tooltip {
+  white-space: pre-line;
+}
+
+.manual-reprocess {
+  overflow: hidden !important;
+  text-overflow: clip !important;
+  &
+    .mat-mdc-form-field:not(.mat-form-field-disabled)
+    .mat-mdc-floating-label.mdc-floating-label {
+    display: none;
+  }
+  & .mat-mdc-text-field-wrapper .mat-mdc-form-field-infix {
+    width: unset;
+    line-height: inherit;
+    padding-top: 12px !important;
+    padding-bottom: 0 !important;
+  }
+
+  .mat-mdc-select-arrow svg {
+    color: transparent;
+  }
+}
+
+.green-circle {
+  color: $green-lime-600;
+}
+
+.grey-circle {
+  color: $night-300;
+}
+
+.narrow-tr {
+  .td-zero-padding {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+}
+
+.vis-gen-icon {
+  font-size: 16px !important;
+  cursor: pointer;
+
+  icon-dwd {
+    svg {
+      color: $dufry-red !important;
+    }
+  }
+}
+
+.save-btn fa-icon,
+.cancel-btn fa-icon {
+  margin-left: 4px;
+  margin-right: 4px;
+}
+
+.ng-star-inserted button {
+  margin-right: 4px;
+}
+
+.btn-group.flex-btn-group-container {
+  button {
+    margin-right: 0;
+  }
+}
+
+.name-font-size {
+  font-size: 0.85rem;
+}
+
+.modal-title {
+  flex: 1;
+}
+
+.color-dufry-grey {
+  color: $dufry-grey;
+}
+
+.ngx-mat-tel-input-container {
+  .country-selector {
+    opacity: 1 !important;
+    bottom: 8px !important;
+  }
+
+  input:not(.country-search) {
+    bottom: 3px;
+    left: 10px;
+  }
+
+  .country-list-button {
+    font-size: 0.8rem !important;
+    padding: 0;
+  }
+
+  .mat-menu-content:not(:empty) {
+    max-height: 250px;
+  }
+}
+
+.mat-mdc-menu-panel {
+  overflow: auto;
+  max-width: 450px !important;
+  max-height: 300px;
+}
+
+.mat-mdc-menu-panel .country-list-button {
+  padding: 0 10px !important;
+  min-height: 36px !important;
+}
+
+.tel-input-text-color .mdc-button__label {
+  color: $night-300 !important;
+}
+
+.btn-danger {
+  background-color: $dufry-red;
+  border-color: $dufry-red;
+  color: $white;
+}
+
+.btn-danger:focus,
+.btn-danger.focus {
+  color: $white;
+  background-color: $hover-danger;
+  border-color: $hover-danger;
+  box-shadow: none;
+}
+
+.btn-danger:hover {
+  color: $white;
+  background-color: $hover-danger;
+  border-color: $hover-danger;
+}
+
+.btn-danger:disabled {
+  color: $white;
+}
+
+.assign-all-btn {
+  font-family: $regular-font !important;
+  letter-spacing: 0 !important;
+  padding: 0 16px !important;
+}
+
+/* ==========================================================================
+Tables
+========================================================================== */
+
+.table > :not(caption) > * > * {
+  background-color: inherit;
+}
+
+.table thead {
+  border-top: 1px solid #c6c7c8;
+}
+
+.table tr th fa-icon {
+  padding-left: 3px;
+}
+
+.table tbody td button fa-icon {
+  padding-right: 3px;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vendor-brand-management-dashboard .p-treetable {
+  tbody td {
+    font-size: 12px !important;
+  }
+
+  .p-treetable-tbody > tr > td {
+    padding: 0 0.8rem;
+  }
+
+  .p-treetable-scrollable-view.p-treetable-unfrozen-view {
+    border-left: 1px solid $night-200;
+  }
+
+  .p-table-frozen-view .p-table-scrollable-body,
+  .p-treetable-frozen-view .p-treetable-scrollable-body {
+    border-right: none;
+  }
+}
+fa-icon svg.fa-exclamation {
+  width: 0.375em !important;
+  padding-right: 2px;
+  padding-left: 2px;
+}
+
+.vis-auto-table table {
+  .tooltip-header {
+    display: flex;
+  }
+
+  &.p-datatable-table {
+    border-collapse: collapse !important;
+
+    tbody tr:nth-child(even) {
+      background: #f9f9f9;
+    }
+  }
+}
+
+/* ------------------ Novelties - Cost Review tab ----------------------- */
+.cost-exclamation-red {
+  color: $dufry-red-600;
+
+  .fa-exclamation {
+    height: 1.3em;
+    vertical-align: middle;
+  }
+}
+/* --------------------------------------------------------------------- */
+
+.report-download-success {
+  .alert {
+    > pre {
+      display: contents;
+    }
+  }
+}

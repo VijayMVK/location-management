@@ -1,0 +1,115 @@
+@import '../../../../../../../assets/scss/dufry-variables';
+
+.working-days-table {
+	border: 1px solid $night-900;
+	display: inline-flex;
+	flex-direction: column;
+
+	.mat-column-isEnabled {
+		flex: 0 0 13%;
+	}
+
+	.mat-column-workingDay {
+		flex: 0 0 10%;
+	}
+
+	.mat-mdc-header-row {
+		background-color: $table-header-background;
+		min-height: 40px;
+		display: none;
+
+		.mat-mdc-header-cell {
+			color: $table-header-color;
+			font-size: 13px;
+			font-weight: 700;
+			border-right: 1px solid $night-900;
+			-webkit-align-self: stretch;
+			-ms-flex-item-align: stretch;
+			align-self: stretch;
+			padding: 0 5px 0 10px;
+			display: flex;
+			justify-content: center;
+		}
+	}
+
+	.mat-mdc-row {
+		border-bottom-width: 0;
+
+		.mat-mdc-cell {
+			padding: 0;
+			font-family: $table-font, sans-serif;
+			font-size: 12px;
+			-webkit-align-self: stretch;
+			-ms-flex-item-align: stretch;
+			align-self: stretch;
+			display: flex;
+			justify-content: center;
+
+			&.close-time-column-cell {
+				padding: 0 50px;
+			}
+
+			&.open-time-column-cell {
+				padding: 0 35px;
+			}
+
+			&.nextday-column-cell {
+				padding: 0;
+				width: 0;
+			}
+		}
+	}
+}
+
+.time-field {
+	position: relative;
+	border: 1px solid $night-100;
+	padding: 5px;
+
+	&.time-field-disabled {
+		opacity: 0.6;
+	}
+
+	.time-field-blocker {
+		position: absolute;
+		inset: 0;
+		z-index: 10;
+		cursor: not-allowed;
+	}
+
+	::ng-deep {
+    .ngx-timepicker-control__input,
+    .period-control__button,
+    .period-control__button--disabled {
+      font-size: 1rem !important;
+    }
+
+    .period-selector {
+      display: flex;
+      top: calc(50% - 30px);
+      right: calc(50% - 90px);
+    }
+
+    .period-selector__button {
+      padding: 0 10px;
+    }
+  }
+}
+
+.toggle-column {
+	width: 80px;
+}
+
+.calendar {
+	font-size: large;
+	color: orange;
+}
+
+.warning {
+	color: $yellow-golden-500;
+}
+
+.greyed-out-cell-subfield {
+	color: $night-300 !important;
+	background-color: $night-50 !important;
+}

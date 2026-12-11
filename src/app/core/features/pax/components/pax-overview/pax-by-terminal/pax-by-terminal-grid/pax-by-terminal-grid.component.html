@@ -1,0 +1,158 @@
+@if (shouldRenderGrid) {
+  <div>
+    <div class="ps-2 table-ribbon">
+      <a (click)="toggleZeros()">{{ hideZeros ? 'Show' : 'Hide' }} zeros</a>
+      <span class="fw-700">&nbsp;|&nbsp;</span>
+      <a (click)="startMainExpansion(tableRows)">Expand All</a>
+      <span class="fw-700">&nbsp;|&nbsp;</span>
+      <a (click)="collapseAll()">Collapse All</a>
+    </div>
+    <p-treeTable
+      treeTableScrollSync
+      dataKey="id"
+      class="no-borders-small-text-table terminal-table paginated-columns-table"
+      [ngClass]="{ 'has-more-than-one-page': (allScrollableColumns?.length / numberOfDisplayedScrollableColumns > 1) }"
+      #paxByTerminalTable
+      [value]="tableRows"
+      [columns]="gridScrollableColumns"
+      [frozenColumns]="gridFrozenColumns"
+      [frozenWidth]="paxGridService.hasScrollableColumns(gridScrollableColumns) ? gridFrozenWidth + 'px' : '100%'"
+      [scrollable]="true"
+      scrollHeight="500px"
+      [ngClass]="treeTableVerticalScrollbarClass"
+      [rowTrackBy]="rowTrackById"
+      selectionMode="single"
+      [(selection)]="selectedNode"
+      (onNodeExpand)="onNodeExpand($event)"
+      >
+      <ng-template pTemplate="colgroup" let-columns>
+        <colgroup>
+        @for (col of columns; track locationManagementTrackByService.trackByVariousProperties($index, col)) {
+          <col
+            [ngStyle]="{ 'width.px': col.columnSize || 200 }"
+            />
+        }
+      </colgroup>
+    </ng-template>
+    <ng-template pTemplate="frozenheader" let-columns>
+      @if ((allScrollableColumns?.length / numberOfDisplayedScrollableColumns > 1)) {
+        <tr>
+          <th scope="colgroup" [attr.colSpan]="gridFrozenColumns?.length"></th>
+        </tr>
+      }
+      <ng-container *ngTemplateOutlet="row; context: {columns: columns}"></ng-container>
+    </ng-template>
+    <ng-template pTemplate="header" let-columns>
+      @if ((allScrollableColumns?.length / numberOfDisplayedScrollableColumns > 1)) {
+        <tr>
+          <th scope="colgroup" [attr.colSpan]="gridScrollableColumns?.length" class="p-0">
+            <p-paginator
+              class="custom-paginator pax-terminal-paginator"
+              [rows]="numberOfDisplayedScrollableColumns"
+              [totalRecords]="allScrollableColumns?.length"
+              (onPageChange)="changeColumnsPage($event)"
+            ></p-paginator>
+          </th>
+        </tr>
+      }
+      <ng-container *ngTemplateOutlet="row; context: {columns: columns}"></ng-container>
+    </ng-template>
+    <ng-template pTemplate="body" let-rowNode let-rowData="rowData" let-columns="columns">
+      @if ((rowNode | paxRowDisplay:hideZeros)) {
+        <tr class="row-height" [ttSelectableRow]="rowNode">
+          @for (col of columns; track locationManagementTrackByService.trackByVariousProperties($index, col)) {
+            <td #tableCell>
+              <div class="d-flex align-items-center" [ngClass]="{ 'justify-content-center': col.type === 'paxValue' }">
+                @if (col?.isExpandable && rowNode?.node?.data[col.field]) {
+                  <p-treeTableToggler [rowNode]="rowNode"></p-treeTableToggler>
+                }
+                <div class="text-overflow">
+                  @switch (col.type) {
+                    @case ('object') {
+                      <span
+                        [matTooltip]="rowData[col.field] ? rowData[col.field][col.labelToDisplay] : ''"
+                        matTooltipPosition="above"
+                        [highlightValue]="getValue(col, rowData)"
+                        [highlightTerm]="currentSearch"
+                        [highlightScrollState]="searchHighlightScrollState"
+                        [highlightScrollTarget]="tableCell"
+                        treeTableSearchHighlight
+                      ></span>
+                    }
+                    @case ('string') {
+                      <span
+                        [matTooltip]="(rowData | paxTooltip:col)"
+                        matTooltipPosition="above"
+                        [highlightValue]="getValue(col, rowData)"
+                        [highlightTerm]="currentSearch"
+                        [highlightScrollState]="searchHighlightScrollState"
+                        [highlightScrollTarget]="tableCell"
+                        treeTableSearchHighlight
+                      ></span>
+                    }
+                    @case ('paxValue') {
+                      <span
+                        [matTooltip]="(rowData | paxPeriodValue:col:granularity) | number"
+                        matTooltipPosition="above"
+                        >
+                        @if ((rowData | paxEstimate:col:granularity)) {
+                          <span class="estimated fw-700">(E)</span>
+                        }
+                        {{ (rowData | paxPeriodValue:col:granularity) | number }}
+                      </span>
+                    }
+                  }
+                </div>
+              </div>
+            </td>
+          }
+        </tr>
+      }
+    </ng-template>
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        @if (!tableRows?.length) {
+          <td [attr.colspan]="gridFrozenColumns.length">
+            <span class="no-record-text ms-1">
+              No requests found.
+            </span>
+          </td>
+        }
+      </tr>
+    </ng-template>
+
+    <ng-template #row let-columns="columns">
+      <tr  class="header-labels-row">
+        @for (col of columns; track locationManagementTrackByService.trackByVariousProperties($index, col)) {
+          <th scope="colgroup"
+            [ttSortableColumn]="col.sortField"
+            [ngStyle]="{ 'width.px': col.columnSize || '200' }"
+            >
+            <div>
+              @switch (col.type) {
+                @case ('paxValue') {
+                  <div class="d-flex flex-column align-items-center">
+                    {{ col.header }}
+                    <div class="d-flex">
+                      <span>PAX</span>
+                      &nbsp;
+                      <span class="status-color" [ngClass]="col.uploadedThroughPortal ? 'bg-success' : 'bg-danger'"> </span>
+                    </div>
+                  </div>
+                }
+                @default {
+                  <div class="ps-2">
+                    {{ col.header }}
+                    @if (!!col.sortField) {
+                      <p-treeTableSortIcon [field]="col.sortField"> </p-treeTableSortIcon>
+                    }
+                  </div>
+                }
+              }
+            </div>
+          </th>
+        }
+      </tr>
+    </ng-template>
+  </p-treeTable>
+</div>}

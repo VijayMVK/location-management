@@ -1,0 +1,303 @@
+@if(!dialog?.openDialogs?.length) {
+  <lm-jhi-alert></lm-jhi-alert>
+}
+<p-overlayPanel #overlayPanel appendTo="body">
+  <jhi-location-size-table-overlay-panel> </jhi-location-size-table-overlay-panel>
+</p-overlayPanel>
+<p-overlayPanel #overlayPanelUserFilters appendTo="body" styleClass="location-closable-panel">
+  <jhi-user-filters [userFilters]="userFilters" (userFiltersSaved)="performSaveOnUserFilters($event)"> </jhi-user-filters>
+</p-overlayPanel>
+<div class="d-flex justify-content-between pb-2">
+  <div class="d-flex align-items-center">
+    <mat-icon class="yellow-color me-1 cursor-help info-icon" (click)="overlayPanel.toggle($event)" (keypress)="overlayPanel.toggle($event)"> help </mat-icon>
+
+    Show excluded locations:{{ showInactive | yesNo | uppercase }}
+    &nbsp;
+    <mat-slide-toggle id="slideToggle" [(ngModel)]="showInactive" (change)="clearFilters()"></mat-slide-toggle>
+  </div>
+  <span>
+    <button mat-button color="primary" class="grid-btn clear-filters-btn" (click)="overlayPanelUserFilters.toggle($event)">
+      <mat-icon>desktop_windows</mat-icon>
+      Show/Hide Columns
+    </button>
+    <button mat-button id="clearFiltersButton" color="warn" class="grid-btn clear-filters-btn" (click)="clearFilters()">
+      <fa-icon icon="filter"></fa-icon> &nbsp;
+      <span>Clear filters</span>
+    </button>
+  </span>
+</div>
+
+<p-table
+  id="locationSizeTable"
+  #locationsSizeTable
+  class="location-size-table"
+  styleClass="p-datatable-striped"
+  [value]="tableRows"
+  [columns]="allCols"
+  [scrollable]="isScrollable"
+  scrollHeight="500px"
+  [paginator]="!!tableRows.length"
+  [rows]="rowsPerPage"
+  [totalRecords]="totalRecords"
+  [rowTrackBy]="rowTrackById"
+  [lazy]="true"
+  (onLazyLoad)="lazyLoad($event)"
+  [resizableColumns]="true"
+  [reorderableColumns]="true"
+  filterDelay="1000"
+  [rowsPerPageOptions]="[10, 20, 50]"
+  [loading]="loading$ | async"
+  >
+  <ng-template pTemplate="header" let-columns>
+    <tr class="header-labels-row">
+      @for (col of columns; track locationManagementTrackByService.trackByField($index, col)) {
+        <th
+          class="wrapper-column" [pSortableColumn]="col.sortField"
+          [pSortableColumnDisabled]="!col.sortable"
+          pFrozenColumn [frozen]="col.frozen"
+          [style]="{ 'min-width': col.columnSize ? col.columnSize + 'px' : '40px' }"
+          scope="col">
+          @switch (col.field) {
+            @case ('checkbox') {
+              <div class="text-center">
+                <mat-checkbox [(ngModel)]="selectionService.allSelectedOnPage" (change)="selectionService.selectAllOnPage($event, tableRows);" [disabled]="!totalRecords">
+                </mat-checkbox>
+              </div>
+            }
+            @default {
+              <div class="d-flex justify-content-between align-items-center header-wrapper">
+                <div class="header-text" [innerHTML]="col.header | unitSymbol: unitOfMeasure"></div>
+                @if (col.sortable) {
+                  <p-sortIcon class="float-end" [field]="col.sortField"> </p-sortIcon>
+                }
+              </div>
+            }
+          }
+        </th>
+      }
+    </tr>
+    <tr class="header-filter-row">
+      @for (col of columns; track locationManagementTrackByService.trackByField($index, col)) {
+        <th
+          alignFrozen="left"
+          pFrozenColumn
+          [frozen]="col.frozen"
+          style="min-width: 40px"
+          scope="col"
+          >
+          @switch (col.filterType) {
+            @case (FILTER_TYPE.CLEAR_CHECKBOX) {
+              <div class="text-center">
+                <app-clear-selection></app-clear-selection>
+              </div>
+            }
+            @case ('multiselect') {
+              <div class="aligned-filter">
+                <p-multiSelect
+                  #multiselectFilters
+                  [options]="this[col.filterOptions]"
+                  placeholder="Select..."
+                  appendTo="body"
+                  [style]="{ width: '100%' }"
+                  dataKey="id"
+                  optionLabel="name"
+                  [(ngModel)]="filters[col.filterField]"
+                  filterPlaceholder="Type To Search"
+                  class="location-management-multiselect"
+                  panelStyleClass="location-module-multiselect"
+                  maxSelectedLabels="0"
+                  (onChange)="locationsSizeTable.filter($event.value, col.filterField, 'equals'); isSearchFilter = true"
+                  >
+                  <ng-template let-item pTemplate="item">
+                    <span>{{ item?.name | removeUnderscorePipe }}</span>
+                  </ng-template>
+                </p-multiSelect>
+              </div>
+            }
+            @case ('range') {
+              <div class="pb-2">
+                <div class="d-flex justify-content-between">
+                  <div>
+                    {{ filters[col.filterField][0] }}
+                  </div>
+                  <div>
+                    {{ filters[col.filterField][1] }}
+                  </div>
+                </div>
+                <div class="pt-1">
+                  <p-slider
+                    [min]="0"
+                    [max]="100"
+                    [range]="true"
+                    [(ngModel)]="filters[col.filterField]"
+                    (onChange)="locationsSizeTable.filter($event, col.filterField, 'equals'); isSearchFilter = true"
+                    >
+                  </p-slider>
+                </div>
+              </div>
+            }
+            @case ('text') {
+              <div>
+                <input
+                  pInputText
+                  class="filter-input"
+                  type="text"
+                  placeholder="Type to Search..."
+                  (input)="locationsSizeTable.filter($event.target.value, col.filterField, 'contains'); isSearchFilter = true"
+                  [(ngModel)]="filters[col.filterField]"
+                  />
+                </div>
+              }
+              @case ('number') {
+                <div>
+                  <input
+                    pInputText
+                    class="filter-input"
+                    type="number"
+                    placeholder="Type to Search..."
+                    (input)="locationsSizeTable.filter($event.target.value, col.filterField, 'contains'); isSearchFilter = true"
+                    [(ngModel)]="filters[col.filterField]"
+                    />
+                  </div>
+                }
+                @case ('dateRange') {
+                  <div>
+                    <p-calendar
+                      #calendarFilters
+                      appendTo="body"
+                      selectionMode="range"
+                      readonlyInput="true"
+                      monthNavigator="true"
+                      showButtonBar="true"
+                      placeholder="Select Range..."
+                      [showOtherMonths]="false"
+                      [(ngModel)]="filters[col.filterField]"
+                      todayButtonStyleClass="primary-calendar-button"
+                      clearButtonStyleClass="secondary-calendar-button"
+                      dateFormat="dd/mm/yy"
+                      (onSelect)="locationsSizeTable.filter($event, col.filterField, 'contains'); isSearchFilter = true"
+                      (onClearClick)="locationsSizeTable.filter($event, col.filterField, 'contains'); isSearchFilter = true"
+                      >
+                    </p-calendar>
+                  </div>
+                }
+              }
+            </th>
+          }
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-columns="columns" let-location>
+        <tr class="row-height">
+          @for (col of columns; track locationManagementTrackByService.trackByField($index, col)) {
+            <td
+              [ngClass]="{ 'p-resizable-column': col.resizable }"
+              alignFrozen="left"
+              pFrozenColumn
+              [frozen]="col.frozen"
+              >
+            @switch (col.type) {
+              @case ('checkbox') {
+                <div class="text-center">
+                  <mat-checkbox [checked]="selectionService.selectedIds | rowSelected: location.locationId" (change)="selectionService.selectItem($event, location?.locationId, tableRows);">
+                  </mat-checkbox>
+                </div>
+              }
+              @case ('buttons') {
+                <div>
+                  <div class="d-flex justify-content-around">
+                    <div matTooltip="View Location Size" matTooltipPosition="above">
+                      <button class="icon-btn" (click)="selectLocation(location, RIGHT_PANEL_OPENING_MODS.VIEW)">
+                        <fa-icon icon="eye"></fa-icon>
+                      </button>
+                    </div>
+                    <ng-container *appSizeHiddenForRoles="[USER_ROLE_TYPES.LOCATION_SIZE_GUEST]">
+                      <mat-divider [vertical]="true"></mat-divider>
+                    </ng-container>
+                    <ng-container *appSizeHiddenForRoles="[USER_ROLE_TYPES.LOCATION_SIZE_GUEST]">
+                      <div matTooltip="Edit Location Size" matTooltipPosition="above">
+                        <button class="icon-btn" (click)="selectLocation(location, RIGHT_PANEL_OPENING_MODS.EDIT)">
+                          <fa-icon icon="edit"></fa-icon>
+                        </button>
+                      </div>
+                    </ng-container>
+                  </div>
+                </div>
+              }
+              @case ('traffic-light') {
+                <div class="d-flex justify-content-center">
+                  <app-location-size-traffic-light class="d-flex" [tooltip]="location.dataAccuracyStatus"></app-location-size-traffic-light>
+                </div>
+              }
+              @case ('date') {
+                <div [matTooltip]="location[col.field] | date: 'dd/MM/yyyy'" matTooltipPosition="above">
+                  {{ location[col.field] | date: 'dd/MM/yyyy' }}
+                </div>
+              }
+              @case ('number') {
+                <span
+                  class="text-center"
+                    [matTooltip]="
+                        col.shouldBeUnitConvertible
+                            ? getUnitDisplayValue(location, col.field)
+                            : (location[col.field] | number: '1.2-2')
+                    "
+                  matTooltipPosition="above"
+                  >
+                  {{
+                  col.shouldBeUnitConvertible
+                  ? getUnitDisplayValue(location, col.field)
+                  : (location[col.field] || 0 | number: '1.2-2')
+                  }}
+                </span>
+              }
+              @default {
+                <div>
+                  <div [style]="{ 'max-width': col.columnSize ? col.columnSize - 20 + 'px' : '40px' }" class="limited-text">
+                    @if (col?.field === 'name') {
+                      @if (
+                        location.totalSqm !== location.totalCommercialSpace ||
+                        (location.totalSqm === null && location.totalCommercialSpace === null)
+                        ) {
+                        <fa-icon
+                          class="orange"
+                          icon="exclamation"
+                          [matTooltip]="SIZE_WARNING_TOOLTIP"
+                          matTooltipPosition="above"
+                        ></fa-icon>
+                      }
+                      <span [matTooltip]="location[col.field]" matTooltipPosition="above">
+                        {{ location[col.field] }}
+                      </span>
+                    } @else {
+                      <span [matTooltip]="location[col.field] | removeUnderscorePipe" matTooltipPosition="above">
+                        {{ location[col.field] | removeUnderscorePipe }}
+                      </span>
+                    }
+                  </div>
+                </div>
+              }
+            }
+          </td>
+        }
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        @if (!totalRecords) {
+          <td [attr.colspan]="allCols.length">
+            <span class="no-record-text"> No requests found. </span>
+          </td>
+        }
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="paginatorright">
+      @if (tableRows && tableRows.length) {
+        <div>
+          <b>{{ firstRecord }} - {{ lastRecord }}</b> out of <b>{{ totalRecords }}</b>
+          records
+        </div>
+      }
+    </ng-template>
+  </p-table>

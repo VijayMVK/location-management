@@ -1,0 +1,23 @@
+<div class="d-flex">
+  <button matTooltip="Download Excel" matTooltipPosition="above" (click)="exportExcel()" mat-raised-button
+    [disabled]="!(requestParam && requestParam.gridHasRows)" color="primary" class="icon-button">
+    <fa-icon icon="download" class="icon-size"></fa-icon>
+  </button>
+  <mat-form-field appearance="outline" class="period-dropdown-width me-2 ms-2 font-size-14 organic-growth-overview-form-field">
+    <mat-select [formControl]="selectedPeriodControl" matTooltip="Selected Period" matTooltipPosition="above">
+      @for (period of periods; track locationManagementTrackByService.trackById($index, period)) {
+        <mat-option
+        [value]="period">{{period?.period | period}} ({{period?.status}})</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="font-size-14 organic-growth-overview-form-field">
+    <mat-select [formControl]="filterTypeControl" matTooltip="Selected Filter Type" matTooltipPosition="above">
+      @for (filterType of filterTypes; track locationManagementTrackByService.trackById($index, filterType)) {
+        <mat-option
+        [value]="filterType.id">{{filterType?.name}}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+</div>

@@ -1,0 +1,100 @@
+@import '../../../../assets/scss/dufry-variables';
+
+//.mat-mdc-tab-header
+.mat-mdc-tab-nav-bar.mat-primary {
+	background-color: $dufry-red-600;
+	.mat-mdc-tab-list {
+		flex-grow: unset !important;
+
+		.mat-mdc-tab-links {
+			.mat-mdc-tab-link {
+				min-width: 160px;
+
+				&:not(.mdc-tab--stacked) {
+					height: unset;
+				}
+
+				.mdc-tab__text-label {
+					color: $white;
+					font-family: $regular-font !important;
+					opacity: 0.9;
+					height: 100%;
+					min-height: 48px;
+					align-items: center;
+					letter-spacing: normal;
+
+					.mat-mdc-menu-trigger {
+						display: flex;
+						align-items: center;
+
+						.mat-icon {
+							font-size: 24px;
+						}
+					}
+				}
+
+				&.mdc-tab--active .mdc-tab__text-label {
+					opacity: 0.9;
+					color: $white;
+				}
+
+				&:hover {
+					text-decoration: none;
+					font-weight: 400;
+				}
+
+				.mdc-tab-indicator__content--underline {
+					border: 2px solid $white;
+				}
+
+				.mat-ripple-element {
+					--lm-ripple-color: rgba(0, 0, 0, 0.1);
+					opacity: inherit;
+				}
+			}
+		}
+	}
+	.mat-mdc-tab-header-pagination-chevron {
+		border-color: $white;
+	}
+}
+
+.bg-red-menu {
+	background-color: $dufry-red-600;
+}
+
+.yellow-bell {
+	color: $yellow-golden-300;
+}
+
+.pcm-md-links {
+	display: flex;
+
+	.mat-mdc-tab-link {
+		max-height: 63px;
+		padding: 0 2vw;
+		width: 9.5vw;
+		min-width: 5vw;
+	}
+
+	.mat-ink-bar {
+		width: 9.5vw !important;
+		min-width: 5vw !important;
+	}
+}
+
+.dark-background {
+	background-color: $dufry-dark-grey;
+}
+
+.popover {
+	max-width: none;
+}
+
+.popover-body {
+	text-wrap: nowrap;
+}
+
+app-menu .mat-mdc-tab-nav-bar .mat-mdc-tab-link.more-dots-tab-link {
+	padding-right: 0;
+}

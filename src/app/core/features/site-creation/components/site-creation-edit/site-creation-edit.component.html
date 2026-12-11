@@ -1,0 +1,169 @@
+<div class="wizard-layout">
+	<aside
+		avScroll
+		class="wizard-sidebar"
+		aria-label="Request steps and context"
+		tabindex="0"
+	>
+		@if (isInitialized()) {
+			<app-site-creation-stepper
+				[steps]="wizardSteps()"
+				[activeIndex]="activeIndex()"
+				(stepChange)="onStepChange($event)"
+			/>
+		}
+
+		<app-context-summary
+			title="Request Context"
+			[items]="contextSummaryItems()"
+		></app-context-summary>
+
+		@if (stepSpecificContextSummaryItems().length) {
+			<app-context-summary
+				title="Step Context"
+				[items]="stepSpecificContextSummaryItems()"
+			/>
+		}
+	</aside>
+
+	<section
+		avScroll
+		class="wizard-content"
+		aria-label="Request form"
+		tabindex="0"
+	>
+		@if (isLoading()) {
+			<div class="loading-container">
+				<av-loader
+					[type]="'circular'"
+					loadingLabel="Loading..."
+					size="xs"
+				></av-loader>
+			</div>
+		} @else if (loadFailed()) {
+			<av-alert
+				severity="negative"
+				[closable]="false"
+				role="alert"
+			>
+				{{ saveError() }}
+			</av-alert>
+		} @else {
+			<div>
+				@if (saveError(); as error) {
+					<av-alert
+						severity="negative"
+						[closable]="true"
+						role="alert"
+						(dismissed)="saveError.set(null)"
+					>
+						{{ error }}
+					</av-alert>
+				}
+				@if (draftSaveSucceeded()) {
+					<output class="d-block">
+						<av-alert
+							severity="positive"
+							[closable]="false"
+						>
+							Draft saved successfully.
+						</av-alert>
+					</output>
+				}
+				@if (isReloadingDraft()) {
+					<av-loader
+						[type]="'circular'"
+						loadingLabel="Reloading Draft..."
+						size="xs"
+					></av-loader>
+				} @else {
+					<router-outlet (deactivate)="onStepDeactivated()" />
+				}
+			</div>
+
+			@if (saveError(); as error) {
+				<div class="px-3">
+					<av-alert
+						severity="negative"
+						[closable]="true"
+						role="alert"
+						(dismissed)="saveError.set(null)"
+					>
+						{{ error }}
+					</av-alert>
+				</div>
+			}
+			<div class="wizard-actions px-3">
+				
+			</div>
+		}
+	</section>
+</div>
+
+<av-modal-footer>
+	<div class="wizard-actions">
+		<div class="right-side-actions">
+			@if (canSaveDraft()) {
+				<av-button
+					label="Save as Draft"
+					leftIcon="save"
+					typeSeverity="tertiary"
+					[disabled]="
+						!isInitialized() ||
+						isSavingDraft() ||
+						isSavingStep() ||
+						isChangingStep() ||
+						!isReadyForDraft()
+					"
+					(click)="saveDraft()"
+				></av-button>
+			}
+		</div>
+
+		<div class="left-side-actions">
+			@if (!isFirstStep()) {
+				<av-button
+					label="Back"
+					typeSeverity="secondary"
+					[disabled]="
+						!isInitialized() ||
+						isSavingDraft() ||
+						isSavingStep() ||
+						isSubmitting() ||
+						isChangingStep()
+					"
+					(click)="onBack()"
+				></av-button>
+			} @else {
+				<div></div>
+			}
+
+			@if (isLastStep()) {
+				<av-button
+					label="Submit for Approval"
+					[disabled]="
+						!isInitialized() ||
+						isSavingDraft() ||
+						isSavingStep() ||
+						isSubmitting() ||
+						isChangingStep() ||
+						!isActiveStepValid()
+					"
+					(click)="onWizardSubmit()"
+				></av-button>
+			} @else {
+				<av-button
+					[label]="nextButtonLabel()"
+					[disabled]="
+						!isInitialized() ||
+						isSavingDraft() ||
+						isSavingStep() ||
+						isChangingStep() ||
+						!isActiveStepValid()
+					"
+					(click)="onWizardNext()"
+				></av-button>
+			}
+		</div>
+	</div>
+</av-modal-footer>

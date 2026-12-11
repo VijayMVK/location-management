@@ -1,0 +1,19 @@
+<h1 mat-dialog-title class="mb-0">
+  Select Reason
+</h1>
+
+<mat-dialog-content class="d-flex flex-column">
+  <app-organic-growth-reasons-list [reasons]="groupReasons" [direction]="reasonDirection.GROUP"
+    (reasonSelect)="emitReason($event)">
+  </app-organic-growth-reasons-list>
+  <app-organic-growth-reasons-list [reasons]="countryReasons" [direction]="reasonDirection.COUNTRY"
+    (reasonSelect)="emitReason($event)">
+  </app-organic-growth-reasons-list>
+</mat-dialog-content>
+
+<mat-dialog-actions>
+  <button mat-raised-button color="warn" mat-dialog-close>
+    <fa-icon icon="ban" class="pe-2"></fa-icon>
+    <span>Close</span>
+  </button>
+</mat-dialog-actions>

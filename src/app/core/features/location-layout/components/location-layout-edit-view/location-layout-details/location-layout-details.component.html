@@ -1,0 +1,111 @@
+@if (layoutDetails) {
+  <div class="card widget-card">
+    <h4 class="red">
+      {{ layoutDetails?.versionName }}
+    </h4>
+    <form #layoutDetailForm="ngForm">
+      <div class="row">
+        <div class="col-6">
+          <div class="row">
+            <div class="col-4">
+              <span class="font-size-14 fw-700">
+                Layout Y/N:
+              </span>
+              {{layoutDetails?.layoutYN}}
+            </div>
+            <div class="col-4">
+              <span class="font-size-14 fw-700">
+                File Types:
+              </span>
+              {{layoutDetails?.fileTypes}}
+            </div>
+            <div class="col-4">
+              <span class="font-size-14 fw-700">
+                Layout Size:
+              </span>
+              {{layoutDetails?.filesTotalSize | fileSizeConversion:BYTES:MEGA_BYTES}}
+            </div>
+          </div>
+          <div class="row align-items-end">
+            <div class="col-4">
+              <span class="font-size-14 fw-700">
+                Layout Status:<span class="red">*</span>
+              </span>
+            </div>
+            <div class="col-8">
+              <mat-form-field class="w-100">
+                <mat-select #layoutStatusInput="ngModel" [(ngModel)]="layoutDetails.versionLayoutStatus" [disabled]="isPageInEditMode | isLayoutDetailsFieldDisabled: layoutDetails"
+                  class="select-field-font-size"
+                  name="layoutStatus" placeholder="Please Select" required>
+                  @for (option of layoutStatusOptions; track option) {
+                    <mat-option [value]="option">{{ option }}</mat-option>
+                  }
+                </mat-select>
+                @if (layoutDetails.versionLayoutStatus | isLayoutDetailsClearVisible: isPageInEditMode: layoutDetails) {
+                  <button
+                    (click)="layoutDetails.versionLayoutStatus = null; $event.stopPropagation()"
+                    aria-label="Clear" mat-icon-button
+                    matSuffix>
+                    <mat-icon class="layout-details-close-icon">close</mat-icon>
+                  </button>
+                }
+              </mat-form-field>
+            </div>
+          </div>
+          <div class="row align-items-end">
+            <div class="col-4">
+              <span class="font-size-14 fw-700">
+                Layout & CAD:<span class="red">*</span>
+              </span>
+            </div>
+            <div class="col-8">
+              <mat-form-field class="w-100">
+                <mat-select #cadInput="ngModel" [(ngModel)]="layoutDetails.cad" [disabled]="isPageInEditMode | isLayoutDetailsFieldDisabled: layoutDetails"
+                  class="select-field-font-size"
+                  name="layoutCAD" placeholder="Please Select" required>
+                  @for (option of cadOptions; track option) {
+                    <mat-option [value]="option">{{ option }}</mat-option>
+                  }
+                </mat-select>
+                @if (layoutDetails.cad | isLayoutDetailsClearVisible: isPageInEditMode: layoutDetails) {
+                  <button
+                    (click)="layoutDetails.cad = null; $event.stopPropagation()"
+                    aria-label="Clear" mat-icon-button matSuffix>
+                    <mat-icon class="layout-details-close-icon">close</mat-icon>
+                  </button>
+                }
+              </mat-form-field>
+            </div>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="row">
+            <div class="col-4">
+              <span class="font-size-14 fw-700">
+                Layout Comments:
+              </span>
+            </div>
+            <div class="col-8">
+              <mat-form-field appearance="outline" class="w-100 font-size-14 layout-form-field">
+                <textarea [(ngModel)]="layoutDetails.comments" [disabled]="isPageInEditMode | isLayoutDetailsFieldDisabled: layoutDetails" matInput maxlength="150"
+                name="comments"></textarea>
+              </mat-form-field>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+    <div  class="d-flex justify-content-end pt-3">
+      <button mat-button color="warn" (click)="closeLayoutDetails()">
+        <fa-icon icon="ban"></fa-icon><span class="ps-2">Close</span>
+      </button>
+      @if (isPageInEditMode | isLayoutSaveVisible: layoutDetails) {
+        <button (click)="updateLocationLayout()" [disabled]="!(layoutDetails.cad | isLayoutDetailsValid: layoutDetails.versionLayoutStatus) || layoutDetailForm?.pristine" class="ms-2"
+          color="primary"
+          mat-button>
+          <fa-icon icon="save"></fa-icon><span class="ps-2">Save</span>
+        </button>
+      }
+    </div>
+  </div>
+}

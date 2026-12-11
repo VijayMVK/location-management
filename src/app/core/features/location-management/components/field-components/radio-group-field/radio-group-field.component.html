@@ -1,0 +1,22 @@
+<mat-radio-group
+	id="radio_{{ field()?.formControlName }}"
+	[formControl]="fc"
+	[disabled]="fc.disabled"
+	(change)="onRadioChange(field(), $event)"
+>
+	@for (
+		option of options();
+		track locationManagementTrackByService.trackByVariousProperties(
+			i,
+			option
+		);
+		let i = $index
+	) {
+		<mat-radio-button
+			[value]="option.value"
+			class="me-3"
+		>
+			{{ option[field()!.labelToDisplay!] }}
+		</mat-radio-button>
+	}
+</mat-radio-group>

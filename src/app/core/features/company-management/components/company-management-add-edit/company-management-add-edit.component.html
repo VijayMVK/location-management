@@ -1,0 +1,287 @@
+<div class="tight-container m-3">
+  @for (header of headers; track locationManagementTrackByService.trackById(k, header); let k = $index) {
+    <div>
+      @if (!!requestData) {
+        <div id="header-{{ k }}" [ngClass]="{ 'd-none': k === 1 }">
+          <div class="col-12 d-flex justify-content-between align-items-center">
+            <h4 class="red-border">
+              {{ companyTitle }}
+            </h4>
+            <div class="d-flex">
+              <button id="back" class="action-button" mat-raised-button color="warn" (click)="navigateBack()">
+                <fa-icon icon="arrow-left"></fa-icon>&nbsp; Back
+              </button>
+              <div [matTooltip]="addEditForm | draftTooltip:mandatoryFieldsToSaveAsDraft:fields" matTooltipPosition="above"
+                [matTooltipDisabled]="!(addEditForm | isSaveDisabled:mandatoryFieldsToSaveAsDraft)">
+                <button
+                  id="saveAsDraft"
+                  class="action-button"
+                  mat-raised-button
+                  color="secondary"
+                  (click)="saveCompany(COMPANY_ACTIONS.SAVE_AS_DRAFT)"
+                  [disabled]="addEditForm.pristine || (addEditForm | isSaveDisabled:mandatoryFieldsToSaveAsDraft)"
+                  >
+                  <fa-icon icon="save"></fa-icon>&nbsp; Save
+                </button>
+              </div>
+              @if (isApproveVisible) {
+                <div [matTooltip]="FIELDS_CORRECTLY_FILLED_IN" matTooltipPosition="above"
+                  [matTooltipDisabled]="!(!addEditForm.valid || !!formErrors?.length)">
+                  <button id="approve" class="action-button" mat-raised-button color="primary"
+                    (click)="saveCompany(COMPANY_ACTIONS.APPROVE)" [disabled]="!addEditForm.valid || !!formErrors?.length">
+                    <fa-icon icon="thumbs-up"></fa-icon>&nbsp; Approve
+                  </button>
+                </div>
+              }
+              @if (isSubmitForApprovalVisible) {
+                <div [matTooltip]="FIELDS_CORRECTLY_FILLED_IN" matTooltipPosition="above"
+                  [matTooltipDisabled]="!(!addEditForm.valid || !!formErrors?.length)">
+                  <button id="submitForApproval" class="action-button" mat-raised-button color="primary"
+                    (click)="saveCompany(COMPANY_ACTIONS.SAVE_SUBMITTED)" [disabled]="!addEditForm.valid || !!formErrors?.length">
+                    <fa-icon icon="share-square"></fa-icon>&nbsp; Submit for Approval
+                  </button>
+                </div>
+              }
+            </div>
+          </div>
+          <app-company-management-status [companyId]="companyId" [companyStatus]="requestData?.requestStatus" [expandedTabs]="expandedTabs"></app-company-management-status>
+          <div class="col-12">
+            <lm-jhi-alert></lm-jhi-alert>
+          </div>
+        </div>
+      }
+    </div>
+  }
+  <form [formGroup]="addEditForm" #formDirective="ngForm" class="my-3">
+    <mat-accordion [multi]="true">
+      @for (section of sections; track locationManagementTrackByService.trackByName(i, section); let i = $index) {
+        <mat-expansion-panel
+          #panel
+          id="section.name"
+          class="mb-1 overflow-hidden"
+          [expanded]="expandedTabs[i]"
+          (opened)="expandedTabs[i] = true"
+          (closed)="expandedTabs[i] = false"
+          >
+          <mat-expansion-panel-header (keyup.tab)="panel.open()">
+            <mat-panel-title>
+              {{ section.name }}
+              @if (companyFormService.hasErrorOnGroup(section.name, sections, formErrors)) {
+                <fa-icon
+                  [ngStyle]="{ 'margin-left': '1em', color: 'red' }"
+                  icon="exclamation"
+                  matTooltip="There are validation errors in this section"
+                  matTooltipPosition="right"
+                  >
+                </fa-icon>
+              }
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+          <hr class="mt-0 mb-2" />
+          @for (field of section.fields; track locationManagementTrackByService.trackByField($index, field)) {
+            <div>
+              <div
+                class="row"
+                        [ngClass]="{
+                            'error-cell': field | hasCellError: formErrors : addEditForm,
+                            'greyed-out': field | isCompanyDisabled:requestData:addEditForm:companyManagementFormData
+                        }"
+                >
+                <div class="col-5 col-lg-3 col-xl-2 ps-2 d-flex mt-1 align-items-end">
+                  @if (companyId && requestData?.alreadyInSubmitStatus) {
+                    <span
+                      class="d-flex pe-3"
+                      [ngClass]="field | historyClass"
+                      matTooltip="Show Field History"
+                      matTooltipPosition="above"
+                      (keydown)="($event.key === 'Enter' || $event.key === ' ') && companyManagementHistoryDialogService.openHistoryPopUp(field, dialog, companyId, dialogWidth)"
+                      (click)="companyManagementHistoryDialogService.openHistoryPopUp(field, dialog, companyId, dialogWidth)"
+                      >
+                      <mat-icon class="info-icon">history</mat-icon>
+                    </span>
+                  }
+                  <div
+                    class="d-flex pe-3"
+                    [matTooltip]="field?.tooltip"
+                    matTooltipPosition="above"
+                    >
+                    <mat-icon class="me-2 info-icon">info</mat-icon>
+                  </div>
+                  <span>
+                    {{ field.label }}
+                    @if (field | isCompanyFieldMandatory) {
+                      <span class="red">*</span>
+                    }
+                  </span>
+                </div>
+                <div
+                  class="col-5 col-lg-3 col-xl-4 pe-2 tel-input-container"
+                  [matTooltipDisabled]="!(field | isCompanyDisabled:requestData:addEditForm:companyManagementFormData)"
+                  [matTooltip]="field | dependentFieldTooltip:requestData:addEditForm:fields"
+                  matTooltipPosition="above"
+                  >
+                  @switch (field.inputType) {
+                    @case ('autocomplete') {
+                      <mat-form-field class="w-100">
+                        <input
+                          matInput
+                          jhiLMPreventUnwantedKeys
+                          placeholder="Type to Search"
+                          [matAutocomplete]="generalAutocomplete"
+                          [formControl]="field.formControl"
+                          (focus)="onAutocompleteSearch(field, $event)"
+                          (keyup)="onAutocompleteSearch(field, $event)"
+                          (blur)="onFieldBlur(field, $event, field.formControl.value)"
+                          />
+                          <mat-autocomplete
+                            #generalAutocomplete="matAutocomplete"
+                            (optionSelected)="onFieldChange(field, $event.option)"
+                            [displayWith]="companyFormService.searchDisplayFn"
+                            class="overflow-auto"
+                            >
+                            <div>
+                              @switch (!!field.isGrouped) {
+                                @case (true) {
+                                  <div>
+                                    @for (
+                                      group of companyManagementFormData.autocompleteOptions; track locationManagementTrackByService.trackByVariousProperties($index,
+                                      group)) {
+                                      <mat-optgroup
+                                        [label]="group.groupLetter"
+                                        >
+                                        @for (
+                                          option of group.options; track locationManagementTrackByService.trackByVariousProperties($index,
+                                          option)) {
+                                          <mat-option
+                                            [value]="option"
+                                            >
+                                            {{ field.labelToDisplay ? option[field.labelToDisplay] : option }}
+                                          </mat-option>
+                                        }
+                                      </mat-optgroup>
+                                    }
+                                  </div>
+                                }
+                                @case (false) {
+                                  <div>
+                                    @for (
+                                      option of companyManagementFormData.autocompleteOptions; track locationManagementTrackByService.trackByVariousProperties($index,
+                                      option)) {
+                                      <mat-option
+                                        [value]="option"
+                                        >
+                                        {{ option && field.labelToDisplay ? option[field.labelToDisplay] : option }}
+                                      </mat-option>
+                                    }
+                                  </div>
+                                }
+                              }
+                            </div>
+                          </mat-autocomplete>
+                          @if ((addEditForm.controls[field.field].value | fieldHasValue) && !(field | isCompanyDisabled:requestData:addEditForm:companyManagementFormData)) {
+                            <button
+                              matSuffix
+                              mat-icon-button
+                              aria-label="Clear"
+                              (click)="clearField(field, $event); $event.preventDefault(); $event.stopPropagation()"
+                              >
+                              <mat-icon class="close-icon">close</mat-icon>
+                            </button>
+                          }
+                        </mat-form-field>
+                      }
+                      @case ('dropdown') {
+                        <mat-form-field floatLabel="never" class="w-100">
+                          <mat-label>Select...</mat-label>
+                          <mat-select
+                            #dropdown
+                            (keyup.tab)="dropdown.open()"
+                            class="select-field select-field-font-size"
+                            [compareWith]="companyFormService.compareObjects"
+                            [formControl]="field.formControl"
+                            (selectionChange)="onFieldChange(field, $event); dropdown.close()"
+                            >
+                            @for (
+                              option of companyManagementFormData[field.options]; track locationManagementTrackByService.trackByVariousProperties($index,
+                              option)) {
+                              <mat-option
+                                [value]="option"
+                                >
+                                {{ field.labelToDisplay ? option[field.labelToDisplay] : option }}
+                              </mat-option>
+                            }
+                          </mat-select>
+                          @if ((addEditForm.controls[field.field].value | fieldHasValue) && !(field | isCompanyDisabled:requestData:addEditForm:companyManagementFormData)) {
+                            <button
+                              matSuffix
+                              mat-icon-button
+                              aria-label="Clear"
+                              (click)="clearField(field, $event); $event.stopPropagation()"
+                              >
+                              <mat-icon class="close-icon">close</mat-icon>
+                            </button>
+                          }
+                        </mat-form-field>
+                      }
+                      @case ('phone-input') {
+                        <div class="w-100 tel-input-wrapper-location-management">
+                          <mat-form-field>
+                            <ngx-mat-intl-tel-input
+                              [enableSearch]="true"
+                              [enablePlaceholder]="true"
+                              [formControl]="field.formControl"
+                              (input)="onFieldChange(field, $event)"
+                              separateDialCode
+                              class="tel-input-text-color disabled-dropdown"
+                              [preferredCountries]="[getSelectedCountry()]"
+                              #phoneNumberInput
+                              >
+                            </ngx-mat-intl-tel-input>
+                          </mat-form-field>
+                        </div>
+                      }
+                      @case ('text') {
+                        <mat-form-field class="w-100" floatLabel="never">
+                          <input
+                            matInput
+                            id="{{ field.formControlName }}"
+                            type="text"
+                            [name]="field.field"
+                            (keyup)="onFieldChange(field, $event)"
+                            [formControl]="field.formControl"
+                            (blur)="onFieldBlur(field, $event, field.formControl.value)"
+                            placeholder="Type..."
+                            />
+                          </mat-form-field>
+                        }
+                        @case ('radio') {
+                          <div class="w-100 mat-mdc-form-field">
+                            <mat-radio-group id="radio_{{ field.formControlName }}" [formControl]="field.formControl"
+                              (change)="onFieldChange(field, $event)" class="d-flex">
+                              @for (
+                                option of companyManagementFormData[field.options]; track locationManagementTrackByService.trackByVariousProperties($index,
+                                option)) {
+                                <mat-radio-button [value]="option.value" class="me-3 mt-3">
+                                  {{ option[field.labelToDisplay] }}
+                                </mat-radio-button>
+                              }
+                            </mat-radio-group>
+                          </div>
+                        }
+                      }
+                    </div>
+                  </div>
+                  @if (companyFormService.getFieldError(field, formErrors, !!companyId, addEditForm)) {
+                    <div class="col-lg-4 error-message ps-2 mt-2">
+                        <p class="red my-auto">
+                          <strong class="me-2">Error:</strong>{{ companyFormService.getFieldError(field, formErrors, !!companyId, addEditForm)}}
+                        </p>
+                    </div>
+                  }
+                </div>
+              }
+            </mat-expansion-panel>
+          }
+        </mat-accordion>
+      </form>
+    </div>

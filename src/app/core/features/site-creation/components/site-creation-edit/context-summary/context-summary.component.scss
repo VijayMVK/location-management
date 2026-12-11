@@ -1,0 +1,67 @@
+.context-summary {
+	display: flex;
+	justify-content: flex-start;
+	color: #3e3e3e;
+
+	> div {
+		width: 100%;
+	}
+
+	&__list {
+		display: flex;
+		flex-direction: column;
+		gap: 1.25rem;
+		margin: 0;
+		padding: 1.5rem 0 0;
+		border-top: 1px dashed #c9c9c9;
+		list-style: none;
+	}
+
+	&__item {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		min-width: 0;
+	}
+
+	&__label {
+		font-family: Avolta-Saans-Medium, 'Noto Sans', sans-serif;
+		font-size: 10px;
+		font-weight: 500;
+		letter-spacing: 0.04em;
+		line-height: 18px;
+		text-transform: uppercase;
+	}
+
+	&__value-row {
+		display: flex;
+		gap: 0.625rem;
+		align-items: center;
+		min-width: 0;
+	}
+
+	&__info-icon {
+		display: inline-flex;
+		width: 16.67px;
+		height: 16.67px;
+		flex: 0 0 16.67px;
+		align-items: center;
+		justify-content: center;
+		border: 2px solid currentColor;
+		border-radius: 50%;
+		font-family: Arial, sans-serif;
+		font-size: 0.75rem;
+		font-weight: 700;
+		line-height: 1;
+	}
+
+	&__value {
+		min-width: 0;
+		color: #5e5e5e;
+		font-family: Avolta-Saans-Light, 'Noto Sans', sans-serif;
+		font-size: 14px;
+		font-weight: 300;
+		letter-spacing: 0.04em;
+		line-height: 20px;
+	}
+}

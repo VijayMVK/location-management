@@ -1,0 +1,69 @@
+<div mat-dialog-title class="p-3 d-flex justify-content-between">
+  <h4 class="mb-0 modal-title">
+    Brands associated with location: {{loyaltyData?.storeName}} - {{loyaltyData?.globalCode}}
+  </h4>
+</div>
+<div mat-dialog-content>
+  <p-table #brandsTable [value]="tableRows" [columns]="brandsTableColumns" [scrollable]="true" scrollHeight="200px"
+    [class.has-vertical-scrollbar]="helperService.gridHasVerticalScrollbar(brandsTable)" [resizableColumns]="true"
+    [reorderableColumns]="true" [paginator]="!!tableRows?.length" [rows]="rowsPerPage" [totalRecords]="totalRecords"
+    [rowTrackBy]="rowTrackById" [rowsPerPageOptions]="[10,20,50]" [loading]="loading$ | async">
+    <ng-template pTemplate="header" let-columns>
+      <tr class="header-height">
+        @for (col of columns; track locationManagementTrackByService.trackByField($index, col)) {
+          <th scope="col"
+            class="wrapper-column" pReorderableColumn [pReorderableColumnDisabled]="!col.reorderable" pResizableColumn
+            [pResizableColumnDisabled]="!col.resizable">
+            <div class="d-flex justify-content-between header-wrapper">
+              <div class="header-text">{{col.header}}</div>
+            </div>
+          </th>
+        }
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-columns="columns" let-brand>
+      <tr class="row-height">
+        @for (col of columns; track locationManagementTrackByService.trackByField($index, col)) {
+          <td
+            [ngClass]="{ 'p-resizable-column': col.resizable }">
+            @switch (col.type) {
+              @case ('string') {
+                <div [matTooltip]="brand[col.field]" matTooltipPosition="above">
+                  {{brand[col.field]}}
+                </div>
+              }
+            }
+          </td>
+        }
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="emptymessage">
+      <tr>
+        @if (!tableRows || tableRows?.length === 0) {
+          <td [attr.colspan]="brandsTableColumns?.length" class="no-record-text"
+            >
+            No rows found.
+          </td>
+        }
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="paginatorright" let-state>
+      @if (tableRows && tableRows.length) {
+        <div>
+          <b>
+            {{ brandsTable.first + 1 }} -
+            {{ brandsTable.first + brandsTable.rows > totalRecords ?
+            totalRecords :
+            brandsTable.first + brandsTable.rows }}
+            </b> out of <b>{{totalRecords}}</b>
+            records
+          </div>
+        }
+      </ng-template>
+    </p-table>
+  </div>
+  <div mat-dialog-actions class="p-3 justify-content-center">
+    <button mat-button color="primary" (click)="close()">
+      <fa-icon icon="check" class="me-2"></fa-icon><span>OK</span>
+    </button>
+  </div>

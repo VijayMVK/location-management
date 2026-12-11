@@ -1,0 +1,33 @@
+<div class="tight-container m-3">
+  <div class="d-flex justify-content-between">
+    <h4 class="red-border">
+      {{ countryDescription }}
+    </h4>
+    <div class="d-flex">
+      <button mat-raised-button color="warn" class="action-button me-0" (click)="navigateBack()">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp; Back
+      </button>
+    </div>
+  </div>
+  @if (countryDescription) {
+    <div class="card widget-card">
+      @for (field of fields; track field) {
+        <div>
+          <div class="row">
+            <div class="d-flex col-4 pb-1 align-items-end">
+              <div class="d-flex pe-2" [matTooltip]="field.tooltip" matTooltipPosition="above">
+                <mat-icon class="info-icon">info</mat-icon>
+              </div>
+              <span class="font-size-14">
+                {{ field.label }}
+              </span>
+            </div>
+            <div class="col-5 align-self-center">
+              {{ requestData[field.field] }}
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

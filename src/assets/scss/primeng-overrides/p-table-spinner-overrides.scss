@@ -1,0 +1,10 @@
+@import '../dufry-variables';
+
+.p-component-overlay {
+    background-color: rgba($color: $white, $alpha: 0.7);
+    .p-datatable-loading-icon {
+        color: $dufry-red-600;
+        width: 25px;
+        height: 25px;
+    }
+}

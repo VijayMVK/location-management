@@ -1,0 +1,54 @@
+<aside
+	class="site-creation-timeline-panel"
+	aria-label="Action timeline"
+	[attr.aria-busy]="loading()"
+>
+	<h3>Timeline</h3>
+
+	@if (loading()) {
+		<av-loader
+			type="circular"
+			size="s"
+			loadingLabel="Loading timeline…"
+			labelPosition="right"
+		/>
+	} @else if (error()) {
+		<av-alert
+			severity="negative"
+			title="Timeline unavailable"
+			[closable]="false"
+		>
+			Timeline could not be loaded.
+		</av-alert>
+	} @else if (items().length) {
+		<av-wizard
+			class="site-creation-timeline__wizard"
+			variant="small"
+			orientation="vertical"
+			mode="default"
+			[activeIndex]="0"
+		>
+			@for (item of items(); track item.id) {
+				<av-wizard-step
+					[label]="item.label"
+					[subLabel]="item.subLabel"
+				>
+					<p class="timeline-entry-detail">{{ item.detail }}</p>
+				</av-wizard-step>
+			}
+			<av-wizard-step
+				class="site-creation-timeline__spacer-step"
+				label=""
+				aria-hidden="true"
+			/>
+		</av-wizard>
+	} @else {
+		<av-alert
+			severity="neutral"
+			icon="history"
+			[closable]="false"
+		>
+			No timeline entries available.
+		</av-alert>
+	}
+</aside>

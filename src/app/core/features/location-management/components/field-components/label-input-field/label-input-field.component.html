@@ -1,0 +1,54 @@
+<div class="d-flex align-items-baseline justify-content-between">
+	@if (isHistoryVisible) {
+		<span
+			class="d-flex align-self-center pe-3"
+			[ngClass]="field | locationHistoryClass"
+			matTooltip="Show Field History"
+			matTooltipPosition="above"
+			(keydown)="
+				($event.key === 'Enter' || $event.key === ' ') &&
+					openHistoryPopUp.emit(field)
+			"
+			(click)="openHistoryPopUp.emit(field)"
+		>
+			<mat-icon class="info-icon">history</mat-icon>
+		</span>
+	}
+	@if (isMandatory && field?.label) {
+		<span [innerHTML]="field | fieldLabelWithMandatoryStar | unitSymbol: unitOfMeasure"></span>
+	} @else if (field?.label) {
+		<span [innerHTML]="field.label | unitSymbol: unitOfMeasure"></span>
+	}
+	<span
+		class="d-flex w-50"
+		[ngClass]="{
+			'ps-5': field?.label
+		}"
+	>
+		<mat-form-field class="w-100">
+			<input
+				matInput
+				id="{{ field.formControlName }}"
+				[type]="field.inputType!"
+				[name]="field.field!"
+				[step]="step"
+				[formControl]="fc"
+				(focus)="removeZero.emit($event)"
+				(blur)="fieldBlur.emit($event)"
+				(change)="onFieldChange($event)"
+				[readonly]="field?.readonly"
+				(keydown)="
+					field.inputType === 'number'
+						? HelperService.preventTypingInvalidCharacters(
+								field,
+								$event
+							)
+						: ''
+				"
+				(paste)="fieldPaste.emit($event)"
+				[placeholder]="field | placeholder"
+				(wheel)="$event.preventDefault()"
+			/>
+		</mat-form-field>
+	</span>
+</div>

@@ -1,0 +1,20 @@
+<h1 mat-dialog-title class="mb-0">
+  Warning
+</h1>
+
+<mat-dialog-content>
+<span>Please note that the <strong>Total Size</strong> calculated does not match the current <strong>Total Operational Space.</strong></span>
+<br/>
+<span>In this case, you will be able to save the values and this shop will be marked with a warning.
+</span>
+</mat-dialog-content>
+
+<mat-dialog-actions class="p-3 justify-content-end">
+  <button mat-stroked-button color="warn" [mat-dialog-close]="false">
+    <fa-icon icon="ban"></fa-icon>&nbsp;<span>Cancel</span>
+  </button>
+
+  <button mat-button color="primary" [mat-dialog-close]="true">
+    <fa-icon icon="check"></fa-icon>&nbsp;<span>Proceed</span>
+  </button>
+</mat-dialog-actions>

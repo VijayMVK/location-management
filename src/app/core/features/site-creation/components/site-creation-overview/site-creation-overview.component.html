@@ -1,0 +1,49 @@
+<div class="p-2">
+	<av-page-header
+		title="Site Creation Overview"
+		description="Manage site creation requests"
+	>
+		<av-icon
+			av-page-header-left
+			icon="store"
+			color="var(--avl-color-main-heat)"
+			size="xxl"
+		></av-icon>
+
+		<div
+			av-page-header-right
+			class="d-flex align-items-center gap-4"
+		>
+			@if (canEditSiteRequests) {
+				<av-button
+					typeSeverity="primary"
+					label="New Site Request"
+					(keydown.enter)="newSiteRequest()"
+					(click)="newSiteRequest()"
+				></av-button>
+			}
+		</div>
+	</av-page-header>
+
+	<app-site-creation-dashboard-summary
+		[summary]="dashboardSummary()"
+		[loading]="summaryLoading()"
+		[error]="summaryFailed()"
+		(retry)="loadSummary()"
+	/>
+
+	<div class="row px-2">
+		<app-site-creation-grid
+			[siteCreationRowsPage]="siteCreationRowsPage()"
+			[loading]="rowsLoading()"
+			[selectedTabId]="activeTabId()"
+			[listFilters]="requestListFilters()"
+			(queryChange)="queryRows($event)"
+			(selectedTabChange)="selectTab($event)"
+			(editSiteRequest)="editSiteRequest($event)"
+			(decisionCompleted)="refreshRows()"
+		></app-site-creation-grid>
+	</div>
+</div>
+
+<router-outlet (deactivate)="refreshRows()" />

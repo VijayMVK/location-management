@@ -1,0 +1,490 @@
+<div class="tight-container m-3 location-management-add-edit-page">
+    @for (header of headers; track locationManagementTrackByService.trackById(k, header); let k = $index) {
+        @if (!!store.requestData()) {
+            <div id="header-{{ k }}" [ngClass]="{ 'd-none': k === 1 }">
+                <div class="col-12 d-flex justify-content-between">
+                    <span class="d-flex align-items-baseline">
+                        <h4 class="red-border">
+                            {{ headerLabel }}
+                        </h4>
+                        @if (displayCopyIcon) {
+                            <button mat-icon-button type="button" [matTooltip]="hasBeenCopied ? 'Copied!' : 'Copy To Clipboard'"
+                                matTooltipPosition="above" (click)="copyCodeToClipboard(); $event.stopPropagation()">
+                                <fa-icon icon="copy"></fa-icon>
+                            </button>
+                        }
+                    </span>
+                    <div class="d-flex">
+                        <button id="back" mat-raised-button color="warn" class="action-button" (click)="navigateBack()">
+                            <fa-icon icon="arrow-left"></fa-icon>&nbsp; Back
+                        </button>
+                        <div [matTooltip]="addEditForm | saveAsDraftTooltip: store.requestData(): store.formErrors() : store.fields"
+                            matTooltipPosition="above"
+                            [matTooltipDisabled]="!(addEditForm | saveAsDraft: store.requestData(): store.formErrors())">
+                            @if (isSaveVisible) {
+                                <button id="saveAsDraft" class="action-button" mat-raised-button color="secondary"
+                                    (click)="saveLocation(LOCATION_ACTIONS.SAVE_AS_DRAFT)"
+                                    [disabled]="locationManagementFormDataService.isLoadingCompanies || addEditForm.pristine || (addEditForm | saveAsDraft: store.requestData(): store.formErrors())">
+                                    <fa-icon icon="save"></fa-icon>&nbsp; Save
+                                </button>
+                            }
+                        </div>
+                        <div [matTooltip]="FIELDS_CORRECTLY_FILLED_IN" matTooltipPosition="above"
+                            [matTooltipDisabled]="!isSubmitForApprovalDisabled()">
+                            @if (isSubmitForApprovalVisible) {
+                                <button id="submitForApproval" class="action-button" mat-raised-button color="primary"
+                                    (click)="saveLocation(LOCATION_ACTIONS.SAVE_PENDING_APPROVAL)"
+                                    [disabled]="isSubmitForApprovalDisabled()">
+                                    <fa-icon icon="share-square"></fa-icon>&nbsp; Submit for approval
+                                </button>
+                            }
+                            @if (isApproveVisible) {
+                                <button id="approve" class="action-button" mat-raised-button color="primary"
+                                    (click)="saveLocation(LOCATION_ACTIONS.SAVE_SUBMITTED)" [disabled]="isApproveDisabled()">
+                                    <fa-icon icon="thumbs-up"></fa-icon>&nbsp; Approve
+                                </button>
+                            }
+                        </div>
+
+                        @if (isOtherActionsVisible) {
+                            <button id="actionsMenu" class="ms-1 action-button" mat-raised-button
+                                [matMenuTriggerFor]="otherActionsMenu" color="accent">
+                                <fa-icon icon="tasks"></fa-icon>&nbsp; Other Actions
+                            </button>
+                        }
+                        <mat-menu #otherActionsMenu="matMenu" class="actions-menu">
+                            <button id="return" mat-menu-item (click)="openActionsDialog(LOCATION_ACTIONS.RETURN)">
+                                <fa-icon icon="reply" class="warn"></fa-icon>&nbsp; Return
+                            </button>
+                            <button id="reject" mat-menu-item (click)="openActionsDialog(LOCATION_ACTIONS.REJECT)">
+                                <fa-icon icon="trash-alt" class="accent"></fa-icon>&nbsp;&nbsp; Reject
+                            </button>
+                        </mat-menu>
+                    </div>
+                </div>
+
+                <div class="row my-2 align-items-center">
+                    <div class="col-12 d-flex align-self-center justify-content-end">
+                        <button type="button" (click)="helperService.togglePanels(true, expandedTabs)" mat-raised-button
+                            color="basic" class="expand-collapse-button me-1">
+                            Expand All
+                        </button>
+                        <button type="button" (click)="helperService.togglePanels(false, expandedTabs)" mat-raised-button
+                            color="basic" class="expand-collapse-button">
+                            Collapse All
+                        </button>
+                    </div>
+                </div>
+                @if (isCompanyOutsideSelectedCountry()) {
+                    <div class="d-flex pt-2 pb-2">
+                        <fa-icon icon="exclamation" class="red"></fa-icon>&nbsp;&nbsp;<i>{{ COMPANY_NOT_PRESENT }}</i>
+                    </div>
+                }
+                @if (countryHasNoBranches() && addEditForm.get('businessType')?.value !== BUSINESS_TYPE.FB) {
+                    <div class="d-flex pt-2 pb-2">
+                        <fa-icon icon="exclamation" class="red"></fa-icon>&nbsp;&nbsp;<i>{{ COUNTRY_HAS_NO_BRANCHES }}</i>
+                    </div>
+                }
+                <div class="col-12">
+                    <lm-jhi-alert></lm-jhi-alert>
+                </div>
+            </div>
+        }
+    }
+
+    <form [formGroup]="addEditForm" class="my-3">
+        @if (store.locationId()) {
+            <div class="row mb-2">
+                <div class="col-7">
+                    <div class="row">
+                        <div class="p-2 col-md-3 dark-frozen-field text-center">Request Status</div>
+                        <div class="p-2 col-md-9 bright-frozen-field d-flex justify-content-center align-items-center">
+                            {{ store.requestData()?.requestStatus | removeUnderscorePipe }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+
+        @if (isReasonDisplayed()) {
+            <div class="row mb-2">
+                <div class="col-7">
+                    <div class="row">
+                        <div class="p-2 col-md-3 dark-frozen-field d-flex justify-content-center align-items-center">Reason
+                        </div>
+                        @if (!reasonsList.length) {
+                            <div>
+                                <ng-container [ngTemplateOutlet]="noReasonsSpan"></ng-container>
+                            </div>
+                        } @else {
+                            <div>
+                                <ng-container [ngTemplateOutlet]="reasonsSpan"></ng-container>
+                            </div>
+                        }
+                        <ng-template #noReasonsSpan>
+                            <div class="p-2 col-md-9 bright-frozen-field d-flex justify-content-center align-items-center">
+                                No Reason</div>
+                        </ng-template>
+                        <ng-template #reasonsSpan>
+                            <div class="p-2 col-md-9 bright-frozen-field d-flex justify-content-center align-items-center"
+                                matTooltip="Click to see more" matTooltipPosition="above"
+                                [matTooltipDisabled]="!hasMoreThanOneReason()"
+                                [class.cursor-pointer]="hasMoreThanOneReason()"
+                                (keydown)="($event.key === 'Enter' || $event.key === ' ') && showAllReasons()"
+                                (click)="showAllReasons()">
+                                <b>{{ reasonsList[0].label }}:</b>&nbsp;<i>{{ reasonsList[0].reasonMessage }}</i>
+                            </div>
+                        </ng-template>
+                    </div>
+                </div>
+            </div>
+        }
+
+        <mat-accordion [multi]="true">
+            @for (section of sections; track locationManagementTrackByService.trackByName(i, section); let i = $index) {
+                <mat-expansion-panel #panel
+                    [id]="section.name" class="mb-1 overflow-hidden" [expanded]="expandedTabs[i]"
+                    (opened)="expandedTabs[i] = true" (closed)="expandedTabs[i] = false">
+                    <mat-expansion-panel-header (keyup.tab)="panel.open()">
+                        <mat-panel-title>
+                            {{ section.name }}
+                            @if (section | hasLocationGroupError: store.formErrors()) {
+                                <fa-icon [ngStyle]="{ 'margin-left': '1em' }" class="red" icon="exclamation"
+                                    matTooltip="There are validation errors in this section" matTooltipPosition="right">
+                                </fa-icon>
+                            }
+                        </mat-panel-title>
+                    </mat-expansion-panel-header>
+
+                    <hr class="mt-0 mb-2" />
+
+                    @switch (section.name) {
+                        @case (LOCATION_SCHEDULE_SECTION_NAME) {
+                            <app-location-schedule-section
+                                #locationScheduleSectionRef
+                                [fields]="section.fields"
+                                [addEditForm]="addEditForm"
+                                [isFieldDisabled]="isFieldDisabled"
+                                [workingDaysDataSource]="workingDaysDataSource"
+                                (openHistoryPopUp)="openHistoryPopUp($event)"
+                                (fieldChange)="onFieldChange($event.field!, $event.eventValue)"
+                                (clearField)="clearField($event.field, $event.event)"
+                                (clearFieldIfHidden)="clearFieldIfHidden($event)"
+                                (locationScheduleReady)="onLocationScheduleReady()">
+                            </app-location-schedule-section>
+                        }
+                        @case (LOCATION_CHARACTERISTICS_SECTION_NAME) {
+                            <app-location-characteristics-section
+                                #locationCharacteristicsSectionRef
+                                [fields]="section.fields"
+                                [addEditForm]="addEditForm"
+                                [isFieldDisabled]="isFieldDisabled"
+                                (openHistoryPopUp)="openHistoryPopUp($event)"
+                                (fieldChange)="onFieldChange($event.field, $event.eventValue)"
+                                (fieldBlur)="
+                                    onFieldBlur(
+                                        $event.field!,
+                                        $event.event
+                                    )
+                                "
+                                (subFieldChange)="onFieldChange($event.subfield!, $event.event)"
+                                (fieldPaste)="onFieldPaste($event.subfield!, $event.event)"
+                                (locationCharacteristicsReady)="onLocationCharacteristicsReady()"
+                            >
+                            </app-location-characteristics-section>
+                        }
+                        @case (LOCATION_REPORTING_ATTRIBUTES_SECTION_NAME) {
+                            <app-lm-reporting-attributes
+                                #reportingAttributesSectionRef
+                                [fields]="section.fields"
+                                [addEditForm]="addEditForm"
+                                [isFieldDisabled]="isFieldDisabled"
+                                (openHistoryPopUp)="openHistoryPopUp($event)"
+                                (fieldChange)="onFieldChange($event.field, $event.eventValue)"
+                                (fieldBlur)="onFieldBlur($event.field!, $event.event)"
+                                (subFieldChange)="onFieldChange($event.subfield!, $event.event)"
+                                (fieldPaste)="onFieldPaste($event.subfield!, $event.event)"
+                                (clearField)="clearField($event.field, $event.event)"
+                                (reportingAttributesReady)="onReportingAttributesReady()"
+                            >
+                            </app-lm-reporting-attributes>
+                        }
+                        @default {
+                            <div *ngFor="let field of section.fields; trackBy: locationManagementTrackByService.trackByField">
+                                @if (locationManagementVisibilityService.isFieldVisible(field, store.requestData(),
+                                store.isFormInFinalStatus(), addEditForm)) {
+                                    <div class="row" [ngClass]="{
+                                                'error-cell': field | hasLocationCellError: store.formErrors() : addEditForm,
+                                                'warning-cell': field.warning,
+                                                'greyed-out': isFieldDisabled(field) && !field.subFields,
+                                                'greyed-out-parent-field': isFieldDisabled(field) && field.subFields,
+                                                'align-items-baseline': field.saveType === 'object',
+                                                'align-items-center': field?.field === 'globalName'
+                                            }">
+                                        <div class="col-6 col-lg-4 col-xl-3 ps-2 d-flex mt-1 align-items-end"
+                                            [ngClass]="{'mb-2': field?.inputType === 'radio',
+                                                    'align-items-start mt-4 pt-1': field.inputType === 'groupOfLocationRelationInputTexts',
+                                                    'align-items-end': field.inputType !== 'groupOfLocationRelationInputTexts'}">
+                                            <ng-container [ngSwitch]="field.inputType">
+                                                <ng-container *ngSwitchCase="'time-schedule'">
+                                                    <div class="ms-3">
+                                                        <p-checkbox [binary]="true" [formControl]="field.subFields[2].formControl"
+                                                            (onChange)="onFieldChange(field, $event)"></p-checkbox>
+                                                    </div>
+                                                    <span>
+                                                        {{ field.label }}
+                                                    </span>
+                                                </ng-container>
+
+                                                <ng-container *ngSwitchDefault>
+                                                    @if (store.isHistoryVisible()) {
+                                                        <span class="d-flex pe-3" [ngClass]="field | locationHistoryClass"
+                                                            matTooltip="Show Field History" matTooltipPosition="above"
+                                                            (keydown)="($event.key === 'Enter' || $event.key === ' ') && openHistoryPopUp(field)"
+                                                            (click)="openHistoryPopUp(field)">
+                                                            <mat-icon class="info-icon">history</mat-icon>
+                                                        </span>
+                                                    }
+                                                    <div class="d-flex pe-3" [matTooltip]="field.tooltip"
+                                                        matTooltipPosition="above">
+                                                        <span [ngSwitch]="!!field.extendedTooltip">
+                                                            <div *ngSwitchCase="true" class="d-flex">
+                                                                <mat-icon class="info-icon cursor-pointer"
+                                                                    (click)="locationManagementTooltipService.fetchTooltipOptions(addEditForm, field)"
+                                                                    (keypress)="locationManagementTooltipService.fetchTooltipOptions(addEditForm, field)">launch</mat-icon>
+                                                            </div>
+                                                            <div *ngSwitchCase="false" class="d-flex">
+                                                                <mat-icon class="info-icon">info</mat-icon>
+                                                            </div>
+                                                        </span>
+                                                    </div>
+
+                                                    @if (store.isMandatoryStarDisplayed(field)) {
+                                                        <span [innerHTML]="field | fieldLabelWithMandatoryStar"></span>
+                                                    } @else {
+                                                        {{ field.label }}
+                                                    }
+                                                    @if (field.hasRecommendation) {
+                                                        <fa-icon (click)="overlayPanel.toggle($event)"
+                                                            class="event-shop cursor-help info-icon ms-2" icon="warning"
+                                                            (keydown)="($event.key === 'Enter' || $event.key === ' ') && overlayPanel.toggle($event)"></fa-icon>
+                                                    }
+                                                </ng-container>
+                                            </ng-container>
+                                        </div>
+
+                                        <div [ngClass]="{'d-flex align-items-end pt-3': field.inputType === 'radio'}"
+                                            class="col-5 col-lg-5 col-xl-4 pe-2">
+
+                                            <div [ngSwitch]="field.inputType" class="d-flex tel-input-container"
+                                                [ngClass]="{ 'flex-column': !field.adjacentField }"
+                                                [matTooltipDisabled]="!isFieldDisabled(field)" [matTooltip]="field | locationFieldTooltip: store.requestData() : addEditForm"
+                                                matTooltipPosition="above">
+
+                                                <!--
+                                                    onSwitchInputType is used primarly for field: 'localShopCode'
+                                                    You can switch from defaultInput field
+                                                -->
+                                                <app-dropdown-field *ngSwitchCase="'dropdown'"
+                                                    [field]="field"
+                                                    [isFieldDisabled]="isFieldDisabled(field)"
+                                                    [canSwitchInputType]="isSwitchVisible(field) && !isFieldDisabled(field)"
+                                                    (fieldChange)="onFieldChange($event.field, $event.eventValue)"
+                                                    (fieldBlur)="onFieldBlur($event.field!, $event.event)"
+                                                    (clearField)="clearField($event.field, $event.event)"
+                                                    (switchInputType)="changeVariableInputField(field.field!, 'text'); clearField(field)">
+                                                </app-dropdown-field>
+
+                                                <ng-container *ngSwitchCase="'autocomplete'">
+                                                    @if (field.isGrouped) {
+                                                        <app-grouped-autocomplete-field
+                                                            [field]="field"
+                                                            [isFieldDisabled]="(isFieldDisabled)"
+                                                            (fieldChange)="onFieldChange($event.field, $event.eventValue, $event.index)"
+                                                            (clearField)="clearField($event.field, $event.event)"
+                                                        >
+                                                        </app-grouped-autocomplete-field>
+                                                    } @else {
+                                                        <app-autocomplete-field
+                                                            [field]="field"
+                                                            [options]="locationManagementFormDataService.getOptions(field)"
+                                                            [isFieldDisabled]="(isFieldDisabled)"
+                                                            (fieldChange)="onFieldChange($event.field, $event.eventValue, $event.index)"
+                                                            (autocompleteSearch)="callFieldOnSearchMethod($event.field, $event.event)"
+                                                            (clearField)="clearField($event.field, $event.event)"
+                                                        >
+                                                        </app-autocomplete-field>
+                                                    }
+                                                </ng-container>
+
+                                                <div *ngSwitchCase="'multiple-lines'">
+                                                    <div *ngFor="let control of field.formControl?.controls; let k = index" [ngClass]="{
+                                                                'error-cell': field | hasLocationCellError: store.formErrors() : addEditForm : k,
+                                                                'warning-cell': field.warning
+                                                            }">
+                                                        <mat-form-field class="w-100 close-btn">
+                                                            <input id="{{ field.formControlName }}-{{ k }}"
+                                                                [formControl]="(field.formControl?.controls)[k]" matInput
+                                                                [type]="field.inputType"
+                                                                (blur)="onFieldBlur(field, $event)"
+                                                                (keyup)="onFieldChange(field, $event)" [readonly]="field?.readonly"
+                                                                (keydown)="
+                                                                        field.inputType === 'number'
+                                                                            ? helperService.preventTypingInvalidCharacters(field, $event)
+                                                                            : ''
+                                                                    " (paste)="onFieldPaste(field, $event, k)"
+                                                                [placeholder]="field | placeholder" />
+                                                            @if (hasMultipleFormControls(field)) {
+                                                                <button mat-icon-button color="secondary" matSuffix aria-label="Clear"
+                                                                    (click)="removeControl(field, k)">
+                                                                    <mat-icon class="close-icon">delete_forever</mat-icon>
+                                                                </button>
+                                                            }
+                                                        </mat-form-field>
+
+                                                        <div class="error-message ps-2 mt-2">
+                                                            <app-field-error-message
+                                                                [field]="field"
+                                                                [addEditForm]="addEditForm"
+                                                                [index]="k">
+                                                            </app-field-error-message>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="w-100" *ngSwitchCase="'multiselect'">
+                                                    <ng-select id="multiselect{{ field.formControlName }}" #ngSelect class="ng-select"
+                                                        [bindValue]="field.bindValue" bindLabel="label" multiple="true"
+                                                        [placeholder]="field | placeholder"
+                                                        [items]="locationManagementFormDataService[field.options]"
+                                                        [virtualScroll]="true" [closeOnSelect]="false"
+                                                        [compareWith]="locationFormService.compareObjects" appendTo="body"
+                                                        [clearOnBackspace]="false" [clearSearchOnAdd]="true"
+                                                        [formControl]="field.formControl" (change)="onFieldChange(field, $event)"
+                                                        (focus)="onMultiselectSearch(field, '')"
+                                                        (search)="onMultiselectSearch(field, $event)">
+                                                        <ng-template ng-header-tmp>
+                                                            <mat-checkbox (change)="selectDeselectAll(field, $event)"
+                                                                [checked]="field | locationAllOptionsSelected: store.requestData() : addEditForm : numberOfTotalBrands : numberOfTotalFbBrands">
+                                                                {{ (field | locationAllOptionsSelected: store.requestData() : addEditForm : numberOfTotalBrands : numberOfTotalFbBrands) ? 'Deselect' : 'Select' }} All
+                                                            </mat-checkbox>
+                                                        </ng-template>
+                                                        <ng-template ng-option-tmp let-item="item">
+                                                            <mat-checkbox [checked]="field | locationOptionSelected: item : store.requestData() : addEditForm : numberOfTotalBrands : numberOfTotalFbBrands"> </mat-checkbox>
+                                                            <span class="ps-1">{{ item.label }}</span>
+                                                        </ng-template>
+                                                        <ng-template ng-multi-label-tmp let-items="items">
+                                                            <div class="ng-value">
+                                                                <span class="ng-value-label">{{
+                                                                    items.length > 1 ? items.length + ' items selected' :
+                                                                    items[0].label
+                                                                    }}</span>
+                                                            </div>
+                                                        </ng-template>
+                                                    </ng-select>
+                                                </div>
+
+                                                <div class="w-100" *ngSwitchCase="'radio'">
+                                                    <app-radio-group-field
+                                                        [field]="field"
+                                                        [options]="locationManagementFormDataService[field.options]"
+                                                        (fieldChange)="onFieldChange($event.field, $event.eventValue, $event.index)"
+                                                    ></app-radio-group-field>
+                                                </div>
+
+                                                <div class="w-100 top-spacing" *ngSwitchCase="'checkbox'">
+                                                    <mat-checkbox [formControl]="field.formControl" [disabled]="field.formControl?.disabled">
+                                                        {{ locationManagementFormDataService[field.options][field.labelToDisplay] }}
+                                                    </mat-checkbox>
+                                                </div>
+
+                                                <div class="w-100" *ngSwitchCase="'locationRelationInputText'">
+                                                    <ng-container
+                                                        *ngTemplateOutlet="locationRelationFieldTemplate; context: { value: field?.formControl?.value?.[0]?.linkedLocationName  }"></ng-container>
+                                                </div>
+                                                <div class="w-100" *ngSwitchCase="'groupOfLocationRelationInputTexts'">
+                                                    @if (field?.formControl?.value?.length) {
+                                                        <ng-container *ngFor="
+                                                                let child of field.formControl.value;
+                                                                trackBy: locationManagementTrackByService.trackByVariousProperties
+                                                            ">
+                                                            <ng-container
+                                                                *ngTemplateOutlet="locationRelationFieldTemplate; context: { value: child?.linkedLocationName }"></ng-container>
+                                                        </ng-container>
+                                                    } @else {
+                                                        <ng-container
+                                                            *ngTemplateOutlet="locationRelationFieldTemplate; context: { value: '' }"></ng-container>
+                                                    }
+                                                </div>
+                                                <ng-template #locationRelationFieldTemplate let-value="value">
+                                                    <mat-form-field class="w-100">
+                                                        <input matInput type="text" [value]="value" disabled class="greyed-out pt-1"/>
+                                                    </mat-form-field>
+                                                </ng-template>
+
+                                                <!--
+                                                    onSwitchInputType is used primarly for field: 'localShopCode'
+                                                    You can switch from defaultInput field.
+
+                                                    Consider refactoring this part into a `switchable-input-field`
+                                                -->
+                                                <app-default-input-field
+                                                    *ngSwitchDefault
+                                                    [field]="field"
+                                                    [canSwitchInputType]="isSwitchVisible(field) && !isFieldDisabled(field)"
+                                                    (removeZero)="removeZero($event, addEditForm, field)"
+                                                    (fieldBlur)="onFieldBlur(field, $event)"
+                                                    (fieldChange)="onFieldChange(field, $event)"
+                                                    (fieldPaste)="onFieldPaste(field, $event)"
+                                                    (switchInputType)="changeVariableInputField(field.field!, FormHelper.getInitialInputTypeByField(field));
+                                                                        clearField(field);
+                                                                        $event.stopPropagation()"
+                                                    (preventTypingOverMaxSize)="preventTypingOverMaxSize($event, field)"
+                                                >
+                                                </app-default-input-field>
+
+                                                @if (field.hint) {
+                                                    <span [ngClass]="{ 'red': isLengthExceeded }"
+                                                        class="text-end font-size-12">{{this[field.hint]}}</span>
+                                                }
+                                                @if (section?.fields | getAdjacentField:field?.adjacentField) {
+                                                    <mat-checkbox class="w-100 mt-4 ms-4 d-flex"
+                                                        [formControl]="(section?.fields | getAdjacentField:field?.adjacentField).formControl"
+                                                        (change)="onAdjacentFieldChange(section?.fields, field?.field, field?.adjacentField)">
+                                                        {{ (section?.fields | getAdjacentField:field?.adjacentField).label }}
+                                                    </mat-checkbox>
+                                                }
+                                            </div>
+                                        </div>
+
+                                        <div class="col-1" [ngSwitch]="field.inputType">
+                                            <div *ngSwitchCase="'multiple-lines'">
+                                                <button id="multipleLines_{{ field.formControlName }}" mat-raised-button color="primary"
+                                                    class="btn-sm" type="button" (click)="addControl(field)"
+                                                    [disabled]="hasEmptyControl(field)">
+                                                    <fa-icon icon="plus"></fa-icon>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    @if (!isFieldDisabled(field)) {
+                                        <div class="col-lg-12 error-message d-flex ps-2 mt-2">
+                                            <app-field-error-message
+                                                [field]="field"
+                                                [addEditForm]="addEditForm">
+                                            </app-field-error-message>
+                                        </div>
+                                    }
+                                }
+                            </div>
+                        }
+                    }
+                </mat-expansion-panel>
+            }
+        </mat-accordion>
+    </form>
+    <p-overlayPanel #overlayPanel appendTo="body">
+        <jhi-location-management-global-name-overlay></jhi-location-management-global-name-overlay>
+    </p-overlayPanel>
+</div>

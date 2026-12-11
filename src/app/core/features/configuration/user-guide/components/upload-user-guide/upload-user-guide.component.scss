@@ -1,0 +1,45 @@
+@import 'src/app/core/features/configuration/user-guide/components/user-guide-main-page.component.scss';
+
+.user-guide-title {
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: $night-900;
+}
+
+.user-guide-description {
+    font-size: 1rem;
+    margin-bottom: 2rem;
+    color: $night-900;
+}
+
+.upload-icon {
+    font-size: 80px;
+    width: 80px;
+    height: 80px;
+    color: $night-900;
+    line-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+.file-drop-container {
+    border: 2px dashed $blue-sea;
+    border-radius: 10px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    background: $night-50;
+    cursor: pointer;
+    transition: border-color 0.2s, box-shadow 0.2s;
+
+    &.active {
+        border-color: $blue-sea-500;
+        background: $night-100;
+        box-shadow: 0 0 6px $blue-sea-500;
+    }
+}
+
+.fixed-width {
+    width: 500px;
+}

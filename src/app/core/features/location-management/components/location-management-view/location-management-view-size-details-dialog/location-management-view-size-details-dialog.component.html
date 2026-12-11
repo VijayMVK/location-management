@@ -1,0 +1,47 @@
+<p-overlayPanel #operationalSizeHelpOverlay appendTo="body">
+    <div class="font-size-12">
+        @for (operationalSizeTooltip of TOTAL_OPERATIONAL_SIZE_TOOLTIP; track operationalSizeTooltip) {
+        <p>{{ operationalSizeTooltip }}</p>
+        }
+    </div>
+</p-overlayPanel>
+<div mat-dialog-title class="pt-0 pb-0 mb-0">
+    <div class="d-flex justify-content-between align-items-center w-100">
+        <h5 class="mb-0">
+            Location Size Details
+        </h5>
+        <div class="d-flex">
+            <div class="d-flex align-items-center me-2">
+                <mat-icon (click)="operationalSizeHelpOverlay?.toggle($event)" (keypress)="operationalSizeHelpOverlay?.toggle($event)"
+                    class="yellow-color me-1 info-icon cursor-help">help
+                </mat-icon>
+                <div class="fw-700 red font-size-14">
+                    <span>Total Operational Size:</span>
+                    <span>
+                        {{ totalOperationalDisplay | number: '1.2-2' }}
+                        <span [innerHTML]="'m<sup>2</sup>' | unitSymbol: unitOfMeasure"></span>
+                    </span>
+                    <span [ngClass]="displayedDifferenceClass"> &nbsp;&nbsp;{{ displayedDifference }} </span>
+                </div>
+            </div>
+
+            <button mat-icon-button aria-label="close dialog" mat-dialog-close>
+                <mat-icon class="dialog-close-btn">close</mat-icon>
+            </button>
+        </div>
+    </div>
+</div>
+
+<div mat-dialog-content class="pt-0">
+    @if(isBusinessTypeFB) {
+        <jhi-location-size-panel-fb [locationSqmData]="locationSqmData"
+            [openingMode]="RIGHT_PANEL_OPENING_MODS.VIEW" [unitOfMeasure]="unitOfMeasure">
+        </jhi-location-size-panel-fb>
+    } @else {
+        <jhi-location-size-right-panel-data-content [locationSqmData]="locationSqmData" [unitOfMeasure]="unitOfMeasure">
+        </jhi-location-size-right-panel-data-content>
+    }
+</div>
+<div mat-dialog-actions class="p-3 justify-content-end">
+    <button mat-button color="primary" mat-dialog-close><fa-icon icon="check"></fa-icon>&nbsp;<span>OK</span></button>
+</div>

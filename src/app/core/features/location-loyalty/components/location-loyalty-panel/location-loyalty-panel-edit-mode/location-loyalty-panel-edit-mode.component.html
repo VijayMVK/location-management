@@ -1,0 +1,218 @@
+<div class="main-container">
+  <p-scrollPanel class="scroll-container">
+    @if (loyaltyForm) {
+      <form [formGroup]="loyaltyForm" class="loyalty-form font-size-14">
+        <div class="row">
+          <div class="d-flex justify-content-between mb-4 p-0">
+            <div class="d-flex col-7 pe-3">
+              <span class="text-nowrap mt-4 fw-700 text-start pe-5">Loyalty Participation:</span>
+              <mat-form-field class="font-size-14 w-100 ps-4">
+                <input matInput formControlName="loyaltyParticipation" [matAutocomplete]="loyaltyParticipationAutocomplete"
+                  placeholder="Type to Search" (keyup)="getLoyaltyParticipationOptions($event)"
+                  (focus)="getLoyaltyParticipationOptions($event)" (blur)="loyaltyParticipationBlur()"
+                  id="loyaltyParticipation">
+                  <mat-autocomplete #loyaltyParticipationAutocomplete="matAutocomplete">
+                    @for (option of loyaltyParticipationOptions; track option) {
+                      <mat-option [value]="option" [matTooltip]="option" matTooltipPosition="right">{{option}}</mat-option>
+                    }
+                  </mat-autocomplete>
+                  @if (loyaltyForm.controls['loyaltyParticipation']?.value) {
+                    <button matSuffix mat-icon-button aria-label="Clear" (click)="clearLoyaltyParticipation($event)">
+                      <mat-icon class="close-icon">close</mat-icon>
+                    </button>
+                  }
+                </mat-form-field>
+              </div>
+              @if (!(loyaltyForm.controls['loyaltyParticipation']?.value | loyaltyNoParticipation)) {
+                <div class="d-flex col-5">
+                  <span class="text-nowrap mt-4 fw-700 text-start pe-4">Insert Date Club Avolta:</span>
+                  <mat-form-field>
+                    <input matInput readonly [matDatepicker]="picker" formControlName="insertDateClubAvolta"
+                      (click)="picker.open()">
+                      <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                      @if (loyaltyForm.controls['insertDateClubAvolta']?.value) {
+                        <button matSuffix mat-icon-button aria-label="Clear"
+                          (click)="loyaltyForm.controls['insertDateClubAvolta']?.setValue(null); $event.stopPropagation()">
+                          <mat-icon class="close-icon">close</mat-icon>
+                        </button>
+                      }
+                      <mat-datepicker #picker></mat-datepicker>
+                    </mat-form-field>
+                  </div>
+                }
+              </div>
+              <div class="mb-3 col-3 mt-4 fw-700 text-start">
+                Participating Partner Program(s):
+              </div>
+              <div class="mb-3 mt-2 col-9">
+                <ng-select [items]="partnerPrograms" bindLabel="code" formControlName="partnerPrograms"
+                  [multiple]="true" placeholder="Select partner programs" class="ng-select" [virtualScroll]="true"
+                  [closeOnSelect]="false" appendTo="body" [clearOnBackspace]="false" [clearSearchOnAdd]="true">
+                  <ng-template ng-header-tmp>
+                    <mat-checkbox
+                      (change)="loyaltyForm.get('partnerPrograms')?.setValue($event.checked ? partnerPrograms : [])"
+                      [checked]="loyaltyForm.controls['partnerPrograms']?.value | allLookupsSelected: partnerPrograms">
+                      {{ (loyaltyForm.controls['partnerPrograms']?.value | allLookupsSelected: partnerPrograms) ? 'Deselect' : 'Select' }} All
+                    </mat-checkbox>
+                  </ng-template>
+                  <ng-template ng-option-tmp let-item="item">
+                    <mat-checkbox [checked]="loyaltyForm.controls['partnerPrograms']?.value | lookupSelected: item"></mat-checkbox>
+                    <span class="ps-1">{{ item?.code }}</span>
+                  </ng-template>
+                  <ng-template ng-multi-label-tmp let-items="items">
+                    <div class="ng-value">
+                      <span class="ng-value-label">
+                        {{items?.length > 1 ? items?.length + ' items selected' : items[0]?.code}}
+                      </span>
+                    </div>
+                  </ng-template>
+                </ng-select>
+              </div>
+              <div class="col-3 fw-700 text-start">
+                Location Long Description:
+              </div>
+              <div class="col-9">
+                <textarea class="form-control" rows="3" formControlName="locationLongDescription"></textarea>
+                @if (loyaltyForm.controls['locationLongDescription']?.hasError('maxlength')) {
+                  <span class="float-left font-size-14 red"
+                    >
+                    The maximum allowed length is 1000 characters.
+                  </span>
+                }
+                <span class="float-right font-size-12"
+                  [ngClass]="{'fw-bold': loyaltyForm.controls['locationLongDescription']?.hasError('maxlength'),'red': loyaltyForm.controls['locationLongDescription']?.hasError('maxlength')}">
+                  {{ loyaltyForm.controls['locationLongDescription']?.value?.length || 0}}/1000
+                </span>
+              </div>
+              <div class="mb-3 col-3 mt-4 fw-700 text-start">
+                Location Phone:
+              </div>
+              <div class="mb-3 col-9">
+                <mat-form-field>
+                  <input matInput type="text" formControlName="locationPhone" />
+                </mat-form-field>
+              </div>
+              <div class="mb-3 col-3 mt-4 fw-700 text-start">
+                Dietary Type:
+              </div>
+              <div class="mb-3 mt-2 col-9">
+                <ng-select [items]="dietaryTypes" bindLabel="code" formControlName="dietaryTypes"
+                  [multiple]="true" placeholder="Select dietary types" class="ng-select" [virtualScroll]="true"
+                  [closeOnSelect]="false" appendTo="body" [clearOnBackspace]="false" [clearSearchOnAdd]="true">
+                  <ng-template ng-header-tmp>
+                    <mat-checkbox
+                      (change)="loyaltyForm.get('dietaryTypes')?.setValue($event.checked ? dietaryTypes : [])"
+                      [checked]="loyaltyForm.controls['dietaryTypes']?.value | allLookupsSelected: dietaryTypes">
+                      {{ (loyaltyForm.controls['dietaryTypes']?.value | allLookupsSelected: dietaryTypes) ? 'Deselect' : 'Select' }} All
+                    </mat-checkbox>
+                  </ng-template>
+                  <ng-template ng-option-tmp let-item="item">
+                    <mat-checkbox [checked]="loyaltyForm.controls['dietaryTypes']?.value | lookupSelected: item"></mat-checkbox>
+                    <span class="ps-1">{{ item?.code }}</span>
+                  </ng-template>
+                  <ng-template ng-multi-label-tmp let-items="items">
+                    <div class="ng-value">
+                      <span class="ng-value-label">
+                        {{items?.length > 1 ? items?.length + ' items selected' : items[0]?.code}}
+                      </span>
+                    </div>
+                  </ng-template>
+                </ng-select>
+              </div>
+              <div class="col-3 fw-700 text-start mt-2">
+                Pre-Order:
+              </div>
+              <div class="col-9">
+                <mat-radio-group formControlName="preOrder" class="radio-group">
+                  <mat-radio-button [value]="true">Yes</mat-radio-button>
+                  <mat-radio-button [value]="false">No</mat-radio-button>
+                </mat-radio-group>
+              </div>
+              @if (loyaltyForm.controls['preOrder']?.value) {
+                <div class="col-3 fw-700 text-start mt-3">
+                  Pre-Order URL:
+                </div>
+                <div class="col-9 mt-3">
+                  <textarea class="form-control" rows="3" formControlName="preorderUrl"></textarea>
+                  @if (loyaltyForm.controls['preorderUrl']?.hasError('maxlength')) {
+                    <span class="float-left font-size-14 red">
+                      The maximum allowed length is 1000 characters.
+                    </span>
+                  }
+                  <span class="float-right font-size-12"
+                    [ngClass]="{'fw-bold': loyaltyForm.controls['preorderUrl']?.hasError('maxlength'),'red': loyaltyForm.controls['preorderUrl']?.hasError('maxlength')}">
+                    {{ loyaltyForm.controls['preorderUrl']?.value?.length || 0 }}/1000
+                  </span>
+                </div>
+              }
+              <div class="col-3 fw-700 text-start" [ngClass]="{'mt-3': loyaltyForm.controls['preOrder']?.value}">
+                Menu URL:
+              </div>
+              <div class="col-9" [ngClass]="{'mt-3': loyaltyForm.controls['preOrder']?.value}">
+                <textarea class="form-control" rows="3" formControlName="menuUrl"></textarea>
+                @if (loyaltyForm.controls['menuUrl']?.hasError('maxlength')) {
+                  <span class="float-left font-size-14 red">
+                    The maximum allowed length is 1000 characters.
+                  </span>
+                }
+                <span class="float-right font-size-12"
+                  [ngClass]="{'fw-bold': loyaltyForm.controls['menuUrl']?.hasError('maxlength'),'red': loyaltyForm.controls['menuUrl']?.hasError('maxlength')}">
+                  {{ loyaltyForm.controls['menuUrl']?.value?.length || 0 }}/1000
+                </span>
+              </div>
+              <div class="col-12 mt-4 mb-2">
+                <h6 class="thin-grey-underline pt-2 pb-2 fw-700">External Platforms</h6>
+              </div>
+              <div class="mb-4 col-3 mt-4 fw-700 text-start">
+                OpenTable ID:
+              </div>
+              <div class="mb-3 col-9">
+                <mat-form-field>
+                  <input matInput type="text" formControlName="openTableId" />
+                </mat-form-field>
+              </div>
+              <div class="mb-3 col-3 fw-700 text-start">
+                Google Maps:
+              </div>
+              <div class="mb-3 col-9">
+                <textarea class="form-control" rows="3" formControlName="googleMaps"></textarea>
+                @if (loyaltyForm.controls['googleMaps']?.hasError('invalidLoyaltyUrl')) {
+                  <span class="float-left font-size-14 red">
+                    URL must start with http://, https://, or www.
+                  </span>
+                }
+                @if (loyaltyForm.controls['googleMaps']?.hasError('maxlength')) {
+                  <span class="float-left font-size-14 red">
+                    The maximum allowed length is 1000 characters.
+                  </span>
+                }
+                <span class="float-right font-size-12"
+                  [ngClass]="{'fw-bold': loyaltyForm.controls['googleMaps']?.hasError('maxlength'),'red': loyaltyForm.controls['googleMaps']?.hasError('maxlength')}">
+                  {{ loyaltyForm.controls['googleMaps']?.value?.length || 0 }}/1000
+                </span>
+              </div>
+              <div class="mb-3 col-3 fw-700 text-start">
+                Apple Maps:
+              </div>
+              <div class="mb-3 col-9">
+                <textarea class="form-control" rows="3" formControlName="appleMaps"></textarea>
+                @if (loyaltyForm.controls['appleMaps']?.hasError('invalidLoyaltyUrl')) {
+                  <span class="float-left font-size-14 red">
+                    URL must start with http://, https://, or www.
+                  </span>
+                }
+                @if (loyaltyForm.controls['appleMaps']?.hasError('maxlength')) {
+                  <span class="float-left font-size-14 red">
+                    The maximum allowed length is 1000 characters.
+                  </span>
+                }
+                <span class="float-right font-size-12"
+                  [ngClass]="{'fw-bold': loyaltyForm.controls['appleMaps']?.hasError('maxlength'),'red': loyaltyForm.controls['appleMaps']?.hasError('maxlength')}">
+                  {{ loyaltyForm.controls['appleMaps']?.value?.length || 0 }}/1000
+                </span>
+              </div>
+            </div>
+          </form>
+        }
+      </p-scrollPanel>
+    </div>

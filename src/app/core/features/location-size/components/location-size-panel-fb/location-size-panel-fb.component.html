@@ -1,0 +1,104 @@
+<div class="fb-location-size-panel">
+    <form #fbPanelForm="ngForm">
+        <div class="pb-1 fw-700 red-underline">
+            Total Location Size:&nbsp;
+            {{ currentSqmData?.totalSqm || 0 | number: '1.2-2' }}
+            <span [innerHTML]="'m<sup>2</sup>' | unitSymbol: unitOfMeasure"></span>
+        </div>
+
+        @if(currentSqmData | isTradingOrNonTradingArea) {
+        <div class="row ms-4 yellow-underline">
+            <div class="col-7 row align-items-center">
+                <div class="col-5 fw-700">
+                    Total Front Of House (FoH):&nbsp;
+                </div>
+                <span class="col-4 fw-700">
+                    {{ currentSqmData?.totalFrontOfHouseSqm || 0 | number: '1.2-2' }}
+                    <span [innerHTML]="'m<sup>2</sup>' | unitSymbol: unitOfMeasure"></span>
+                </span>
+            </div>
+
+            @if(currentOpeningMode === RIGHT_PANEL_OPENING_MODS.EDIT) {
+            <div class="col-5 text-end mt-1">
+                <button mat-button color="success" class="add-properties-btn"
+                    [disabled]="isShopSizeDisabled"
+                    (click)="openAddPropertiesDialog(LOCATION_SIZE_PROPERTY_TYPES.FOH)">
+                    <mat-icon>add_circle_outline</mat-icon>
+                    Add new properties
+                </button>
+            </div>
+
+            }
+        </div>
+        <div class="ms-4 pb-3">
+            @if(currentOpeningMode === RIGHT_PANEL_OPENING_MODS.EDIT) {
+            <location-size-properties-edit-mode [properties]="fohProperties" [unitOfMeasure]="unitOfMeasure"
+                [locationSqmData]="currentSqmData" (valueChange)="updateValue()"
+                (fieldError)="handleFieldError($event)">
+            </location-size-properties-edit-mode>
+            } @else {
+            <location-size-properties-view-mode [properties]="fohProperties"
+                [unitOfMeasure]="unitOfMeasure"></location-size-properties-view-mode>
+            }
+        </div>
+        }
+
+        <div class="row ms-4 yellow-underline">
+            <div class="col-7 row align-items-center">
+                <div class="col-5 fw-700">
+                    Total Back Of House (BoH):&nbsp;
+                </div>
+                <span class="col-4 fw-700">
+                    {{ currentSqmData?.totalBackOfHouseSqm || 0 | number: '1.2-2' }}
+                    <span [innerHTML]="'m<sup>2</sup>' | unitSymbol: unitOfMeasure"></span>
+                </span>
+            </div>
+
+            @if(currentOpeningMode === RIGHT_PANEL_OPENING_MODS.EDIT) {
+            <div class="col-5 text-end mt-1">
+                <button mat-button color="success" class="add-properties-btn"
+                    [disabled]="isShopSizeDisabled"
+                    (click)="openAddPropertiesDialog(LOCATION_SIZE_PROPERTY_TYPES.BOH)">
+                    <mat-icon>add_circle_outline</mat-icon>
+                    Add new properties
+                </button>
+            </div>
+
+            }
+        </div>
+        <div class="ms-4">
+            @if(currentOpeningMode === RIGHT_PANEL_OPENING_MODS.EDIT) {
+            <location-size-properties-edit-mode [properties]="bohProperties" [unitOfMeasure]="unitOfMeasure"
+                [locationSqmData]="currentSqmData" (valueChange)="updateValue()"
+                (fieldError)="handleFieldError($event)">
+            </location-size-properties-edit-mode>
+            } @else {
+            <location-size-properties-view-mode [properties]="bohProperties"
+                [unitOfMeasure]="unitOfMeasure"></location-size-properties-view-mode>
+            }
+        </div>
+
+        @if(currentOpeningMode === RIGHT_PANEL_OPENING_MODS.EDIT) {
+        <div class="d-flex pb-1 pt-4 ms-4 fw-700 purple-underline">
+            <mat-icon [matTooltip]="UNMAPPED_SPACE_FORMULA_TOOLTIP" matTooltipPosition="above"
+                class="yellow-color me-1">help</mat-icon>
+            <span>
+                Unmapped Space: &nbsp;
+                {{ currentSqmData?.unmappedSpaceDisplayed ?? currentSqmData?.unmappedSpace ?? 0 | number: '1.2-2' }}
+                <span [innerHTML]="'m<sup>2</sup>' | unitSymbol: unitOfMeasure"></span>
+            </span>
+        </div>
+        <jhi-location-size-overview-unmapped-space-edit [unmappedSpaceFields]="locationSizeUnmappedSpaceFields"
+            [locationSqmData]="currentSqmData" [initialSqmData]="initialSqmData" [currentUnitOfMeasure]="unitOfMeasure"
+            [unmappedSpaceReasonsOptions]="unmappedSpaceReasonsOptions"
+            [previousPeriodLocationSqmData]="previousPeriodLocationSqmData"
+            (focusChange)="setFocus($event.field, $event.focused)" (getReasons)="getUnmappedSpaceReasons($event)"
+            (valueChange)="updateValue()" (fieldError)="handleFieldError($event)" (reasonChange)="updateValue()">
+        </jhi-location-size-overview-unmapped-space-edit>
+        } @else {
+        <jhi-location-size-overview-unmapped-space-view [unmappedSpaceFields]="locationSizeUnmappedSpaceFields"
+            [locationSqmData]="currentSqmData" [unitOfMeasure]="unitOfMeasure" [isFbPanel]="true">
+        </jhi-location-size-overview-unmapped-space-view>
+        }
+    </form>
+</div>

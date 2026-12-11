@@ -1,0 +1,32 @@
+<span matTooltip="New Company" matTooltipPosition="above" *appCompanyHiddenForRoles="[USER_ROLE_TYPES.COMPANY_GUEST, USER_ROLE_TYPES.LOCATION_SIZE_MANAGER]">
+    <button
+        id="newCompanyButton"
+        mat-raised-button
+        color="primary"
+        class="me-2 icon-button"
+        [routerLink]="['/companies/new']"
+    >
+        <fa-icon icon="plus" class="icon-size"> </fa-icon>
+    </button>
+</span>
+
+<span matTooltip="Download Excel" matTooltipPosition="above" *appCompanyHiddenForRoles="[USER_ROLE_TYPES.LOCATION_SIZE_MANAGER]">
+    <button
+        id="downloadMenuCompanies"
+        mat-raised-button
+        color="primary"
+        [matMenuTriggerFor]="exportMenu"
+        class="me-2 icon-button"
+        [disabled]="!gridHasRows"
+    >
+        <fa-icon icon="download" class="icon-size"></fa-icon>
+    </button>
+    <mat-menu #exportMenu="matMenu" class="actions-menu">
+        <button id="downloadStandardCompanies" mat-menu-item (click)="exportExcel(exportStandardView)">
+            <fa-icon icon="file-excel" class="primary icon-size"></fa-icon>&nbsp;&nbsp;Standard View
+        </button>
+        <button id="downloadDetailedCompanies" mat-menu-item (click)="exportExcel(exportDetailedView)">
+            <fa-icon icon="file-excel" class="primary icon-size"></fa-icon>&nbsp;&nbsp;Detailed View
+        </button>
+    </mat-menu>
+</span>

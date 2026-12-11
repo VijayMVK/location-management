@@ -1,0 +1,49 @@
+<h1
+	mat-dialog-title
+	class="mb-0 pt-0"
+>
+	Update
+	<div class="fw-semibold px-2">{{ data.name }}</div>
+	Feature Flag
+</h1>
+
+<mat-dialog-content class="d-flex flex-column">
+	<span>
+		Feature {{ data.name }} will be
+		<span class="fw-semibold text-uppercase">
+			{{ data.enabled ? 'enabled' : 'disabled' }}
+		</span>
+		.
+	</span>
+
+	<mat-form-field
+		class="w-100 mt-3"
+		appearance="fill"
+	>
+		<mat-label for="feature-flag-reason">Reason (optional)</mat-label>
+		<textarea
+			id="feature-flag-reason"
+			matInput
+			rows="1"
+			[ngModel]="reason()"
+			(ngModelChange)="reason.set($event)"
+		></textarea>
+	</mat-form-field>
+</mat-dialog-content>
+
+<div class="d-flex justify-content-end gap-2 p-3 pt-0">
+	<button
+		mat-stroked-button
+		color="warn"
+		[mat-dialog-close]="undefined"
+	>
+		Cancel
+	</button>
+	<button
+		mat-button
+		color="primary"
+		(click)="onConfirm()"
+	>
+		Confirm
+	</button>
+</div>

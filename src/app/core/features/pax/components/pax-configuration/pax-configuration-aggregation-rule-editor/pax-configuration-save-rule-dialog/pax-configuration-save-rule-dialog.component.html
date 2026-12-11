@@ -1,0 +1,74 @@
+<div class="font-size-14">
+  <h1 mat-dialog-title class="mb-0 pt-0">
+    Save Changes
+  </h1>
+  <div mat-dialog-content>
+    <div class="row pb-3">
+      <div class="col-6">
+        Save configuration version:
+      </div>
+      @if (displayedVersionNumber) {
+        <strong class="col-6"> v{{ displayedVersionNumber }} </strong>
+      }
+    </div>
+
+    <div class="row pb-3">
+      <div class="col-6">
+        Select start month:
+      </div>
+      <div class="col-6">
+        <p-calendar
+          #startCalendar
+          class="pax-calendar"
+          [panelStyleClass]="(startCalendar | paxLowerYear) ? 'disabled-panel' : 'monthly-picker-panel'"
+          appendTo="body"
+          readonlyInput="true"
+          view="month"
+          dateFormat="MM/yy"
+          [(ngModel)]="startDate"
+          [minDate]="minDate"
+          [defaultDate]="minDate"
+          (onSelect)="onSelectionChange()"
+          >
+        </p-calendar>
+      </div>
+    </div>
+    @if (!isNewRule) {
+      <div class="d-flex">
+        <mat-checkbox [(ngModel)]="historicalAggregation">Use this configuration for historical data aggregation </mat-checkbox>
+      </div>
+    }
+    @if (historicalAggregation) {
+      <div class="highlight-panel mt-2">
+        <div class="d-flex align-items-center">
+          <div class="p-2">
+            <fa-icon icon="exclamation" class="fa-2x yellow-color"></fa-icon>
+          </div>
+          <div class="p-2 red fw-500 font-size-14 historical-aggregation-msg">
+            {{ HISTORICAL_AGGREGATION_MESSAGE }}
+          </div>
+        </div>
+        <div class="d-flex justify-content-around pb-2">
+          <button mat-button color="warn" mat-dialog-close>
+            Cancel
+          </button>
+          <div matTooltip="Select a start month" matTooltipPosition="above" [matTooltipDisabled]="startDate">
+            <button mat-button color="primary" (click)="save()" [disabled]="!startDate || isSaving">
+              I understand
+            </button>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+  @if (!historicalAggregation) {
+    <div mat-dialog-actions class="p-3 pb-0 justify-content-between">
+      <button mat-raised-button color="warn" mat-dialog-close><fa-icon icon="ban"></fa-icon>&nbsp;<span>Cancel</span></button>
+      <div matTooltip="Select a start month" matTooltipPosition="above" [matTooltipDisabled]="startDate">
+        <button mat-raised-button color="primary" class="me-0" (click)="save()" [disabled]="!startDate || isSaving">
+          <fa-icon icon="save"></fa-icon>&nbsp;<span>Save</span>
+        </button>
+      </div>
+    </div>
+  }
+</div>

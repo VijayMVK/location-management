@@ -1,0 +1,22 @@
+<div class="d-flex flex-column">
+  <div class="d-flex justify-content-end">
+    <button mat-button color="primary" class="pop-up-grid-btn" (click)="save()">
+      <fa-icon icon="save"></fa-icon>&nbsp;
+      Save View
+    </button>
+  </div>
+  <div>
+    <span class="fw-700 red font-size-12">Select the columns to view:</span>
+    <mat-checkbox class="d-flex font-size-12" (change)="selectDeselectAll($event)"
+      [checked]="filters | allAreSelected : selectedFilter">
+      View All
+    </mat-checkbox>
+    <mat-divider class="visible-divider"></mat-divider>
+    @for (filter of filters; track filter?.field) {
+      <mat-checkbox class="d-flex font-size-12" [(ngModel)]="filter.isVisible"
+        (change)="onFilterChange($event)">
+        {{filter.header}}
+      </mat-checkbox>
+    }
+  </div>
+</div>

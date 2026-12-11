@@ -1,0 +1,178 @@
+@if (!!locationSqmData) {
+  <div>
+    @if (this.currentOpeningMode === RIGHT_PANEL_OPENING_MODS.EDIT) {
+      <h5>{{ locationSqmData?.location?.globalName }} - {{ locationSqmData?.location?.globalCode }}</h5>
+    } @else {
+      <span class="d-flex justify-content-between">
+        <span
+          class="d-flex cursor-pointer"
+          matTooltip="Press to view the full shop details"
+          matTooltipPosition="above"
+          (keydown)="($event.key === 'Enter' || $event.key === ' ') && navigateToLocationView()"
+          (click)="navigateToLocationView()"
+          >
+          <mat-icon class="shop-link shop-link-icon me-2">link</mat-icon>
+          <h5 class="shop-link-name">{{ locationSqmData?.location?.globalName }} - {{ locationSqmData?.location?.globalCode }}</h5>
+        </span>
+        <div class="d-flex gap-2">
+          @if (currentOpeningMode !== RIGHT_PANEL_OPENING_MODS.EDIT) {
+            <span [matTooltip]="period | getEditTooltip" *appSizeHiddenForRoles="[USER_ROLE_TYPES.LOCATION_SIZE_GUEST]">
+              <button id="editLocationSize" class="mb-2" mat-raised-button color="primary" [disabled]="period | isEditDisabled"
+                (click)="onEditClick()">
+                <fa-icon icon="pencil-alt" class="me-2"></fa-icon>Edit
+              </button>
+            </span>
+          }
+          @if (locationSqmData | hasLayoutAccess: accountService) {
+            <button id="toMedia" class="mb-2" mat-raised-button
+              color="warn" [routerLink]="['/location-layout/view', locationSqmData.location.id]">
+              <fa-icon icon="arrow-right" matTooltip="To Location Media"></fa-icon>&nbsp;
+              <span>To Location Media</span>
+            </button>
+          }
+        </div>
+      </span>
+    }
+    <jhi-location-size-overview-header [locationSqmData]="locationSqmData" [selectedLocation]="selectedLocation"
+      [currentUnitOfMeasure]="currentUnitOfMeasure" [displayedDifference]="displayedDifference"
+      [displayedDifferenceClass]="displayedDifferenceClass">
+    </jhi-location-size-overview-header>
+    @if(isBusinessTypeFB) {
+      <jhi-location-size-panel-fb
+        [locationSqmData]="locationSqmData"
+        [initialSqmData]="initialSqmData"
+        [openingMode]="currentOpeningMode"
+        [unitOfMeasure]="currentUnitOfMeasure"
+        [previousPeriodLocationSqmData]="previousPeriodLocationSqmData"
+        [unmappedSpaceReasonsOptions]="unmappedSpaceReasonsOptions"
+        (getReasons)="getUnmappedSpaceReasons($event)"
+        (valueChange)="updateValue()"
+        (fieldError)="handleFieldError($event)">
+      </jhi-location-size-panel-fb>
+    } @else {
+      @if(currentOpeningMode === RIGHT_PANEL_OPENING_MODS.EDIT) {
+        <form #rightPanelForm="ngForm">
+          <div class="pb-1 fw-700 red-underline">
+            Total Location Size:&nbsp;
+            {{ locationSqmData?.totalSqm || 0 | number: '1.2-2' }}
+            <span [innerHTML]="'m<sup>2</sup>' | unitSymbol: currentUnitOfMeasure"></span>
+          </div>
+          @if (locationSqmData | isTradingOrNonTradingArea) {
+            <div>
+              <div class="pb-1 pt-2 ms-4 fw-700 yellow-underline">
+                Total Front Of House (FoH):&nbsp;
+                {{ locationSqmData?.totalFrontOfHouseSqm || 0 | number: '1.2-2' }}
+                <span [innerHTML]="'m<sup>2</sup>' | unitSymbol: currentUnitOfMeasure"></span>
+              </div>
+              <div class="pb-1 pt-2 ms-5 fw-700 grey-underline">
+                Total Category:&nbsp;
+                {{ locationSqmData?.totalCategorySpace || 0 | number: '1.2-2' }}
+                <span [innerHTML]="'m<sup>2</sup>' | unitSymbol: currentUnitOfMeasure"></span>
+              </div>
+              <div class="row">
+                @for (category of locationSqmData?.locationSqmCategories; track locationManagementTrackByService.trackByLocationSqmCategory($index, category)) {
+                  <div
+                    class="col-4 col-sm-4 col-md-4 col-lg-4 text-center"
+                    >
+                    <jhi-location-size-overview-editable-input
+                      [field]="category"
+                      panelSection="locationSqmCategories"
+                      [locationSqmData]="locationSqmData"
+                      [currentUnitOfMeasure]="currentUnitOfMeasure"
+                      (valueChange)="updateValue()"
+                      (fieldError)="handleFieldError($event)"
+                    ></jhi-location-size-overview-editable-input>
+                  </div>
+                }
+              </div>
+              <div class="pb-1 pt-4 ms-5 fw-700 green-underline">
+                Total Other Front of House (FoH):&nbsp;
+                {{ locationSqmData?.totalOtherSqm || 0 | number: '1.2-2' }}
+                <span [innerHTML]="'m<sup>2</sup>' | unitSymbol: currentUnitOfMeasure"> </span>
+              </div>
+              <div class="row">
+                @for (otherFohField of locationSizeOtherFohFields; track locationManagementTrackByService.trackByField($index, otherFohField)) {
+                  <div
+                    class="col-4 col-sm-4 col-md-4 col-lg-4 text-center"
+                    >
+                    <jhi-location-size-overview-editable-input
+                      [field]="otherFohField"
+                      panelSection="otherFohSqm"
+                      [locationSqmData]="locationSqmData"
+                      [currentUnitOfMeasure]="currentUnitOfMeasure"
+                      (valueChange)="updateValue()"
+                      (fieldError)="handleFieldError($event)"
+                    ></jhi-location-size-overview-editable-input>
+                  </div>
+                }
+              </div>
+            </div>
+          }
+          <div class="row">
+            <div class="col-xl-6">
+              <div class="pb-1 pt-4 ms-4 fw-700 yellow-underline">
+                Total Back Of House (BoH):&nbsp;
+                {{ locationSqmData?.totalBackOfHouseSqm || 0 | number: '1.2-2' }}
+                <span [innerHTML]="'m<sup>2</sup>' | unitSymbol: currentUnitOfMeasure"></span>
+              </div>
+              <div class="row">
+                @for (bohField of locationSizeBohFields; track locationManagementTrackByService.trackByField($index, bohField)) {
+                  <div
+                    class="col-6 ms-2 text-center"
+                    >
+                    <jhi-location-size-overview-editable-input
+                      [field]="bohField"
+                      panelSection="bohSqm"
+                      [locationSqmData]="locationSqmData"
+                      [currentUnitOfMeasure]="currentUnitOfMeasure"
+                      (valueChange)="updateValue()"
+                      (fieldError)="handleFieldError($event)"
+                    ></jhi-location-size-overview-editable-input>
+                  </div>
+                }
+              </div>
+            </div>
+            <div class="col-xl-6">
+              <div class="d-flex pb-1 pt-4 ms-4 fw-700 purple-underline">
+                <mat-icon [matTooltip]="UNMAPPED_SPACE_FORMULA_TOOLTIP" matTooltipPosition="above" class="yellow-color me-1"
+                  >help</mat-icon
+                  >
+                  <span>
+                    Unmapped Space: &nbsp;
+                    {{ locationSqmData?.unmappedSpaceDisplayed ?? locationSqmData?.unmappedSpace ?? 0 | number: '1.2-2' }}
+                    <span [innerHTML]="'m<sup>2</sup>' | unitSymbol: currentUnitOfMeasure"></span>
+                  </span>
+                </div>
+                <jhi-location-size-overview-unmapped-space-edit
+                  [unmappedSpaceFields]="locationSizeUnmappedSpaceFields"
+                  [locationSqmData]="locationSqmData"
+                  [currentUnitOfMeasure]="currentUnitOfMeasure"
+                  [unmappedSpaceReasonsOptions]="unmappedSpaceReasonsOptions"
+                  [previousPeriodLocationSqmData]="previousPeriodLocationSqmData"
+                  [initialSqmData]="initialSqmData"
+                  (valueChange)="updateValue()"
+                  (fieldError)="handleFieldError($event)"
+                  (getReasons)="getUnmappedSpaceReasons($event)"
+                  (reasonChange)="updateValue()"
+                ></jhi-location-size-overview-unmapped-space-edit>
+              </div>
+            </div>
+          </form>
+        } @else {
+          <jhi-location-size-right-panel-data-content [locationSqmData]="locationSqmData" [unitOfMeasure]="currentUnitOfMeasure">
+          </jhi-location-size-right-panel-data-content>
+        }
+      }
+      <div class="d-flex pt-2" [ngClass]="currentOpeningMode === RIGHT_PANEL_OPENING_MODS.EDIT ? 'justify-content-around' : 'justify-content-center'">
+        <button mat-raised-button color="warn" (click)="close()"><fa-icon icon="ban"></fa-icon>&nbsp; Close</button>
+        @if (currentOpeningMode === RIGHT_PANEL_OPENING_MODS.EDIT) {
+          <div>
+            <button (click)="save()" color="primary" mat-raised-button
+              [disabled]="!(initialSqmData | hasAnyFormChanges: locationSqmData: formChangeCounter : isCheckingInProgress : isFormValid )">
+              <fa-icon icon="save"></fa-icon>&nbsp; Save
+            </button>
+          </div>
+        }
+      </div>
+    </div>
+  }

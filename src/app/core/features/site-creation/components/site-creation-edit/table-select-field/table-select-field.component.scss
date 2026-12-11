@@ -1,0 +1,27 @@
+:host {
+	display: flex;
+	flex-direction: column;
+	flex-wrap: nowrap;
+}
+
+.candidate-selection {
+	display: flex;
+	justify-content: space-between;
+	margin-bottom: 1rem;
+	align-items: center;
+}
+
+.table-selection {
+	display: flex;
+	justify-content: space-between;
+	flex-direction: column;
+	flex-wrap: nowrap;
+	align-items: stretch;
+	gap: 1rem;
+	margin-top: 1rem;
+}
+
+.reference-site-actions {
+	display: flex;
+	justify-content: space-between;
+}

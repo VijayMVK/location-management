@@ -1,0 +1,21 @@
+@if (siteCreationRequest(); as request) {
+	<app-site-creation-summary
+		title="Summary"
+		[siteCreationRequest]="request"
+		(editStep)="editStep($event)"
+	></app-site-creation-summary>
+}
+
+<form [formGroup]="confirmationForm">
+	<div
+		avTooltip
+		tooltipType="black_night"
+		[tooltipText]="confirmationTooltip"
+		tooltipPosition="top"
+	>
+		<av-checkbox
+			formControlName="confirmation"
+			label="I confirm the information above is complete and accurate."
+		></av-checkbox>
+	</div>
+</form>

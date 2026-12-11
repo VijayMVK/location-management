@@ -1,0 +1,79 @@
+<av-grid
+	[dataKey]="'id'"
+	[columns]="columns"
+	[data]="rows()"
+	[filterOptions]="filterOptions()"
+	[scrollHeight]="scrollHeight()"
+	[pageSizeOptions]="pageSizeOptions"
+	[lazy]="true"
+	[pagination]="true"
+	[totalRecords]="totalRecords()"
+	[(pageIndex)]="pageIndex"
+	(lazyLoad)="onLazyLoad($event)"
+	[showRowFilters]="true"
+	[virtualScrolling]="false"
+	[loading]="loading()"
+	ariaLabel="Companies assigned to your user account"
+	noDataMessage="No companies match your search or filters."
+>
+	<ng-template
+		avGridBodyRowTpl
+		let-visibleColumns="visibleColumns"
+		let-visibleRows="visibleRows"
+		let-dataKey="dataKey"
+		let-isValueDefined="isValueDefined"
+		let-shouldAutoFillEmptySpace="shouldAutoFillEmptySpace"
+		let-emptySpaceWidth="emptySpaceWidth"
+	>
+		@for (rowWrapper of visibleRows; track rowWrapper.key; let rowIndex = $index) {
+			@let rowData = rowWrapper.data;
+			@let itemKey = rowData[dataKey];
+
+			<div
+				avGridBodyRow
+				class="company-selection-grid__row"
+				[index]="rowIndex"
+				[rowKey]="itemKey"
+				[depth]="rowWrapper.depth"
+				[selected]="itemKey === selectedCompanyId()"
+				tabindex="0"
+				(click)="selectRow(rowData)"
+				(keydown.enter)="selectRow(rowData)"
+				(keydown.space)="$event.preventDefault(); selectRow(rowData)"
+			>
+				@for (column of visibleColumns; track column.field; let columnIndex = $index) {
+					@let value = rowData[column.field];
+
+					<div
+						avGridBodyCell
+						[rowKey]="itemKey"
+						[index]="columnIndex"
+						[field]="column.field"
+						[width]="column.width"
+						[valueIsDefined]="isValueDefined(value)"
+						[horizontalAlign]="column.horizontalAlign"
+						[isFirstInGroup]="column.isFirstInGroup"
+						[tooltip]="column.tooltip"
+					>
+						@if (column.field === 'company' && itemKey === selectedCompanyId()) {
+							<div class="company-selection-grid__selected-row">
+								<span>{{ value }}</span>
+								<span class="company-selection-grid__selected-indicator">
+									<av-icon icon="check_circle" size="m" color="var(--avl-color-main-heat)" />
+								</span>
+							</div>
+						} @else {
+							{{ value }}
+						}
+					</div>
+				}
+				@if (shouldAutoFillEmptySpace) {
+					<div
+						avGridEmptyColumn
+						[width]="emptySpaceWidth"
+					></div>
+				}
+			</div>
+		}
+	</ng-template>
+</av-grid>

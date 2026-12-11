@@ -1,0 +1,180 @@
+<section aria-label="Weekly opening hours">
+	<div class="week-time-setting__header">
+		<span class="week-time-setting__title">Business hours</span>
+		<div class="week-time-setting__toggles">
+			<av-switch
+				label="OPEN 24/7"
+				[reverse]="true"
+				[formControl]="open247Control"
+			></av-switch>
+			<av-switch
+				label="AIRPORT HOURS"
+				[reverse]="true"
+				[formControl]="airportHoursControl"
+			></av-switch>
+		</div>
+	</div>
+
+	<div class="week-time-setting__unified-hours">
+		@if (!unifiedHoursEnabled()) {
+			<av-button
+				type="button"
+				label="Unify Hours"
+				typeSeverity="secondary"
+				[disabled]="disabled()"
+				(click)="startUnifyingHours()"
+			></av-button>
+		} @else {
+			<av-form-field label="From Time" >
+				<av-datepicker
+					[formControl]="unifiedFromTime"
+					[timeOnly]="true"
+					[is24Hour]="true"
+					[stepMinute]="15"
+					[showSeconds]="false"
+					displayFormat="HH:mm"
+					placeholder="HH:mm"
+				></av-datepicker>
+			</av-form-field>
+			<av-form-field label="To Time" >
+				<av-datepicker
+					[formControl]="unifiedToTime"
+					[timeOnly]="true"
+					[is24Hour]="true"
+					[stepMinute]="15"
+					[showSeconds]="false"
+					displayFormat="HH:mm"
+					placeholder="HH:mm"
+				></av-datepicker>
+			</av-form-field>
+			<av-button
+				type="button"
+				label="Confirm"
+				[disabled]="disabled() || unifiedFromTime.invalid || unifiedToTime.invalid"
+				(click)="confirmUnifiedHours()"
+			></av-button>
+			<av-button
+				type="button"
+				typeSeverity="secondary"
+				label="Cancel"
+				(click)="cancelUnifiedHours()"
+			></av-button>
+		}
+	</div>
+
+	<div
+		class="week-time-setting__grid-container"
+		[class.week-time-setting__grid-container--disabled]="disabled()"
+		[attr.aria-disabled]="disabled() ? 'true' : 'false'"
+	>
+		<av-grid
+			[dataKey]="'id'"
+			[columns]="columns"
+			[data]="rows"
+			[scrollHeight]="'320px'"
+			[autoFillEmptySpace]="false"
+			[headerToolbarActions]="false"
+			[pagination]="false"
+			[showRowFilters]="false"
+			[virtualScrolling]="false"
+			ariaLabel="Weekly opening hours"
+			noDataMessage="No weekdays available."
+		>
+		<ng-template
+			avGridBodyRowTpl
+			let-visibleColumns="visibleColumns"
+			let-visibleRows="visibleRows"
+		>
+			@for (rowWrapper of visibleRows; track rowWrapper.key; let rowIndex = $index) {
+				@let row = rowWrapper.data;
+				<div
+					avGridBodyRow
+					class="week-time-setting__row"
+					[index]="rowIndex"
+					[rowKey]="row.id"
+					[depth]="rowWrapper.depth"
+				>
+					@for (column of visibleColumns; track column.field; let columnIndex = $index) {
+						<div
+							avGridBodyCell
+							[rowKey]="row.id"
+							[index]="columnIndex"
+							[field]="column.field"
+							[width]="column.width"
+							[valueIsDefined]="true"
+						>
+							@switch (column.field) {
+								@case ('dayName') {
+									<span class="week-time-setting__day">{{ row.dayName }}</span>
+									@if (row.nextDay) {
+										<mat-icon
+											class="week-time-setting__overnight-icon"
+											title="Hours continue into the next day"
+											aria-label="Hours continue into the next day"
+										>
+											calendar_today
+										</mat-icon>
+									}
+								}
+								@case ('open') {
+									<av-switch
+										[label]="row.open.value ? 'Open' : 'Closed'"
+										[reverse]="true"
+										[formControl]="row.open"
+									></av-switch>
+								}
+								@case ('fromTime') {
+									<div class="week-time-setting__time"
+										[class.week-time-setting__time--unified]="unifiedHoursEnabled()">
+										<av-datepicker
+											[class.week-time-setting__time--closed]="!row.open.value"
+											[formControl]="row.fromTime"
+											[timeOnly]="true"
+											[is24Hour]="true"
+											[stepMinute]="15"
+											[showSeconds]="false"
+											displayFormat="HH:mm"
+											placeholder="HH:mm"
+										></av-datepicker>
+										<av-icon
+											icon="calendar_today"
+											color="auto"
+											size="xs"
+											class="week-time-setting__calendar-icon"
+											[ariaHidden]="true"
+										></av-icon>
+									</div>
+								}
+								@case ('toTime') {
+									<div
+										class="week-time-setting__time"
+										[class.week-time-setting__time--unified]="unifiedHoursEnabled()"
+									>
+										<av-datepicker
+											[class.week-time-setting__time--closed]="!row.open.value"
+											[formControl]="row.toTime"
+											[timeOnly]="true"
+											[is24Hour]="true"
+											[stepMinute]="15"
+											[showSeconds]="false"
+											displayFormat="HH:mm"
+											placeholder="HH:mm"
+										></av-datepicker>
+										<av-icon
+											icon="calendar_today"
+											color="auto"
+											size="xs"
+											class="week-time-setting__calendar-icon"
+											[ariaHidden]="true"
+										></av-icon>
+									</div>
+								}
+							}
+						</div>
+					}
+				</div>
+			}
+		</ng-template>
+		</av-grid>
+	</div>
+</section>

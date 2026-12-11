@@ -1,0 +1,22 @@
+<div class="card widget-card ms-3 h-100">
+    <lm-jhi-alert></lm-jhi-alert>
+    <h5>
+        <mat-icon class="me-2 info-icon" [ngClass]="panelData.iconClass ? panelData.iconClass : ''">{{ panelData.icon }}</mat-icon>
+        {{ panelData.scope }}
+    </h5>
+    <h5>{{ panelData.reportName }}</h5>
+    <p>
+        {{ panelData.reportDescription }}
+    </p>
+    <jhi-report-configuration [panelData]="panelData" (configurationSelected)="updateConfiguration($event)"></jhi-report-configuration>
+    <div class="d-flex justify-content-around pt-2 action-btn footer">
+        <button mat-button color="warn" (click)="close()" class="report-panel-close-btn">
+            <mat-icon class="pt-1 icon-size white-icon">cancel</mat-icon>
+            <span class="pt-3">Close</span>
+        </button>
+        <button mat-button color="primary" (click)="download()" [disabled]="!isFormValid() || disableDownload()">
+            <fa-icon icon="file-excel" class="pe-1 icon-size"></fa-icon>
+            <span>Download</span>
+        </button>
+    </div>
+</div>

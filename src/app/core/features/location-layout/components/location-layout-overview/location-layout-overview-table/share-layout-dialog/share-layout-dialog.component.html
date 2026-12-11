@@ -1,0 +1,45 @@
+<div>
+  <h1 mat-dialog-title class="mb-0">
+    Share {{data?.isPackageLevel ? 'Layout' : 'File'}}
+    <button type="button" class="btn-close" data-dismiss="modal" mat-dialog-close></button>
+  </h1>
+  <lm-jhi-alert></lm-jhi-alert>
+  <div mat-dialog-content class="overflow-hidden">
+    <form>
+      <div class="row mb-3">
+        <div class="row col-4 align-items-end pb-1">
+          <span class="font-size-14">
+            Email
+            <span class="red">*</span>
+          </span>
+        </div>
+        <div class="col-8 align-self-center">
+          <mat-form-field class="w-100">
+            <input required type="text" matInput name="email" #emailInput="ngModel" placeholder="Email Address"
+              pattern="[\w._\-]+((@dufry.com)|(@avolta.com))$" [(ngModel)]="email" minlength="5" maxlength="150">
+            </mat-form-field>
+          </div>
+        </div>
+        @if (emailInput.touched && emailInput.invalid && emailInput.errors.required) {
+          <mat-error class="inline-error font-size-14">
+            Required field.
+          </mat-error>
+        }
+        @if (emailInput.touched && emailInput.invalid && emailInput.errors.pattern) {
+          <mat-error class="inline-error font-size-14" >
+            {{'Accepted email addresses are "@dufry.com" and "@avolta.com".'}}
+          </mat-error>
+        }
+      </form>
+    </div>
+
+    <div mat-dialog-actions class="p-3 pb-3 justify-content-between">
+      <button mat-button color="accent" mat-dialog-close>
+        Cancel
+      </button>
+      <span>
+        <button mat-button color="primary" (click)="save()" [disabled]="!emailInput?.valid">
+          Share
+        </button>
+      </span>
+    </div>

@@ -1,0 +1,350 @@
+<av-card type="slot">
+	<div av-card-content>
+		<div class="process-step-card__header">
+			<div class="process-step-card__title-row">
+				<h3 class="process-step-card__title">{{ title() }}</h3>
+				<div class="process-step-card__tags">
+					<av-tag
+						[label]="step().handlerKey"
+						type="solid"
+						[toggleable]="false"
+					/>
+					@if (handler()?.async) {
+						<av-tag
+							label="Async"
+							[toggleable]="false"
+						/>
+					}
+					@if (isProtected()) {
+						<av-tag
+							label="Protected"
+							leftIcon="lock"
+							[toggleable]="false"
+							avTooltip
+							tooltipType="black_night"
+							tooltipText="Application code depends on this key. Renaming or deleting it needs a code change."
+						/>
+					}
+					@if (!step().required) {
+						<av-tag
+							label="Optional"
+							[toggleable]="false"
+						/>
+					}
+				</div>
+			</div>
+
+			<div class="process-step-card__reorder">
+				<span
+					avTooltip
+					tooltipType="black_night"
+					[tooltipText]="isLocked() ? lockedHint : 'Move step up'"
+				>
+					<av-button
+						typeSeverity="tertiary"
+						leftIcon="arrow_upward"
+						[disabled]="busy() || isFirst() || isLocked()"
+						[attr.aria-label]="'Move step ' + step().stepKey + ' up'"
+						(keydown.enter)="moveUp.emit()"
+						(click)="moveUp.emit()"
+					></av-button>
+				</span>
+				<span
+					avTooltip
+					tooltipType="black_night"
+					[tooltipText]="isLocked() ? lockedHint : 'Move step down'"
+				>
+					<av-button
+						typeSeverity="tertiary"
+						leftIcon="arrow_downward"
+						[disabled]="busy() || isLast() || isLocked()"
+						[attr.aria-label]="'Move step ' + step().stepKey + ' down'"
+						(keydown.enter)="moveDown.emit()"
+						(click)="moveDown.emit()"
+					></av-button>
+				</span>
+			</div>
+		</div>
+
+		<dl class="process-step-card__settings">
+			<div class="process-step-card__setting">
+				<dt>Required</dt>
+				<dd>
+					{{ step().required ? 'Yes' : 'No' }}
+					<span class="process-step-card__muted">({{ notYetAppliedLabel }})</span>
+				</dd>
+			</div>
+			<div class="process-step-card__setting process-step-card__setting--wide">
+				<dt>Config</dt>
+				<dd>
+					@if (step().config) {
+						<code class="site-creation-admin-mono">{{ step().config }}</code>
+					} @else {
+						<span class="process-step-card__muted">None</span>
+					}
+				</dd>
+			</div>
+		</dl>
+
+		<div class="process-step-card__tabs">
+			<av-tab-group
+				type="outline"
+				[selected]="selectedTabId()"
+				(selectedChange)="selectTab($event)"
+			>
+				<av-tab
+					[id]="fieldsTabId()"
+					[label]="fieldsTabLabel()"
+				/>
+				<av-tab
+					[id]="rulesTabId()"
+					[label]="rulesTabLabel()"
+				/>
+			</av-tab-group>
+
+			<div class="process-step-card__tab-actions">
+				@if (showsRules()) {
+					<av-button
+						typeSeverity="secondary"
+						label="Add Rule"
+						leftIcon="add"
+						[disabled]="busy() || step().fields.length === 0"
+						(keydown.enter)="addRule.emit()"
+						(click)="addRule.emit()"
+					></av-button>
+				} @else {
+					<av-button
+						typeSeverity="secondary"
+						label="Add Field"
+						leftIcon="add"
+						[disabled]="busy()"
+						(keydown.enter)="addField.emit()"
+						(click)="addField.emit()"
+					></av-button>
+				}
+				<span
+					class="process-step-card__divider"
+					aria-hidden="true"
+				></span>
+				<av-button
+					typeSeverity="secondary"
+					label="Edit step"
+					leftIcon="edit"
+					[disabled]="busy()"
+					(keydown.enter)="editStep.emit()"
+					(click)="editStep.emit()"
+				></av-button>
+				<span
+					avTooltip
+					tooltipType="black_night"
+					[tooltipText]="isLocked() ? lockedHint : 'Delete step'"
+					[disableTooltip]="!isLocked()"
+				>
+					<av-button
+						typeSeverity="secondary"
+						label="Delete step"
+						leftIcon="delete"
+						[negative]="true"
+						[disabled]="busy() || isLocked()"
+						(keydown.enter)="deleteStep.emit()"
+						(click)="deleteStep.emit()"
+					></av-button>
+				</span>
+			</div>
+		</div>
+
+		@if (emptyState(); as empty) {
+			<div class="process-step-card__empty">
+				<span class="process-step-card__empty-icon">
+					<av-icon
+						[icon]="empty.icon"
+						size="l"
+						color="var(--avl-color-main-heat)"
+					></av-icon>
+				</span>
+				<div class="process-step-card__empty-text">
+					<p class="process-step-card__empty-title">{{ empty.title }}</p>
+					<p class="process-step-card__empty-description">{{ empty.description }}</p>
+				</div>
+			</div>
+		} @else if (showsRules()) {
+			<div class="site-creation-admin-grid">
+				<av-grid
+					[dataKey]="'id'"
+					[columns]="ruleColumns"
+					[data]="ruleRows()"
+					[scrollHeight]="rulesScrollHeight()"
+					[pagination]="false"
+					[showRowFilters]="false"
+					[headerToolbarActions]="false"
+					[virtualScrolling]="false"
+					[ariaLabel]="'Rules of step ' + step().stepKey"
+					noDataMessage="No rules on this step."
+				>
+					<ng-template
+						avGridBodyRowTpl
+						let-visibleColumns="visibleColumns"
+						let-visibleRows="visibleRows"
+						let-dataKey="dataKey"
+						let-isValueDefined="isValueDefined"
+						let-shouldAutoFillEmptySpace="shouldAutoFillEmptySpace"
+						let-emptySpaceWidth="emptySpaceWidth"
+					>
+						@for (rowWrapper of visibleRows; track rowWrapper.key; let rowIndex = $index) {
+							@let rowData = rowWrapper.data;
+							@let itemKey = rowData[dataKey];
+
+							<div
+								avGridBodyRow
+								[index]="rowIndex"
+								[rowKey]="itemKey"
+								[depth]="rowWrapper.depth"
+							>
+								@for (column of visibleColumns; track column.field; let columnIndex = $index) {
+									@let value = rowData[column.field];
+
+									<div
+										avGridBodyCell
+										[rowKey]="itemKey"
+										[index]="columnIndex"
+										[field]="column.field"
+										[width]="column.width"
+										[valueIsDefined]="column.field === 'actions' || isValueDefined(value)"
+										[horizontalAlign]="column.horizontalAlign"
+										[isFirstInGroup]="column.isFirstInGroup"
+										[tooltip]="column.tooltip"
+									>
+										@switch (column.field) {
+											@case ('actions') {
+												<div class="site-creation-admin-grid-actions">
+													<av-button
+														typeSeverity="tertiary"
+														leftIcon="edit"
+														[disabled]="busy()"
+														[attr.aria-label]="'Edit rule on ' + rowData.targetFieldKey"
+														(keydown.enter)="onEditRule(rowData.id)"
+														(click)="onEditRule(rowData.id)"
+													></av-button>
+													<av-button
+														typeSeverity="tertiary"
+														leftIcon="delete"
+														[negative]="true"
+														[disabled]="busy()"
+														[attr.aria-label]="'Delete rule on ' + rowData.targetFieldKey"
+														(keydown.enter)="onDeleteRule(rowData.id)"
+														(click)="onDeleteRule(rowData.id)"
+													></av-button>
+												</div>
+											}
+											@case ('expression') {
+												<span class="site-creation-admin-mono">{{ value }}</span>
+											}
+											@default {
+												{{ value }}
+											}
+										}
+									</div>
+								}
+								@if (shouldAutoFillEmptySpace) {
+									<div
+										avGridEmptyColumn
+										[width]="emptySpaceWidth"
+									></div>
+								}
+							</div>
+						}
+					</ng-template>
+				</av-grid>
+			</div>
+		} @else {
+			<div class="site-creation-admin-grid">
+				<av-grid
+					[dataKey]="'id'"
+					[columns]="fieldColumns"
+					[data]="fieldRows()"
+					[scrollHeight]="fieldsScrollHeight()"
+					[pagination]="false"
+					[showRowFilters]="false"
+					[headerToolbarActions]="false"
+					[virtualScrolling]="false"
+					[ariaLabel]="'Fields of step ' + step().stepKey"
+					noDataMessage="No fields on this step."
+				>
+					<ng-template
+						avGridBodyRowTpl
+						let-visibleColumns="visibleColumns"
+						let-visibleRows="visibleRows"
+						let-dataKey="dataKey"
+						let-isValueDefined="isValueDefined"
+						let-shouldAutoFillEmptySpace="shouldAutoFillEmptySpace"
+						let-emptySpaceWidth="emptySpaceWidth"
+					>
+						@for (rowWrapper of visibleRows; track rowWrapper.key; let rowIndex = $index) {
+							@let rowData = rowWrapper.data;
+							@let itemKey = rowData[dataKey];
+
+							<div
+								avGridBodyRow
+								[index]="rowIndex"
+								[rowKey]="itemKey"
+								[depth]="rowWrapper.depth"
+							>
+								@for (column of visibleColumns; track column.field; let columnIndex = $index) {
+									@let value = rowData[column.field];
+
+									<div
+										avGridBodyCell
+										[rowKey]="itemKey"
+										[index]="columnIndex"
+										[field]="column.field"
+										[width]="column.width"
+										[valueIsDefined]="column.field === 'actions' || isValueDefined(value)"
+										[horizontalAlign]="column.horizontalAlign"
+										[isFirstInGroup]="column.isFirstInGroup"
+										[tooltip]="column.tooltip"
+									>
+										@switch (column.field) {
+											@case ('actions') {
+												<div class="site-creation-admin-grid-actions">
+													<av-button
+														typeSeverity="tertiary"
+														leftIcon="edit"
+														[disabled]="busy()"
+														[attr.aria-label]="'Edit field ' + rowData.fieldKey"
+														(keydown.enter)="onEditField(rowData.id)"
+														(click)="onEditField(rowData.id)"
+													></av-button>
+													<av-button
+														typeSeverity="tertiary"
+														leftIcon="delete"
+														[negative]="true"
+														[disabled]="busy()"
+														[attr.aria-label]="'Delete field ' + rowData.fieldKey"
+														(keydown.enter)="onDeleteField(rowData.id)"
+														(click)="onDeleteField(rowData.id)"
+													></av-button>
+												</div>
+											}
+											@case ('fieldKey') {
+												<span class="site-creation-admin-mono">{{ value }}</span>
+											}
+											@default {
+												{{ value }}
+											}
+										}
+									</div>
+								}
+								@if (shouldAutoFillEmptySpace) {
+									<div
+										avGridEmptyColumn
+										[width]="emptySpaceWidth"
+									></div>
+								}
+							</div>
+						}
+					</ng-template>
+				</av-grid>
+			</div>
+		}
+	</div>
+</av-card>

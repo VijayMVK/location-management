@@ -1,0 +1,70 @@
+<div class="tight-container m-3">
+  <div class="d-flex justify-content-between">
+    <h4 class="red-border text-overflow me-5" [matTooltip]="transitLocationDescription" matTooltipPosition="above">
+      {{ transitLocationDescription }}
+    </h4>
+    <div class="d-flex">
+      <button mat-raised-button color="warn" class="action-button me-0" (click)="navigateBack()">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp; Back
+      </button>
+    </div>
+  </div>
+  @if (transitLocationDescription) {
+    <div class="card widget-card">
+      @for (field of fields; track field) {
+         @if (field | showFieldForDescriptionEdit:requestData) {
+          <div class="row">
+            <div class="d-flex col-4 pb-1" [ngClass]="field.inputType === 'multiple-lines' ? 'pt-1' : 'align-items-end'">
+              <div class="d-flex pe-2" [matTooltip]="field.tooltip" matTooltipPosition="above">
+                <mat-icon class="info-icon">info</mat-icon>
+              </div>
+              <span class="font-size-14">
+                {{ field.label }}
+              </span>
+            </div>
+            <div class="col-5 align-self-center">
+              @switch (field.inputType) {
+                @case ('multiple-lines') {
+                  <span>
+                    @for (subField of requestData[field.field]; track subField) {
+                      <div>
+                        {{ subField.label || subField.name || subField }}
+                      </div>
+                    }
+                  </span>
+                }
+                @case ('dropdown') {
+                  <span>
+                    {{ (field.labelToDisplay ? requestData[field.field][field.labelToDisplay] : requestData[field.field]) | titlecase }}
+                  </span>
+                }
+                @default {
+                  <span>
+                    <div>
+                      @switch (field.field) {
+                        @case ('cities') {
+                          <span>
+                            @for (subField of requestData[field.field]; track subField) {
+                              <div>
+                                {{ subField.label || subField.name || subField }}
+                              </div>
+                            }
+                          </span>
+                        }
+                        @default {
+                          <span>
+                            {{ field.labelToDisplay ? requestData[field.field][field.labelToDisplay] : requestData[field.field] }}
+                          </span>
+                        }
+                      }
+                    </div>
+                  </span>
+                }
+              }
+            </div>
+          </div>
+        }
+      }
+    </div>
+  }
+</div>

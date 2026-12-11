@@ -1,0 +1,5 @@
+@import 'app/core/features/configuration/configuration-management.scss';
+
+:host ::ng-deep .locations-table .header-filter-row .filter-input {
+    height: 23px;
+}

@@ -1,0 +1,11 @@
+// Override the typography in the core CSS.
+
+@use '@angular/material' as mat;
+
+$regular-font: 'Avolta-Saans-Regular', 'Noto Sans', sans-serif;
+
+$custom-typography: mat.m2-define-typography-config(
+  $font-family: $regular-font
+);
+
+@include mat.all-component-typographies($custom-typography);

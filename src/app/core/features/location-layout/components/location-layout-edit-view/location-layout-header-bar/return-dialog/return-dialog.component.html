@@ -1,0 +1,26 @@
+<h1 mat-dialog-title class="mb-0">
+  Return Layout:
+  <b>{{layout.versionName}}</b>
+  <button type="button" class="btn-close" mat-dialog-close></button>
+</h1>
+
+<div mat-dialog-content class="overflow-hidden pt-0">
+  <div class="col-12">
+    <span>Please provide your feedback on returning the layout for review.</span>
+    <mat-form-field class="w-100 font-size-14 layout-form-field mb-3"appearance="outline">
+      <mat-label>Feedback:</mat-label>
+      <textarea matInput [maxLength]="maxLength" [(ngModel)]="returnReason"></textarea>
+    </mat-form-field>
+
+  </div>
+</div>
+
+<div mat-dialog-actions class="p-3 mt-3 justify-content-between">
+  <button mat-button color="accent" mat-dialog-close>
+    Cancel
+  </button>
+
+  <button mat-button color="primary" [disabled]="!returnReason" (click)="returnLayout()">
+    Save
+  </button>
+</div>

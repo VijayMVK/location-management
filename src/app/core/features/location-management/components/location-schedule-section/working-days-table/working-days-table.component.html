@@ -1,0 +1,143 @@
+<div class="w-100 mt-2">
+	<p class="m-0 warning fw-700 fst-italic">
+		Please note that the unified hours will overwrite the daily values for
+		open days.
+	</p>
+	<app-working-days-main-scheduler
+		[workingDaysNotApplicable]="
+			isScheduleDisabledByIs24Hours(addEditForm.get('is24HoursValue')?.value) ||
+			store.isLocationStatusClosed() ||
+			isWorkingDaysFixedAttribute
+		"
+		(mainTogglerChanged)="setPickersAvailabilityByMainToggler($event)"
+		(pickersChanged)="setOpenedWorkingDaysByMainPickerValues($event)"
+	></app-working-days-main-scheduler>
+
+	<mat-table
+		#workingDaysTable
+		[dataSource]="workingDaysDataSource"
+		class="working-days-table"
+		[formGroup]="fieldFormGroup"
+	>
+		@for (
+			col of WORKING_DAYS_COLS;
+			track locationManagementTrackByService.trackByField(k, col);
+			let k = $index
+		) {
+			<ng-container [matColumnDef]="col?.field">
+				<mat-header-cell *matHeaderCellDef>
+					{{ col.label }}
+				</mat-header-cell>
+				<mat-cell
+					*matCellDef="let data; let i = index"
+					[ngClass]="{
+						'open-time-column-cell':
+							col.inputType === 'time' && !col.subLabel,
+						'close-time-column-cell':
+							col.inputType === 'time' && col.subLabel,
+						'nextday-column-cell': col.inputType === 'icon'
+					}"
+				>
+					@switch (col?.inputType) {
+						@case ('label') {
+							<div
+								[ngClass]="
+									!!fieldControls[i].controls['open'].value
+										? 'fw-700'
+										: 'fw-100'
+								"
+							>
+								{{ data[col.field] }}
+							</div>
+						}
+						@case ('time') {
+							<div class="d-flex">
+								@if (col.subLabel) {
+									<span class="pe-3 ps-1 pt-2">
+										{{ col.subLabel }}
+									</span>
+								}
+								<div
+									class="time-field"
+									[class.time-field-disabled]="
+										isWorkingDayTimePickerDisabled(i, field)
+									"
+								>
+									<ngx-timepicker-field
+										class="no-border-bottom"
+										[controlOnly]="true"
+										[formControl]="
+											fieldControls[i].controls[col.field]
+										"
+										[format]="12"
+										defaultTime="08:00"
+										(timeChanged)="
+											onTimeChanged($event, col)
+										"
+									></ngx-timepicker-field>
+									@if (
+										isWorkingDayTimePickerDisabled(i, field)
+									) {
+										<div class="time-field-blocker"></div>
+									}
+								</div>
+							</div>
+						}
+						@case ('checkbox') {
+							<div class="toggle-column">
+								<mat-slide-toggle
+									[formControl]="
+										fieldControls[i].controls[col.field]
+									"
+									(change)="
+										onSlideToggleChange($event, i, col)
+									"
+								>
+									<span
+										class="fw-700"
+										[ngClass]="
+											fieldControls[i].controls[col.field]
+												.value
+												? 'green'
+												: 'red'
+										"
+									>
+										{{
+											fieldControls[i].controls[col.field]
+												.value
+												? 'Open'
+												: 'Closed'
+										}}
+									</span>
+								</mat-slide-toggle>
+							</div>
+						}
+						@case ('icon') {
+							<div>
+								@if (
+									fieldControls[i].controls[col.field].value
+								) {
+									<span class="d-flex font-size-14">
+										<mat-icon class="calendar">
+											calendar_today
+										</mat-icon>
+										<span>
+											{{ col.label }}
+										</span>
+									</span>
+								}
+							</div>
+						}
+					}
+				</mat-cell>
+			</ng-container>
+		}
+		<mat-header-row
+			*matHeaderRowDef="workingDaysDisplayedColumns"
+		></mat-header-row>
+		<mat-row
+			*matRowDef="let row; columns: workingDaysDisplayedColumns"
+			[ngClass]="{ 'greyed-out-cell-subfield': isFieldDisabled(field) }"
+		></mat-row>
+	</mat-table>
+</div>

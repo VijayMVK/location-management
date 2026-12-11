@@ -1,0 +1,14 @@
+@if (account) {
+  <div class="nav-user-credentials">
+    <div class="btn-group" aria-label="User Role and View Type">
+      <button class="btn not-clickable">
+        <p class="user-name">
+          <span>{{account?.firstName}} {{account?.lastName}}</span>
+        </p>
+        <div>
+          {{selectedCredentials?.selectedUserRole?.label}}
+        </div>
+      </button>
+    </div>
+  </div>
+}

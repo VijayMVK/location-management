@@ -1,0 +1,262 @@
+<div class="tight-container mx-3">
+	<lm-jhi-alert></lm-jhi-alert>
+	<div class="row mt-2">
+		<div class="col-xl-6 order-xl-1 mt-2 align-self-end full-row-media">
+			<div class="row pb-2">
+				<div class="col-8">
+					<h4 class="red-border">Feature Flags</h4>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="card widget-card mr-2">
+		<div class="row">
+			<div class="col-12">
+				<p-table
+					class="feature-flags-table"
+					#tableRef
+					[value]="featureFlags()"
+					dataKey="name"
+					[loading]="loading()"
+					[globalFilterFields]="[
+						'name',
+						'description',
+						'lastModifiedBy',
+						'lastModifiedDate',
+						'reason'
+					]"
+					[tableStyle]="{ 'min-width': '75rem' }"
+				>
+					<ng-template pTemplate="caption">
+						<div class="flex">
+							<p-iconField
+								iconPosition="left"
+								class="ml-auto"
+							>
+								<p-inputIcon>
+									<i class="pi pi-search"></i>
+								</p-inputIcon>
+								<input
+									id="filter-by-search"
+									pInputText
+									type="text"
+									(input)="filter(tableRef, $event)"
+									placeholder="Search keyword"
+									aria-label="Search feature flags"
+								/>
+							</p-iconField>
+						</div>
+					</ng-template>
+					<ng-template pTemplate="header">
+						<tr>
+							<th
+								scope="col"
+								pSortableColumn="name"
+								style="width: 14%"
+							>
+								<div
+									class="d-flex justify-content-between align-items-center header-wrapper"
+								>
+									<div class="header-text">Name</div>
+									<p-sortIcon
+										class="float-end"
+										field="name"
+									/>
+								</div>
+							</th>
+							<th
+								scope="col"
+								pSortableColumn="description"
+								class="description-column"
+							>
+								<div
+									class="d-flex justify-content-between align-items-center header-wrapper"
+								>
+									<div class="header-text">Description</div>
+									<p-sortIcon
+										class="float-end"
+										field="description"
+									/>
+								</div>
+							</th>
+							<th
+								scope="col"
+								pSortableColumn="lastModifiedBy"
+								style="width: 12%"
+							>
+								<div
+									class="d-flex justify-content-between align-items-center header-wrapper"
+								>
+									<div class="header-text">
+										Last Modified By
+									</div>
+									<p-sortIcon
+										class="float-end"
+										field="lastModifiedBy"
+									/>
+								</div>
+							</th>
+							<th
+								scope="col"
+								pSortableColumn="lastModifiedDate"
+								style="width: 10%"
+							>
+								<div
+									class="d-flex justify-content-between align-items-center header-wrapper"
+								>
+									<div class="header-text">
+										Last Modified Date
+									</div>
+									<p-sortIcon
+										class="float-end"
+										field="lastModifiedDate"
+									/>
+								</div>
+							</th>
+							<th
+								scope="col"
+								pSortableColumn="reason"
+								style="width: 32%"
+							>
+								<div
+									class="d-flex justify-content-between align-items-center header-wrapper"
+								>
+									<div class="header-text">Reason</div>
+									<p-sortIcon
+										class="float-end"
+										field="reason"
+									/>
+								</div>
+							</th>
+							<th
+								scope="col"
+								pSortableColumn="enabled"
+								style="width: 6%"
+							>
+								<div
+									class="d-flex justify-content-between align-items-center header-wrapper"
+								>
+									<div class="header-text">Enabled</div>
+									<p-sortIcon
+										class="float-end"
+										field="enabled"
+									/>
+								</div>
+							</th>
+						</tr>
+						<tr>
+							<th scope="col">
+								<p-columnFilter
+									type="text"
+									field="name"
+									placeholder="Search by name"
+									ariaLabel="Filter Name"
+								/>
+							</th>
+							<th scope="col" class="description-column">
+								<p-columnFilter
+									type="text"
+									field="description"
+									placeholder="Search by description"
+									ariaLabel="Filter Description"
+								/>
+							</th>
+							<th scope="col">
+								<p-columnFilter
+									field="lastModifiedBy"
+									matchMode="in"
+									[showMenu]="false"
+								>
+									<ng-template
+										pTemplate="filter"
+										let-value
+										let-filterCallback="filterCallback"
+									>
+										<p-multiSelect
+											[ngModel]="value"
+											[options]="lastModifiedByOptions()"
+											placeholder="Any"
+											(onChange)="
+												filterMultiselect(
+													$event,
+													filterCallback
+												)
+											"
+											optionLabel="name"
+											optionValue="name"
+											appendTo="body"
+										></p-multiSelect>
+									</ng-template>
+								</p-columnFilter>
+							</th>
+							<th scope="col">
+								<p-columnFilter
+									field="lastModifiedDate"
+									type="date"
+								></p-columnFilter>
+							</th>
+							<th scope="col">
+								<p-columnFilter
+									type="text"
+									field="reason"
+									placeholder="Search by reason"
+									ariaLabel="Filter Reason"
+								/>
+							</th>
+							<th scope="col">
+								<p-columnFilter
+									type="boolean"
+									field="enabled"
+								/>
+							</th>
+						</tr>
+					</ng-template>
+					<ng-template
+						pTemplate="body"
+						let-it
+					>
+						<tr [ngClass]="{ 'row-disabled': it._disabled }">
+							<td>
+								{{ it.name }}
+							</td>
+							<td class="description-column">
+								<div
+									class="description-text"
+									[matTooltip]="it.description"
+									matTooltipPosition="above"
+									tabindex="0"
+								>
+									{{ it.description }}
+								</div>
+							</td>
+							<td>
+								{{ it.lastModifiedBy }}
+							</td>
+							<td>
+								{{ it.lastModified }}
+							</td>
+							<td>
+								{{ it.reason }}
+							</td>
+							<td style="padding-left: 8px !important">
+								<mat-checkbox
+									[disabled]="it._disabled"
+									[checked]="it.enabled"
+									(change)="
+										onEnabledChange(it, $event.checked)
+									"
+								></mat-checkbox>
+							</td>
+						</tr>
+					</ng-template>
+					<ng-template pTemplate="emptymessage">
+						<tr>
+							<td colspan="6">No feature flags defined.</td>
+						</tr>
+					</ng-template>
+				</p-table>
+			</div>
+		</div>
+	</div>
+</div>

@@ -1,0 +1,19 @@
+<h1 mat-dialog-title class="mb-0">
+  Save Change Confirmation
+</h1>
+
+<mat-dialog-content>
+  <strong>The Cut Off Date is due.</strong>
+  <p>Any changes done after this date will not be included in the Organic Growth reporting data.</p>
+  <p>Do you want to continue with this change?</p>
+</mat-dialog-content>
+
+<mat-dialog-actions class="p-3 pb-0 justify-content-end">
+  <button mat-stroked-button color="warn" [mat-dialog-close]="false">
+    <fa-icon icon="ban"></fa-icon>&nbsp;<span>No</span>
+  </button>
+
+  <button mat-button color="primary" [mat-dialog-close]="true">
+    <fa-icon icon="check"></fa-icon>&nbsp;<span>Yes</span>
+  </button>
+</mat-dialog-actions>

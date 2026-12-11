@@ -1,0 +1,1445 @@
+@import 'bootstrap-variables';
+@import 'dufry-variables';
+
+/* ==========================================================================
+Buttons
+========================================================================== */
+
+.mat-ripple-element {
+    background-color: var(--lm-ripple-color, rgba(255, 255, 255, 0.2)) !important;
+}
+
+.mat-mdc-button.mat-accent {
+    --mat-mdc-button-persistent-ripple-color: inherit;
+}
+
+.mat-mdc-button.mat-primary,
+.mat-mdc-outlined-button.mat-primary {
+    --mat-mdc-button-persistent-ripple-color: inherit;
+    --mat-mdc-button-ripple-color: inherit;
+}
+
+.mat-mdc-button,
+.mat-mdc-raised-button,
+.mat-mdc-mini-fab {
+    &.mat-primary {
+        background-color: $dufry-red !important;
+        color: $white !important;
+
+        &.view-button {
+            height: 25px;
+        }
+
+        &:disabled {
+            color: $white;
+            background-color: $dufry-red;
+            opacity: 0.6;
+        }
+    }
+
+    &.mat-accent {
+        background-color: $dufry-grey !important;
+        color: $white !important;
+
+        &:disabled {
+            color: $white;
+            background-color: $dufry-grey;
+            opacity: 0.6;
+        }
+    }
+
+    &.mat-warn {
+        background-color: $dufry-dark-grey !important;
+        color: $white !important;
+
+        &:disabled {
+            color: $white;
+            background-color: $night-500;
+            opacity: 0.6;
+        }
+    }
+
+    &.mat-information {
+        background-color: $yellow-golden;
+        color: $white;
+        &:disabled {
+            background-color: $yellow-golden;
+            color: $white;
+            opacity: 0.6;
+        }
+    }
+
+    &.mat-success {
+        background-color: $green-success;
+        color: $white;
+        &:disabled {
+            background-color: $green-success;
+            color: $white;
+            opacity: 0.6;
+        }
+    }
+}
+
+.mdc-button__label {
+    letter-spacing: normal;
+}
+
+.mat-mdc-outlined-button {
+    --mat-mdc-button-persistent-ripple-color: #fff8f7 !important;
+
+    &.mat-primary {
+        color: $dufry-red !important;
+    }
+
+    &.mat-accent {
+        color: $dufry-grey !important;
+    }
+
+    &.mat-warn {
+        color: $dufry-dark-grey !important;
+    }
+
+    &.mat-secondary {
+        background-color: $dufry-red;
+        color: $white !important;
+
+        &:disabled {
+            background-color: $dufry-red;
+            border: 1px solid $dufry-red;
+            color: $white;
+            opacity: 0.6;
+        }
+    }
+}
+
+.clear-filters-btn,
+.confirm-btn {
+  &.mat-mdc-button, &.mat-mdc-raised-button {
+    padding: 0 16px;
+  }
+}
+
+.clear-filters-btn {
+&.mat-mdc-button, &.mat-mdc-raised-button {
+  height: 32px;
+}
+}
+
+jhi-vc-user-credentials-dialog .mat-mdc-dialog-actions .mat-mdc-button-base+.mat-mdc-button-base {
+  margin-left: 0;
+}
+
+jhi-lock-manufacturer .icon-button {
+
+  mat-label {
+    padding-top: 7px;
+
+
+    &.edit-label {
+      padding-top: 9px;
+    }
+  }
+}
+
+/* ==========================================================================
+Inputs & form fields
+========================================================================== */
+
+.mat-mdc-select-arrow {
+    margin: 0 4px;
+}
+
+.mat-mdc-input-element {
+    caret-color: $dufry-red;
+
+    &.ng-invalid,
+    &.ng-valid[required] {
+        border: none;
+    }
+}
+
+.mdc-text-field {
+    padding: 0 !important;
+}
+
+.mat-mdc-form-field-subscript-wrapper {
+    display: none !important;
+}
+.show-error .mat-mdc-form-field-subscript-wrapper {
+    display: block !important;
+}
+
+.field-height {
+    height: 56px;
+}
+.mat-mdc-form-field-error-wrapper {
+    padding: 0 !important;
+}
+
+.ng-dropdown-panel .ng-dropdown-panel-items .ng-option.ng-option-selected,
+.ng-dropdown-panel .ng-dropdown-panel-items .ng-option.ng-option-selected.ng-option-marked {
+    background-color: $white !important;
+}
+
+.ng-dropdown-panel .ng-dropdown-panel-items .ng-option.ng-option-marked {
+    background-color: $white !important;
+}
+
+.ng-dropdown-panel .ng-dropdown-panel-items .ng-option {
+    padding: 2px 10px !important;
+}
+
+.ng-select.ng-select-multiple .ng-select-container .ng-value-container {
+    padding-left: 0 !important;
+}
+
+.ng-select .ng-arrow-wrapper {
+    padding-right: 0px !important;
+    padding-left: 7px !important;
+}
+
+.mdc-text-field .mdc-floating-label:not(.mdc-floating-label--float-above) {
+    transform: none;
+}
+
+.close-btn.mat-mdc-form-field {
+    .mat-mdc-icon-button .close-icon {
+        padding-top: 4px;
+        padding-right: 4px;
+    }
+
+    .mat-mdc-icon-button .mat-mdc-button-persistent-ripple {
+        left: -3px !important;
+        right: 2px !important;
+        top: 0 !important;
+        bottom: 0 !important;
+    }
+}
+
+.close-icon.material-icons {
+    font-size: 15px;
+    height: 15px !important;
+    width: 15px !important;
+}
+
+.close-icon.mat-icon {
+    height: 24px;
+}
+
+.close-btn {
+    &.mat-mdc-icon-button.mat-mdc-button-base {
+        padding: 4px 0 0 0;
+    }
+
+    &.mat-mdc-icon-button {
+        height: 24px;
+        width: 24px;
+    }
+}
+
+.material-icons {
+    font-size: 15px;
+}
+
+.thumbnail-menu {
+    margin-bottom: 10px;
+}
+
+.mat-mdc-text-field-wrapper:not(.mdc-text-field--outlined) .mat-mdc-form-field-infix {
+    padding-bottom: 8px;
+}
+
+.mdc-text-field--filled:not(.mdc-text-field--disabled).mdc-text-field--focused .mdc-floating-label,
+.mdc-text-field--filled:not(.mdc-text-field--disabled).mdc-text-field--focused .mdc-floating-label--float-above {
+    color: $dufry-rgba-099 !important;
+}
+
+.mat-form-field-appearance-fill .mat-mdc-select-arrow-wrapper {
+    transform: none !important;
+}
+
+.mat-mdc-select-placeholder {
+    font-size: 14px;
+}
+
+.mat-mdc-select {
+    font-size: 14px !important;
+}
+
+.mat-mdc-option.pseudo-checkbox-hidden .mat-pseudo-checkbox {
+    display: none;
+}
+
+// display checkbox in select
+.mat-mdc-option.checkbox-displayed .mat-pseudo-checkbox {
+  display: block;
+}
+
+.mat-mdc-option .mat-pseudo-checkbox-full {
+    margin-right: 8px !important;
+}
+
+.mat-pseudo-checkbox {
+    width: 16px !important;
+    height: 16px !important;
+}
+
+.mat-mdc-checkbox {
+    --mdc-checkbox-unselected-hover-state-layer-opacity: 0;
+    --mdc-checkbox-unselected-focus-state-layer-color: #{$dufry-red};
+    --mdc-checkbox-unselected-hover-state-layer-color: #{$dufry-red};
+    --mdc-checkbox-unselected-pressed-state-layer-color: #{$dufry-red};
+
+    font-family: inherit;
+    font-size: 14px;
+
+    .mdc-checkbox {
+        &:hover {
+            background-color: $white !important;
+        }
+        .mdc-checkbox__native-control:enabled:not(:checked):not(:indeterminate):not([data-indeterminate='true'])
+            ~ .mdc-checkbox__background {
+            border-color: $dufry-rgba-08a !important;
+        }
+
+        .mdc-checkbox__native-control:focus ~ .mdc-checkbox__ripple {
+            background-color: $white !important;
+        }
+
+        &:hover .mdc-checkbox__native-control:checked ~ .mat-mdc-checkbox-ripple .mat-ripple-element {
+            background-color: $dufry-red !important;
+        }
+
+        .mdc-checkbox__native-control:enabled:checked ~ .mdc-checkbox__background,
+        .mdc-checkbox__native-control:enabled:indeterminate ~ .mdc-checkbox__background {
+            border-color: $dufry-red !important;
+            background-color: $dufry-red !important;
+        }
+    }
+}
+
+.mdc-checkbox {
+    padding: 0 !important;
+
+    .mdc-checkbox__background {
+        left: 0 !important;
+        top: 0 !important;
+        width: 16px;
+        height: 16px;
+    }
+}
+
+.mat-mdc-checkbox .mdc-label {
+    padding-left: 8px;
+}
+
+.mat-mdc-select-panel {
+    padding: 0 !important;
+    .mdc-list-item--selected {
+        .mdc-list-item__primary-text {
+            color: #474747 !important;
+        }
+        .mat-pseudo-checkbox-checked.mat-pseudo-checkbox-minimal::after,
+        .mat-primary .mat-pseudo-checkbox-indeterminate.mat-pseudo-checkbox-minimal::after {
+            color: $white !important;
+        }
+    }
+    .mat-mdc-option.mat-mdc-option-multiple {
+        .mat-mdc-raised-button.mat-primary {
+            background-color: $dufry-red;
+        }
+        .mat-mdc-raised-button.mat-accent {
+            background-color: $dufry-grey;
+        }
+        .mat-pseudo-checkbox-checked {
+            background-color: $dufry-red;
+        }
+    }
+}
+
+mat-option.mat-mdc-option.checkbox-hidden {
+    mat-pseudo-checkbox.mat-pseudo-checkbox-checked {
+        display: none;
+    }
+}
+
+.mat-mdc-option.mdc-list-item--selected:not(.mdc-list-item--disabled) .mdc-list-item__primary-text {
+    color: $dufry-medium-blue !important;
+}
+
+.grayed-out .mat-mdc-form-field .mat-mdc-text-field-wrapper {
+    background-color: $night-300 !important;
+}
+
+input.mat-select-search-input {
+    color: $dufry-medium-blue !important;
+}
+
+.mat-select-search-inner-row .mat-select-search-clear {
+    color: $black !important;
+}
+
+.mat-mdc-option.option-height {
+    min-height: 36px;
+}
+
+.mat-mdc-option.mdc-list-item--selected:not(.mdc-list-item--disabled):not(.mat-mdc-option-multiple) {
+    background-color: $night-100 !important;
+}
+
+div.mat-mdc-autocomplete-panel {
+    padding: 0 !important;
+}
+
+.mat-mdc-form-field-infix {
+    min-height: 0 !important;
+}
+
+.category-option.mat-mdc-option {
+    height: 36px;
+    min-height: inherit;
+  }
+
+jhi-selection-vendor-form {
+
+  .mdc-button__label {
+    padding-right: 3px;
+  }
+
+  .floating-placeholder {
+    z-index: 2 !important;
+  }
+  .mdc-text-field {
+    overflow: inherit !important;
+  }
+}
+
+jhi-selection-manufacturer-form {
+  ng-select {
+    padding-top: 14px;
+  }
+
+  .ng-value-container {
+    margin: 0 !important;
+
+  .ng-value {
+    margin: 0 !important;
+    }
+  }
+}
+
+
+jhi-selection-vendor-form, jhi-selection-manufacturer-form {
+  .infinite-scroll .ng-select-container .ng-clear-wrapper {
+    padding: 0px 0px 1px 10px;
+  }
+
+  .ng-select.ng-select-single .ng-select-container .ng-value-container .ng-value {
+    border: none !important;
+  }
+
+  .mat-mdc-card p span {
+    font-size: 14px;
+  }
+
+  .mat-mdc-card .mat-mdc-form-field-infix mat-label {
+    font-size: 14px;
+  }
+
+  .mat-mdc-input-element {
+    font-size: 14px !important;
+  }
+
+  .mat-mdc-form-field-subscript-wrapper {
+    position: relative !important;
+    display: block !important;
+  }
+
+  .mat-mdc-form-field-error {
+    font-size: 10px !important;
+  }
+
+  .mat-mdc-text-field-wrapper {
+    height: 56px !important;
+  }
+
+  .mat-mdc-text-field-wrapper:not(.mdc-text-field--outlined) .mat-mdc-form-field-infix {
+    padding-bottom: 16px !important;
+    padding-top: 24px !important;
+  }
+}
+
+.mat-mdc-form-field.mat-form-field-disabled.cpc-vendor-code-input .mat-mdc-text-field-wrapper .mat-mdc-form-field-flex .mat-mdc-form-field-infix .mat-mdc-input-element {
+  display: inherit;
+  color: $night-950;
+}
+
+.cpc-vendor-code-input .mat-mdc-text-field-wrapper:not(.mdc-text-field--outlined) .mat-mdc-form-field-infix {
+  padding-bottom: 2px !important;
+  padding-top: 0;
+}
+
+jhi-vmm-vpt .mat-mdc-tooltip-trigger mat-icon {
+  font-size: 24px;
+}
+
+.manufacturer-option, .vendor-option {
+  &.mat-mdc-option {
+ height: inherit !important;
+}
+}
+
+jhi-user-filters .mdc-form-field {
+  margin-top: 4px;
+  margin-bottom: 4px;
+  .mdc-label {
+  font-size: 12px;
+}
+}
+
+jhi-location-size-overview-mass-update-dialog .mat-mdc-form-field {
+  height: inherit !important;
+
+mat-label {
+  font-size: 16px !important;
+}
+.mat-mdc-form-field-subscript-wrapper {
+   display: inline-block !important;
+}
+
+}
+
+jhi-location-size-overview-actions .mat-mdc-floating-label.mdc-floating-label--float-above {
+  display: inline-block !important;
+}
+
+
+
+jhi-configuration-selection {
+
+    .mat-mdc-form-field {
+        height: 50px !important;
+        padding-right: 12px;
+        padding-left: 12px;
+
+        .mat-mdc-form-field-required-marker {
+            display: inline-block !important;
+        }
+    }
+
+    .mat-mdc-form-field-subscript-wrapper {
+        display: none !important;
+    }
+
+    .mdc-text-field--disabled {
+        mat-label {
+            display: none !important;
+        }
+
+        .mat-mdc-form-field-required-marker {
+            display: none !important;
+        }
+    }
+
+    form mat-error {
+        padding-left: 12px;
+    }
+}
+
+jhi-location-size-overview-mass-update-dialog {
+  .mat-mdc-dialog-content {
+    padding-bottom: 0 !important;
+    margin-top: 0 !important
+  }
+
+  .mat-mdc-dialog-title {
+    padding-bottom: 14px;
+    padding-top: 16px !important;
+  }
+
+  .mat-mdc-form-field .mat-mdc-form-field-required-marker {
+    display: inline-block !important;
+  }
+
+  .mdc-text-field--disabled {
+    mat-label {
+      display: none !important;
+    }
+
+    .mat-mdc-form-field-required-marker {
+      display: none !important;
+    }
+  }
+
+  .mat-mdc-form-field:not(.mat-form-field-invalid) .mat-mdc-form-field-flex .mat-mdc-floating-label.mdc-floating-label--float-above {
+    display: none !important;
+  }
+
+  .mdc-text-field--filled .mdc-floating-label--float-above {
+    transform: none !important;
+  }
+
+  .mat-mdc-form-field .mdc-text-field--focused .mat-mdc-form-field-flex .mat-mdc-form-field-infix .mdc-floating-label--float-above {
+    color: #f44336 !important;
+  }
+
+  .mdc-line-ripple::after {
+    border-bottom-width: 0 !important;
+  }
+
+  label {
+    font-size: 14px;
+  }
+
+  form .mat-mdc-form-field .mat-mdc-input-element {
+    font-size: 16px !important;
+  }
+}
+
+.mat-mdc-dialog-container .mdc-dialog__surface jhi-location-size-overview-mass-update-dialog .mat-mdc-dialog-actions {
+  padding: 1rem !important;
+}
+
+
+jhi-location-size-overview-right-panel {
+  .mat-mdc-floating-label.mdc-floating-label--float-above {
+  display: block !important;
+  mat-label {
+    font-size: 18px;
+  }
+}
+
+.mat-mdc-form-field .mat-mdc-form-field-required-marker {
+  display: inline-block !important;
+  color: #f44336 !important;
+}
+
+.mat-mdc-form-field-icon-suffix div {
+  font-size: 16px;
+}
+
+  form .mat-mdc-form-field .mat-mdc-input-element {
+    font-size: 16px !important;
+  }
+}
+
+jhi-location-size-reason-dialog {
+
+.mat-mdc-select .mat-mdc-select-min-line {
+  font-size: 14px !important;
+}
+.mat-mdc-floating-label.mdc-floating-label--float-above {
+  mat-label {
+    display: none !important;
+  }
+
+  .mat-mdc-form-field-required-marker {
+    display: none !important;
+  }
+}
+
+.proceed-btn .mdc-button__label {
+  padding-left: 10px;
+  padding-right: 10px;
+}
+}
+
+jhi-testers-hierarchy-add-edit-dialog {
+    .mat-mdc-select, .mat-mdc-select-placeholder {
+        font-size: 12px !important;
+
+    }
+
+    .mat-mdc-select-disabled {
+        opacity: 0.7;
+    }
+
+    .mat-mdc-input-element:disabled {
+        opacity: 0.6;
+    }
+}
+/* ==========================================================================
+Dialogs
+========================================================================== */
+.cdk-overlay-pane {
+    max-height: 80vh;
+
+    .mat-mdc-dialog-container {
+        &::-webkit-scrollbar-track {
+            -webkit-box-shadow: inset 0 0 2px $dufry-rgba-04d;
+            border-radius: 5px;
+            background-color: $white;
+        }
+
+        &::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+            background-color: $white;
+        }
+
+        &::-webkit-scrollbar-thumb {
+            border-radius: 5px;
+            -webkit-box-shadow: inset 0 0 2px $dufry-rgba-04d;
+            background-color: $dufry-grey;
+        }
+    }
+}
+
+.mat-mdc-dialog-container .mdc-dialog__surface {
+    padding: 24px !important;
+    .mat-mdc-dialog-title {
+        border-bottom: 1px solid $dufry-heat-red-100;
+        display: flex;
+        span {
+            align-self: center;
+        }
+        .btn-close {
+            box-shadow: none;
+            font-size: 14px;
+            padding: 0;
+            margin: 0;
+            margin-left: auto;
+            align-self: center;
+        }
+    }
+
+    .mat-mdc-dialog-content {
+        margin-top: 15px !important;
+        color: $dufry-medium-blue;
+
+        &::-webkit-scrollbar-track {
+            -webkit-box-shadow: inset 0 0 2px $dufry-rgba-04d;
+            border-radius: 5px;
+            background-color: $white;
+        }
+
+        &::-webkit-scrollbar {
+            width: 8px;
+            background-color: $white;
+        }
+
+        &::-webkit-scrollbar-thumb {
+            border-radius: 5px;
+            -webkit-box-shadow: inset 0 0 2px $dufry-rgba-04d;
+            background-color: $dufry-grey;
+        }
+    }
+
+    .mat-mdc-dialog-actions {
+        border-top: 1px solid $dufry-heat-red-100;
+        padding: 16px;
+
+        .mat-mdc-outlined-button,
+        .mat-mdc-button,
+        .mat-mdc-raised-button {
+            margin-right: 8px;
+        }
+    }
+}
+
+.mat-mdc-option .mat-pseudo-checkbox {
+  display: none;
+}
+
+.cost-management-period-update-category-options .mat-pseudo-checkbox {
+  display: inline-block;
+}
+
+.mat-mdc-dialog-content .mat-mdc-form-field .mat-mdc-input-element {
+  font-size: 14px;
+}
+
+jhi-table-processing-log-vis-automation p-multiselect,
+jhi-recon-report {
+
+  .p-multiselect-label {
+    padding: .29em 2em 0.529em .429em;
+  }
+}
+
+jhi-save-rule-dialog .mat-mdc-dialog-content {
+  padding: 0 16px 16px 16px !important;
+}
+
+/* ==========================================================================
+Progress bar
+========================================================================== */
+.mat-mdc-progress-bar {
+    height: 10px;
+    border-radius: 2px !important;
+    &.mat-warn {
+        .mdc-linear-progress__bar-inner {
+            border-color: $dufry-red;
+        }
+        .mdc-linear-progress__buffer {
+            background-color: $dufry-heat-red-100;
+        }
+        .mdc-linear-progress__buffer-bar {
+            background-color: $dufry-heat-red-100;
+        }
+    }
+
+    &.mat-accent {
+        .mdc-linear-progress__bar-inner {
+            border-color: $orange-sun;
+        }
+        .mdc-linear-progress__buffer {
+            background-color: $dufry-banana-mania;
+        }
+        .mdc-linear-progress__buffer-bar {
+            background-color: $dufry-banana-mania;
+        }
+    }
+
+    &.mat-primary {
+        .mdc-linear-progress__bar-inner {
+            border-color: $green;
+        }
+        .mdc-linear-progress__buffer {
+            background-color: $green-lime-100;
+        }
+        .mdc-linear-progress__buffer-bar {
+            background-color: $green-lime-100;
+        }
+    }
+}
+
+.mdc-linear-progress__bar-inner {
+    border-color: $dufry-red;
+}
+
+.mdc-linear-progress__buffer-bar {
+    background-color: $dufry-heat-red-100;
+}
+
+.mdc-linear-progress__buffer {
+    background-color: $dufry-heat-red-100;
+}
+
+/* ==========================================================================
+Radio button
+========================================================================== */
+
+.mat-radio-ripple .mat-ripple-element {
+    background-color: $dufry-red !important;
+}
+
+.mat-mdc-radio-button.mat-accent {
+    --mat-radio-checked-ripple-color: #{$white};
+    --mat-radio-ripple-color: #{$white};
+}
+
+.mat-mdc-radio-button {
+    .mdc-radio {
+        .mdc-radio__native-control:focus:enabled:not(:checked) ~ .mdc-radio__background .mdc-radio__outer-circle {
+            border-color: $dufry-rgba-08a !important;
+        }
+        .mdc-radio__native-control:enabled + .mdc-radio__background .mdc-radio__inner-circle {
+            border-color: $dufry-red !important;
+            background-color: $dufry-red !important;
+        }
+
+        &:not(:disabled):active .mdc-radio__native-control:enabled + .mdc-radio__background .mdc-radio__inner-circle {
+            border-color: $dufry-red !important;
+        }
+
+        &:hover .mdc-radio__native-control:enabled + .mdc-radio__background .mdc-radio__inner-circle {
+            border-color: $dufry-red !important;
+        }
+
+        .mdc-radio__native-control:enabled:checked + .mdc-radio__background .mdc-radio__outer-circle {
+            border-color: $dufry-red !important;
+        }
+
+        &:not(:disabled):active .mdc-radio__native-control:enabled:checked + .mdc-radio__background .mdc-radio__outer-circle {
+            border-color: $dufry-red !important;
+        }
+
+        &.mdc-radio__native-control:enabled:checked + .mdc-radio__background .mdc-radio__outer-circle {
+            border-color: $dufry-red !important;
+        }
+
+        &:hover .mdc-radio__native-control:enabled:checked + .mdc-radio__background .mdc-radio__outer-circle {
+            border-color: $dufry-red !important;
+        }
+    }
+}
+
+/* ==========================================================================
+Calendar
+========================================================================== */
+
+.mat-calendar-body-selected {
+    background-color: $dufry-red !important;
+}
+
+.mat-datepicker-toggle-active {
+    color: $dufry-red !important;
+}
+
+.mat-calendar-body-cell-content.mat-focus-indicator {
+    --mat-datepicker-calendar-date-hover-state-background-color: $dufry-rgba-00a;
+}
+
+.cdk-program-focused
+    .mat-calendar-body-active
+    > .mat-calendar-body-cell-content:not(.mat-calendar-body-selected):not(.mat-calendar-body-comparison-identical) {
+    background-color: $white !important;
+}
+
+.filter-calendar .mat-mdc-text-field-wrapper:not(.mdc-text-field--outlined) .mat-mdc-form-field-infix {
+    padding-bottom: 16px !important;
+}
+.filter-calendar
+    .mat-mdc-text-field-wrapper
+    .mat-mdc-form-field-flex
+    .mat-mdc-form-field-icon-suffix
+    .mat-datepicker-toggle
+    .mat-mdc-icon-button {
+    --mat-icon-button-state-layer-color: white !important;
+}
+
+.filter-calendar .mat-mdc-form-field-icon-suffix{
+  display:flex;
+}
+
+/* ==========================================================================
+Tabs
+========================================================================== */
+
+.mat-mdc-tab-header {
+    --mdc-tab-indicator-active-indicator-color: #{$dufry-red};
+    --mat-tab-header-active-label-text-color: $dufry-medium-blue;
+    --mat-tab-header-active-ripple-color: transparent;
+    --mat-tab-header-inactive-ripple-color: transparent;
+
+    --mat-tab-header-active-focus-label-text-color: $dufry-medium-blue;
+    --mat-tab-header-active-hover-label-text-color: $dufry-medium-blue;
+    --mat-tab-header-active-focus-indicator-color: transparent;
+    --mat-tab-header-active-hover-indicator-color: transparent;
+    overflow: visible !important;
+    border-bottom: 1px solid $dufry-rgba-01f;
+}
+
+.mat-mdc-tab-label-container {
+    overflow: visible !important;
+}
+
+.mat-mdc-tab {
+    border-top-left-radius: 0;
+    border-top-right-radius: 15px;
+    height: 35px !important;
+    background-color: $white;
+    opacity: 0.7 !important;
+    -webkit-box-shadow: inset 0px 0px 5px -1px $dufry-rgba-04f;
+    -moz-box-shadow: inset 0px 0px 5px -1px $dufry-rgba-04f;
+    box-shadow: inset 0px 0px 5px -1px $dufry-rgba-04f;
+    flex-grow: 0 !important;
+
+    &:first-child {
+        border-left: 1px solid $dufry-platinum;
+    }
+}
+
+.mat-mdc-tab.mdc-tab--active .mdc-tab__text-label {
+    font-family: $regular-font;
+}
+
+.mat-mdc-tab-link-container .mat-mdc-tab-list .mat-mdc-tab-links .mat-mdc-tab-link.mdc-tab--active.mdc-tab-indicator--active {
+    border-bottom: none;
+    opacity: 1 !important;
+    box-shadow:
+        0 -4px 4px -3px $dufry-rgba-029,
+        3px 0px 3px -3px $dufry-rgba-029,
+        -3px 0px 3px -3px $dufry-rgba-029;
+    -webkit-box-shadow:
+        0 -4px 4px -3px $dufry-rgba-029,
+        3px 0px 3px -3px $dufry-rgba-029,
+        -3px 0px 3px -3px $dufry-rgba-029;
+    -moz-box-shadow:
+        0 -4px 4px -3px $dufry-rgba-029,
+        3px 0px 3px -3px $dufry-rgba-029,
+        -3px 0px 3px -3px $dufry-rgba-029;
+}
+
+.mat-mdc-tab-group.mat-primary .mat-ink-bar,
+.mat-mdc-tab-nav-bar.mat-primary .mat-ink-bar {
+    background-color: transparent;
+}
+
+jhi-vc-dashboard {
+  .mat-mdc-tab-header {
+    border-bottom: 0px !important;
+  }
+
+  .mdc-tab-indicator--active {
+    opacity: initial !important;
+
+    .mdc-tab__content {
+      height: 40px;
+      padding-right: 2px;
+
+      .mdc-tab__text-label {
+        box-shadow: none;
+        height: 30px;
+        border-left: 1px solid rgba(0, 0, 0, 0.1);
+      }
+    }
+  }
+}
+
+
+/* ==========================================================================
+Icons
+========================================================================== */
+.mat-icon {
+    height: 24px;
+    width: 20px;
+    font-size: 16px;
+
+    &.mat-primary {
+        color: $dufry-red;
+    }
+
+    &.mat-accent {
+        color: $dufry-grey;
+    }
+
+    &.mat-warn {
+        color: $dufry-dark-grey;
+    }
+
+    &.layout-list-view-icon {
+        font-size: 25px;
+        margin-bottom: 4px;
+        color: $avolta-night;
+    }
+    &.thumbnail-view-icon {
+        font-size: 25px;
+        margin-bottom: 11px;
+        color: $avolta-night;
+    }
+    &.archived-versions-icon {
+        font-size: 25px;
+    }
+}
+
+.mat-mdc-option.contains-mat-select-search {
+    position: relative;
+    padding: 0;
+    display: block;
+}
+
+.mat-mdc-option {
+    background-color: $white;
+    font-size: 14px !important;
+}
+
+/* ==========================================================================
+Snackbar
+========================================================================== */
+
+snack-bar-container.warn-snack-bar {
+    margin: 0 24px 20% 24px;
+    color: $white;
+    background-color: $dufry-red;
+
+    .mat-mdc-simple-snack-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        .close {
+            color: $white;
+            opacity: 1;
+            font-weight: 400;
+        }
+    }
+}
+
+.mat-simple-snackbar button.close {
+  float: right;
+  font-size: 0.7rem;
+  padding-right: 0px;
+  margin-right: 0;
+  margin-top: 5px;
+
+  &:focus {
+  box-shadow: none;
+  }
+ }
+
+/* ==========================================================================
+Ngx-timepicker
+========================================================================== */
+
+.ngx-timepicker {
+    .ngx-timepicker-control {
+        width: 45px !important;
+    }
+    .ngx-timepicker-control__arrows {
+        top: -5px !important;
+        .ngx-timepicker-control__arrow {
+            &:hover {
+                color: $dufry-red;
+            }
+        }
+    }
+    .ngx-timepicker-control--active {
+        &::after {
+            background-color: $dufry-grey !important;
+        }
+    }
+    .period {
+        .period-control {
+            button {
+                &.period-control__button--disabled {
+                    font-size: 1rem !important;
+                }
+                &:focus::after {
+                    background-color: $dufry-grey !important;
+                    bottom: -6px !important;
+                }
+                .period-control__arrow {
+                    &:hover {
+                        color: $dufry-red;
+                    }
+                }
+            }
+        }
+        .period-selector {
+            .period-selector__button--active {
+                color: $dufry-red;
+            }
+            li {
+                &:hover {
+                    background-color: $dufry-rgba-00a;
+                }
+            }
+        }
+    }
+}
+
+.no-border-bottom {
+    .ngx-timepicker {
+        border-bottom: 0px !important;
+        background: transparent !important;
+    }
+}
+
+/* ==========================================================================
+Selection-list
+========================================================================== */
+
+.row-selection {
+    &.mat-mdc-selection-list {
+        display: flex;
+        flex-wrap: wrap;
+        .mat-mdc-list-item {
+            width: auto !important;
+        }
+    }
+}
+
+.mat-mdc-selection-list {
+    .mat-pseudo-checkbox-checked {
+        background: $dufry-red !important;
+    }
+}
+
+/* ==========================================================================
+Accordion
+========================================================================== */
+
+
+// select unit management
+.units-of-measure-form-field {
+    --mat-select-focused-arrow-color: $white;
+
+    .mdc-floating-label,  .mdc-floating-label--float-above {
+      color: $white !important;
+    }
+
+    .mat-mdc-form-field:not(.mat-form-field-disabled) .mat-mdc-floating-label.mdc-floating-label {
+        color: $white !important;
+    }
+
+    .mat-mdc-form-field-subscript-wrapper {
+        height: 0;
+    }
+
+    .mat-mdc-form-field-infix {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .mdc-text-field--filled:not(.mdc-text-field--disabled) {
+        background-color: $dufry-dark-grey !important;
+        height: 48px;
+    }
+
+    .mdc-text-field--filled:not(.mdc-text-field--disabled) .mdc-floating-label,
+    .mdc-text-field--filled:not(.mdc-text-field--disabled) .mdc-floating-label--float-above {
+        color: $white !important;
+    }
+
+    .mdc-text-field--filled:not(.mdc-text-field--disabled) .mdc-line-ripple::before {
+        border-bottom-color: transparent !important;
+    }
+
+    .mdc-text-field--filled:not(.mdc-text-field--disabled):not(.mdc-text-field--focused):hover .mdc-line-ripple::before {
+        border-bottom-color: transparent !important;
+    }
+
+    .mat-mdc-select-arrow {
+        --mat-select-enabled-trigger-text-color: $white;
+        color: $white !important;
+    }
+
+    .mat-mdc-form-field.mat-focused .mat-mdc-select-arrow {
+        color: $white !important;
+    }
+
+    .mdc-text-field--filled:not(.mdc-text-field--disabled).mdc-text-field--focused .mdc-floating-label,
+    .mdc-text-field--filled:not(.mdc-text-field--disabled).mdc-text-field--focused .mdc-floating-label--float-above {
+        color: $white !important;
+    }
+
+    .mat-mdc-select-value-text {
+        color: $white;
+        font-size: 14px;
+    }
+    .mat-mdc-form-field-focus-overlay {
+        background-color: $dufry-dark-grey;
+    }
+
+    .mdc-text-field--filled:not(.mdc-text-field--disabled) .mdc-line-ripple::after {
+        border-bottom-color: transparent !important;
+    }
+
+      .mat-mdc-floating-label.mdc-floating-label--float-above {
+        display: inline-block !important;
+
+        mat-label {
+          font-size: 16px;
+        }
+      }
+
+      mat-select-trigger {
+        font-size: 14px;
+      }
+
+      .mat-mdc-select-arrow-wrapper {
+        align-items: start;
+      }
+
+}
+
+.unit-of-measure-option {
+  font-size: 16px !important;
+
+  &.mdc-list-item--disabled {
+    color: $dufry-rgba-061 !important;
+  }
+}
+
+// switcher
+.mdc-elevation-overlay {
+    --mdc-elevation-overlay-color: #fafafa;
+    box-shadow:
+        0 2px 1px -1px $night-900,
+        0 1px 1px 0 $night-900,
+        0 1px 3px 0 $night-900;
+    background-color: #fafafa !important;
+}
+
+.mat-mdc-slide-toggle.mat-accent {
+    --mdc-switch-selected-focus-state-layer-color: #{$dufry-red};
+    --mdc-switch-selected-handle-color: #{$dufry-red};
+    --mdc-switch-selected-hover-state-layer-color: #{$dufry-red};
+    --mdc-switch-selected-pressed-state-layer-color: #{$dufry-red};
+    --mdc-switch-selected-focus-handle-color: #{$dufry-red};
+    --mdc-switch-selected-hover-handle-color: #{$dufry-red};
+    --mdc-switch-selected-pressed-handle-color: #{$dufry-red};
+    --mdc-switch-selected-focus-track-color: #{$dufry-red};
+    --mdc-switch-selected-hover-track-color: #{$dufry-red};
+    --mdc-switch-selected-pressed-track-color: #{$dufry-red};
+    --mdc-switch-selected-track-color: #{$dufry-red};
+}
+
+// parsing in progress paginator location size
+.location-size-partial-submitted-paginator {
+    .mat-mdc-paginator-container {
+        align-items: baseline;
+    }
+
+    .mat-mdc-form-field {
+        .mdc-text-field--no-label .mat-mdc-form-field-infix {
+            padding-top: 6px !important;
+        }
+    }
+
+    .mdc-notched-outline {
+        height: 70%;
+        top: 5px;
+    }
+
+    .mat-mdc-select-value {
+        margin-left: 10px;
+    }
+}
+
+// calendar location size
+.mat-mdc-form-field {
+    &.location-size-calendar, &.organic-growth-overview-form-field {
+        width: 135px;
+        & .mat-mdc-form-field-subscript-wrapper,
+        .mat-mdc-form-field-bottom-align::before {
+            display: none;
+        }
+        & .mdc-text-field--outlined .mdc-notched-outline--upgraded .mdc-floating-label--float-above {
+            font-size: 14px;
+        }
+        & .mat-mdc-text-field-wrapper.mdc-text-field--outlined .mdc-text-field__input {
+            font-size: 14px;
+            margin-left: 7px;
+        }
+        & .mat-mdc-form-field-infix {
+            height: 40px;
+            min-height: 40px;
+        }
+    }
+    .mat-mdc-icon-button {
+        height: 24px;
+        width: 24px;
+        padding: 0 0px 0 0;
+        margin-right: 0 !important;
+        svg {
+            width: 1rem;
+        }
+    }
+
+    .mat-mdc-icon-button .mat-mdc-button-persistent-ripple {
+        left: 0px !important;
+        right: 0px !important;
+        top: 0px !important;
+        bottom: 0px !important;
+    }
+
+    .mat-mdc-form-field-icon-suffix {
+        padding: 15px 0 0 0;
+        display: flex;
+    }
+
+    .mat-mdc-select {
+        .mat-mdc-select-value-text {
+            font-size: 12px;
+        }
+    }
+
+    .mat-mdc-input-element {
+        font-size: 12px !important;
+    }
+
+    .mat-mdc-text-field-wrapper {
+        background-color: transparent !important;
+        .mat-mdc-form-field-focus-overlay {
+            opacity: 0;
+            background-color: transparent;
+        }
+        .mdc-line-ripple::after {
+            border-bottom-color: $dufry-dark-grey !important;
+        }
+    }
+
+    &.mat-focused {
+        .mat-mdc-select-arrow {
+            color: $dufry-rgba-08a !important;
+        }
+    }
+
+    &.mat-form-field-disabled .mat-mdc-text-field-wrapper {
+        .mdc-line-ripple::before {
+            border-bottom-color: #949494;
+            margin-bottom: 0;
+        }
+    }
+
+    .mdc-text-field--focused .mat-mdc-form-field-flex .mat-mdc-form-field-infix .mdc-floating-label--float-above {
+        color: $dufry-dark-grey !important;
+    }
+}
+
+.filter-calendar.mat-mdc-form-field {
+    .mat-mdc-icon-button {
+        svg {
+            width: 1rem;
+        }
+    }
+    .calendar-icon .mat-mdc-icon-button .mat-mdc-button-persistent-ripple {
+        left: -3px !important;
+        right: 2px !important;
+    }
+
+    .mat-mdc-form-field-icon-suffix {
+        padding: 15px 0 0 0;
+    }
+
+    .mat-mdc-form-field-infix {
+        width: 110px;
+    }
+}
+
+/* ==========================================================================
+Menu
+========================================================================== */
+
+.mat-mdc-menu-content {
+    padding: 0 !important;
+}
+
+.mat-mdc-menu-content .mat-mdc-menu-item .mat-mdc-menu-item-text {
+    font-size: 14px !important;
+}
+
+
+/* ==========================================================================
+Tooltip
+========================================================================== */
+
+.business-case-fieldset {
+
+  .mat-mdc-tooltip-trigger {
+    width: 24px;
+    height: 24px;
+
+    .mat-icon {
+      font-size: 24px;
+    }
+  }
+
+  .mat-mdc-form-field .mat-mdc-input-element {
+    font-size: 14px;
+  }
+}
+
+.mdc-text-field--outlined:not(.mdc-text-field--disabled).mdc-text-field--focused
+.mdc-notched-outline__leading,
+.mdc-text-field--outlined:not(.mdc-text-field--disabled).mdc-text-field--focused
+.mdc-notched-outline__notch,
+.mdc-text-field--outlined:not(.mdc-text-field--disabled).mdc-text-field--focused
+.mdc-notched-outline__trailing {
+  border-color: $avolta-night !important;
+}
+
+.preview-spinner .mat-mdc-progress-spinner circle, .mat-spinner circle {
+    stroke: $dufry-red;
+}
+
+.white-spinner .mat-mdc-progress-spinner circle, .mat-spinner circle {
+    stroke: $white;
+}
+
+.mdc-text-field--outlined.mdc-text-field--disabled .mdc-text-field__input {
+    color: $night-500 !important;
+}

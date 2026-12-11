@@ -1,0 +1,233 @@
+<div class="view-main-container">
+  <p-scrollPanel class="scroll-container">
+    <mat-accordion multi=true>
+      <mat-expansion-panel [expanded]="true">
+        <mat-expansion-panel-header>
+          <mat-panel-title class="thin-grey-underline">
+            <h6 class="pt-2">Loyalty Specific Properties</h6>
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+        <ng-template matExpansionPanelContent>
+          <div class="row panel-row mb-1">
+            <div class="mb-3 col-4 col-lg-4 col-xl-4 fw-700 text-start">
+              Loyalty Participation:
+            </div>
+            <div class="mb-3 col-8 col-lg-8 col-xl-8">
+              <div class="row">
+                <div class="col-5 col-lg-5 col-xl-5">
+                  {{rightPanelData?.loyalty?.loyaltyParticipation}}
+                </div>
+                @if (!(rightPanelData?.loyalty?.loyaltyParticipation | loyaltyNoParticipation)) {
+                  <div class="col-4 col-lg-4 col-xl-4 fw-700 text-end">
+                    Insert Date Club Avolta:
+                  </div>
+                  <div class="col-3 col-lg-3 col-xl-3 text-end">
+                    {{rightPanelData?.loyalty?.insertDateClubAvolta | date: 'd MMM yyyy'}}
+                  </div>
+                }
+              </div>
+            </div>
+            <div class="mb-3 col-4 col-lg-4 col-xl-4 fw-700 text-start">
+              Participating Partner Program(s):
+            </div>
+            <div class="mb-3 col-8 col-lg-8 col-xl-8">
+              {{ rightPanelData?.loyalty?.partnerPrograms | lookupCodes }}
+            </div>
+            <div class="mb-3 col-4 col-lg-4 col-xl-4 fw-700 text-start">
+              Location Long Description:
+            </div>
+            <div class="mb-3 col-8 col-lg-8 col-xl-8">
+              {{rightPanelData?.loyalty?.locationLongDescription}}
+            </div>
+            <div class="mb-3 col-4 col-lg-4 col-xl-4 fw-700 text-start">
+              Location Phone:
+            </div>
+            <div class="mb-3 col-8 col-lg-8 col-xl-8">
+              {{rightPanelData?.loyalty?.locationPhone}}
+            </div>
+            <div class="mb-3 col-4 col-lg-4 col-xl-4 fw-700 text-start">
+              Dietary Type:
+            </div>
+            <div class="mb-3 col-8 col-lg-8 col-xl-8">
+              {{ rightPanelData?.loyalty?.dietaryTypes | lookupCodes }}
+            </div>
+            <div class="mb-3 col-4 col-lg-4 col-xl-4 fw-700 text-start">
+              Pre-Order:
+            </div>
+            <div class="mb-3 col-8 col-lg-8 col-xl-8">
+              {{rightPanelData?.loyalty?.preOrder | yesNo}}
+            </div>
+            @if (rightPanelData?.loyalty?.preOrder){
+              <div class="mb-3 col-4 col-lg-4 col-xl-4 fw-700 text-start">
+                Pre-Order URL:
+              </div>
+              <div class="mb-3 col-8 col-lg-8 col-xl-8">
+                @if (rightPanelData?.loyalty?.preorderUrl?.trim()) {
+                  <a [href]="rightPanelData?.loyalty?.preorderUrl | loyaltyExternalUrl" target="_blank"
+                    rel="noopener noreferrer">{{rightPanelData?.loyalty?.preorderUrl?.trim()}}</a>
+                }
+              </div>
+            }
+            <div class="mb-3 col-4 col-lg-4 col-xl-4 fw-700 text-start">
+              Menu URL:
+            </div>
+            <div class="mb-3 col-8 col-lg-8 col-xl-8">
+              @if (rightPanelData?.loyalty?.menuUrl?.trim()) {
+                <a [href]="rightPanelData?.loyalty?.menuUrl | loyaltyExternalUrl"
+                  target="_blank" rel="noopener noreferrer">{{rightPanelData?.loyalty?.menuUrl?.trim()}}</a>
+              }
+            </div>
+            <div class="col-12 mt-2 mb-2">
+              <h6 class="thin-grey-underline pt-2 pb-2 fw-600">External Platforms</h6>
+            </div>
+            <div class="mb-3 col-4 col-lg-4 col-xl-4 fw-700 text-start">
+              OpenTable ID:
+            </div>
+            <div class="mb-3 col-8 col-lg-8 col-xl-8">
+              {{rightPanelData?.loyalty?.openTableId}}
+            </div>
+            <div class="mb-3 col-4 col-lg-4 col-xl-4 fw-700 text-start">
+              Google Maps:
+            </div>
+            <div class="mb-3 col-8 col-lg-8 col-xl-8">
+              @if (rightPanelData?.loyalty?.googleMaps?.trim()) {
+                <a [href]="rightPanelData?.loyalty?.googleMaps | loyaltyExternalUrl"
+                  target="_blank" rel="noopener noreferrer">{{rightPanelData?.loyalty?.googleMaps?.trim()}}</a>
+              }
+            </div>
+            <div class="mb-3 col-4 col-lg-4 col-xl-4 fw-700 text-start">
+              Apple Maps:
+            </div>
+            <div class="mb-3 col-8 col-lg-8 col-xl-8">
+              @if (rightPanelData?.loyalty?.appleMaps?.trim()) {
+                <a [href]="rightPanelData?.loyalty?.appleMaps | loyaltyExternalUrl"
+                  target="_blank" rel="noopener noreferrer">{{rightPanelData?.loyalty?.appleMaps?.trim()}}</a>
+              }
+            </div>
+          </div>
+        </ng-template>
+      </mat-expansion-panel>
+      <mat-expansion-panel [expanded]="false">
+        <mat-expansion-panel-header>
+          <mat-panel-title class="thin-grey-underline">
+            <h6 class="pt-2">Location General Properties</h6>
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+        <ng-template matExpansionPanelContent>
+          <div class="row">
+            <div class="col-md-6 pe-2">
+              <div class="row mb-3">
+                <div class="col-5 fw-700 text-start">Global Code:</div>
+                <div class="col-7">{{rightPanelData?.location?.globalCode}}</div>
+              </div>
+              <div class="row mb-3">
+                <div class="col-5 fw-700 text-start">Local Code:</div>
+                <div class="col-7">{{rightPanelData?.location?.localCode}}</div>
+              </div>
+              <div class="row mb-3">
+                <div class="col-5 fw-700 text-start">Store Name:</div>
+                <div class="col-7">{{rightPanelData?.location?.storeName}}</div>
+              </div>
+              <div class="row mb-3">
+                <div class="col-5 fw-700 text-start">Location Brand Type:</div>
+                <div class="col-7">{{rightPanelData?.location?.brandType}}</div>
+              </div>
+              <div class="row mb-3">
+                <div class="col-5 fw-700 text-start">Brands:</div>
+                <div class="col-7">
+                  <a class="href-style" (click)="openBrandsDialog()">
+                    {{rightPanelData?.location?.brands}}
+                  </a>
+                </div>
+              </div>
+              <div class="row mb-3">
+                <div class="col-5 fw-700 text-start">Country Code - Country Name:</div>
+                <div class="col-7">{{rightPanelData?.location?.country}}</div>
+              </div>
+              <div class="row mb-3">
+                <div class="col-5 fw-700 text-start">Category:</div>
+                <div class="col-7">
+                  @for (category of rightPanelData?.location?.categories; track category; let i = $index) {
+                    <div>
+                      {{category?.code}} - {{category?.description}}
+                    </div>
+                  }
+                </div>
+              </div>
+              <div class="row mb-3">
+                <div class="col-5 fw-700 text-start">Location Type:</div>
+                <div class="col-7">{{rightPanelData?.location?.locationType}}</div>
+              </div>
+              <div class="row mb-3">
+                <div class="col-5 fw-700 text-start">Transit Location Code:</div>
+                <div class="col-7">{{rightPanelData?.location?.transitLocationCode}}</div>
+              </div>
+              <div class="row mb-3">
+                <div class="col-5 fw-700 text-start">Transit Location Name:</div>
+                <div class="col-7">{{rightPanelData?.location?.transitLocationName}}</div>
+              </div>
+              <div class="row mb-3">
+                <div class="col-5 fw-700 text-start">Terminal Code - Terminal Name:</div>
+                <div class="col-7">{{rightPanelData?.location?.terminalCode}}</div>
+              </div>
+            </div>
+            <div class="col-md-6 px-2">
+              <div class="row mb-3">
+                <div class="col-5 fw-700 text-start">Concourse:</div>
+                <div class="col-7">{{rightPanelData?.location?.concourse}}</div>
+              </div>
+              <div class="row mb-3">
+                <div class="col-5 fw-700 text-start">Gate:</div>
+                <div class="col-7">{{rightPanelData?.location?.gate}}</div>
+              </div>
+              <div class="row mb-3">
+                <div class="col-5 fw-700 text-start">Security:</div>
+                <div class="col-7">{{rightPanelData?.location?.security}}</div>
+              </div>
+              <div class="row mb-3">
+                <div class="col-5 fw-700 text-start">GPS (Latitude) Longitude:</div>
+                <div class="col-7">{{rightPanelData?.location?.gps}}</div>
+              </div>
+              <div class="row mb-3">
+                <div class="col-5 fw-700 text-start">Location Status:</div>
+                <div class="col-7">{{rightPanelData?.location?.locationStatus}}</div>
+              </div>
+              <div class="row mb-3">
+                <div class="col-5 fw-700 text-start">Opening Hours:</div>
+                @if (!isScheduleDisabledByIs24Hours(rightPanelData?.location?.is24HoursValue)) {
+                  <div class="col-7">
+                    @for (day of rightPanelData?.location?.openingHours; track day; let i = $index) {
+                      <p>
+                        <strong class="mx-2">{{ day.workingDay }}:</strong> {{day?.openingHour}} -
+                        {{day?.closingHour}}
+                      </p>
+                    }
+                  </div>
+                }
+              </div>
+              <div class="row mb-3">
+                <div class="col-5 fw-700 text-start">Is 24 Hours:</div>
+                <div class="col-7">{{rightPanelData?.location?.is24HoursValue | yesNo}}</div>
+              </div>
+
+              <div class="row mb-3">
+                <div class="col-5 fw-700 text-start">Service Type:</div>
+                <div class="col-7">{{rightPanelData?.location?.serviceType}}</div>
+              </div>
+
+              <div class="row mb-3">
+                <div class="col-5 fw-700 text-start">Cuisine Type:</div>
+                <div class="col-7">{{rightPanelData?.location?.cuisineType}}</div>
+              </div>
+
+              <div class="row mb-3">
+                <div class="col-5 fw-700 text-start">Active Status:</div>
+                <div class="col-7">{{rightPanelData?.location?.activeStatus}}</div>
+              </div>
+            </div>
+          </div>
+        </ng-template>
+      </mat-expansion-panel>
+    </mat-accordion>
+  </p-scrollPanel>
+</div>

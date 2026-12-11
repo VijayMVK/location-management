@@ -1,0 +1,180 @@
+av-tag.lm-progress-tag {
+	&--completed.lm-progress-tag .av-tag.av-tag--type-solid {
+		background: var(--avl-color-semantic-background-success);
+		border-color: var(--avl-color-semantic-success);
+		color: var(--avl-color-semantic-success);
+
+		.av-icon.av-tag--left-icon {
+			color: var(--avl-color-semantic-success);
+		}
+	}
+
+	&--in-progress.lm-progress-tag .av-tag.av-tag--type-solid {
+		background: var(--avl-color-semantic-background-info);
+		border-color: var(--avl-color-semantic-info);
+		color: var(--avl-color-semantic-info);
+
+		.av-icon.av-tag--left-icon {
+			color: var(--avl-color-semantic-info);
+		}
+	}
+
+	&--waiting-for-input.lm-progress-tag .av-tag.av-tag--type-solid {
+		background: var(--avl-color-semantic-background-warning);
+		border-color: var(--avl-color-semantic-warning);
+		color: var(--avl-color-golden-800);
+
+		.av-icon.av-tag--left-icon {
+			color: var(--avl-color-golden-800);
+		}
+	}
+
+	&--blocked.lm-progress-tag .av-tag.av-tag--type-solid {
+		background: var(--avl-color-semantic-background-error);
+		border-color: var(--avl-color-semantic-error);
+		color: var(--avl-color-main-heat);
+
+		.av-icon.av-tag--left-icon {
+			color: var(--avl-color-main-heat);
+		}
+	}
+
+	&--not-started.lm-progress-tag .av-tag.av-tag--type-solid {
+		background: var(--avl-color-night-50);
+		border-color: var(--avl-color-night-100);
+		color: var(--avl-color-night-400);
+
+		.av-icon.av-tag--left-icon {
+			color: var(--avl-color-night-400);
+		}
+	}
+
+	&--skipped.lm-progress-tag .av-tag.av-tag--type-solid {
+		background: var(--avl-color-main-white);
+		border-color: var(--avl-color-night-100);
+		color: var(--avl-color-night-200);
+
+		.av-icon.av-tag--left-icon {
+			color: var(--avl-color-night-200);
+		}
+		> span {
+			text-decoration: line-through;
+		}
+	}
+
+	&--enrichment.lm-progress-tag .av-tag.av-tag--type-solid {
+		background: var(--avl-color-sun-50);
+		border-color: var(--avl-color-sun-500);
+		color: var(--avl-color-sun-700);
+
+		.av-icon.av-tag--left-icon {
+			color: var(--avl-color-sun-700);
+		}
+	}
+
+	&--blank.lm-progress-tag .av-tag.av-tag--type-solid {
+		background: var(--avl-color-main-white);
+		border-color: var(--avl-color-night-100);
+		color: var(--avl-color-night-400);
+
+		.av-icon.av-tag--left-icon {
+			color: var(--avl-color-night-400);
+		}
+	}
+
+	// Overall status severities (see TSD Section 7).
+	&--grey.lm-progress-tag .av-tag.av-tag--type-solid {
+		background: var(--avl-color-night-50);
+		border-color: var(--avl-color-night-100);
+		color: var(--avl-color-night-300);
+
+		.av-icon.av-tag--left-icon {
+			color: var(--avl-color-night-300);
+		}
+	}
+
+	&--blue.lm-progress-tag .av-tag.av-tag--type-solid {
+		background: var(--avl-color-semantic-background-info);
+		border-color: var(--avl-color-semantic-info);
+		color: var(--avl-color-semantic-info);
+
+		.av-icon.av-tag--left-icon {
+			color: var(--avl-color-semantic-info);
+		}
+	}
+
+	&--amber.lm-progress-tag .av-tag.av-tag--type-solid {
+		background: var(--avl-color-sun-50);
+		border-color: var(--avl-color-sun-500);
+		color: var(--avl-color-sun-700);
+
+		.av-icon.av-tag--left-icon {
+			color: var(--avl-color-sun-700);
+		}
+	}
+
+	&--yellow.lm-progress-tag .av-tag.av-tag--type-solid {
+		background: var(--avl-color-semantic-background-warning);
+		border-color: var(--avl-color-semantic-warning);
+		color: var(--avl-color-golden-800);
+
+		.av-icon.av-tag--left-icon {
+			color: var(--avl-color-golden-800);
+		}
+	}
+
+	&--red.lm-progress-tag .av-tag.av-tag--type-solid {
+		background: var(--avl-color-semantic-background-error);
+		border-color: var(--avl-color-semantic-error);
+		color: var(--avl-color-main-heat);
+
+		.av-icon.av-tag--left-icon {
+			color: var(--avl-color-main-heat);
+		}
+	}
+
+	&--green.lm-progress-tag .av-tag.av-tag--type-solid {
+		background: var(--avl-color-semantic-background-success);
+		border-color: var(--avl-color-semantic-success);
+		color: var(--avl-color-semantic-success);
+
+		.av-icon.av-tag--left-icon {
+			color: var(--avl-color-semantic-success);
+		}
+	}
+
+	&--lime.lm-progress-tag .av-tag.av-tag--type-solid {
+		background: var(--avl-color-lime-50);
+		border-color: var(--avl-color-lime-400);
+		color: var(--avl-color-lime-700);
+
+		.av-icon.av-tag--left-icon {
+			color: var(--avl-color-lime-700);
+		}
+	}
+
+	&--dark-green.lm-progress-tag .av-tag.av-tag--type-solid {
+		background: var(--avl-color-lime-100);
+		border-color: var(--avl-color-lime-800);
+		color: var(--avl-color-lime-800);
+
+		.av-icon.av-tag--left-icon {
+			color: var(--avl-color-lime-800);
+		}
+	}
+
+	&--dark-grey.lm-progress-tag .av-tag.av-tag--type-solid {
+		background: var(--avl-color-night-50);
+		border-color: var(--avl-color-night-300);
+		color: var(--avl-color-night-600);
+
+		.av-icon.av-tag--left-icon {
+			color: var(--avl-color-night-600);
+		}
+	}
+
+	&.lm-progress-tag .av-tag.av-tag--type-solid > span,
+	&.lm-progress-tag .av-tag.av-tag--type-solid .av-icon {
+		color: inherit;
+	}
+}

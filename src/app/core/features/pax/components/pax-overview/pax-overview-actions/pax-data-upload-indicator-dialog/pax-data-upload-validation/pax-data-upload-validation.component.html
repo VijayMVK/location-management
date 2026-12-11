@@ -1,0 +1,274 @@
+<div class="d-flex justify-content-between align-items-center mb-0 pt-0 px-3">
+  <h4 class="mb-0 me-3">Upload PAX Data {{ paxDataType?.label }}</h4>
+</div>
+
+<div class="font-size-14 p-3">
+  <form [formGroup]="formGroup">
+    <div class="row align-items-baseline">
+      <div class="col-6 font-size-14">PAX Data Granularity<span class="red">*</span></div>
+      <mat-radio-group class="col-6" required name="granularityInput" formControlName="granularity">
+        @for (granularityOption of granularityOptions; track granularityOption) {
+          <mat-radio-button class="pe-2"
+            [value]="granularityOption">{{ granularityOption.label }}
+          </mat-radio-button>
+        }
+      </mat-radio-group>
+    </div>
+    <div class="row pb-2">
+      <div class="col-12">
+        <span class="font-size-14">Subregions<span class="red">*</span></span>
+        <div class="ng-select-alignment">
+          <ng-select #ngSelect class="pax-ng-select dialog-select" bindLabel="label" multiple="true"
+            required="true" [items]="subregions" name="subregion" formControlName="selectedSubregions"
+            [closeOnSelect]="false" [compareWith]="compareObjects"
+            appendTo="body" [clearOnBackspace]="false" [clearSearchOnAdd]="true"
+            (change)="onSubregionChange()" (remove)="clearSelectedCountries()">
+            <ng-template ng-header-tmp>
+              <div class="mat-option" (click)="selectDeselectAllSubregions()" (keydown)="($event.key === 'Enter' || $event.key === ' ') && selectDeselectAllSubregions()">
+                <mat-checkbox [checked]="allSubregionsAreSelected" class="fw-700 select-all-checkbox">
+                </mat-checkbox>
+                <span class="ps-2 fw-700">{{ allSubregionsAreSelected ? 'Deselect All' : 'Select All'
+                }}</span>
+              </div>
+            </ng-template>
+            <ng-template ng-option-tmp let-item="item">
+              <div class="mat-option"
+                (keydown)="checkIfAllSubregionsSelected()"
+                (click)="checkIfAllSubregionsSelected()">
+                <mat-checkbox [checked]="(item | paxCheck:paxFormControl?.selectedSubregions?.value)"> </mat-checkbox>
+                <span class="ps-2">{{ item.label }}</span>
+              </div>
+            </ng-template>
+            <ng-template ng-multi-label-tmp let-items="items">
+              <div class="ng-value">
+                <span class="ng-value-label">{{
+                  items.length > 1 ? items.length + ' subregions selected' : items[0].label
+                }}</span>
+              </div>
+            </ng-template>
+          </ng-select>
+        </div>
+      </div>
+    </div>
+    <div class="row pb-2">
+      <div class="col-6">
+        <span class="font-size-14">Countries<span class="red">*</span></span>
+        <div class="ng-select-alignment">
+          <ng-select #ngSelect class="pax-ng-select dialog-select" bindLabel="label" multiple="true"
+            required="true" [items]="countries" name="country" formControlName="selectedCountries"
+            [closeOnSelect]="false"
+            [compareWith]="compareObjects" appendTo="body" [clearOnBackspace]="false"
+            [clearSearchOnAdd]="true" (change)="onCountryChange()" (open)="updateCountriesPossibleOptions()"
+            (remove)="clearSelectedCompanies()">
+            <ng-template ng-header-tmp>
+              <div class="mat-option" (click)="selectDeselectAllCountries()" (keydown)="($event.key === 'Enter' || $event.key === ' ') && selectDeselectAllCountries()">
+                <mat-checkbox [checked]="allCountriesAreSelected" class="fw-700 select-all-checkbox">
+                </mat-checkbox>
+                <span class="ps-2 fw-700">{{ allCountriesAreSelected ? 'Deselect All' : 'Select All'
+                }}</span>
+              </div>
+            </ng-template>
+            <ng-template ng-option-tmp let-item="item">
+              <div class="mat-option"
+                (keydown)="checkIfAllCountriesSelected()"
+                (click)="checkIfAllCountriesSelected()">
+                <mat-checkbox [checked]="(item | paxCheck:paxFormControl?.selectedCountries?.value)"> </mat-checkbox>
+                <span class="ps-2">{{ item.label }}</span>
+              </div>
+            </ng-template>
+            <ng-template ng-multi-label-tmp let-items="items">
+              <div class="ng-value">
+                <span class="ng-value-label">{{
+                  items.length > 1 ? items.length + ' countries selected' : items[0].label
+                }}</span>
+              </div>
+            </ng-template>
+          </ng-select>
+        </div>
+      </div>
+      <div class="col-6">
+        <span class="font-size-14">Companies<span class="red">*</span></span>
+        <div class="ng-select-alignment">
+          <ng-select #ngSelect class="pax-ng-select dialog-select" bindLabel="label" multiple="true"
+            required="true" [items]="companies" name="company" formControlName="selectedCompanies"
+            [closeOnSelect]="false"
+            [compareWith]="compareObjects" appendTo="body" [clearOnBackspace]="false"
+            [clearSearchOnAdd]="true" (change)="onCompanyChange()"
+            (open)="updateCompaniesPossibleOptions()">
+            <ng-template ng-header-tmp>
+              <div class="mat-option" (click)="selectDeselectAllCompanies()" (keydown)="($event.key === 'Enter' || $event.key === ' ') && selectDeselectAllCompanies()">
+                <mat-checkbox [checked]="allCompaniesAreSelected" class="fw-700 select-all-checkbox">
+                </mat-checkbox>
+                <span class="ps-2 fw-700">{{ allCompaniesAreSelected ? 'Deselect All' : 'Select All'
+                }}</span>
+              </div>
+            </ng-template>
+            <ng-template ng-option-tmp let-item="item">
+              <div class="mat-option"
+                (keydown)="checkIfAllCompaniesSelected()"
+                (click)="checkIfAllCompaniesSelected()">
+                <mat-checkbox [checked]="(item | paxCheck:paxFormControl?.selectedCompanies?.value)"> </mat-checkbox>
+                <span class="ps-2">{{ item.label }}</span>
+              </div>
+            </ng-template>
+            <ng-template ng-multi-label-tmp let-items="items">
+              <div class="ng-value">
+                <span class="ng-value-label">{{
+                  items.length > 1 ? items.length + ' companies selected' : items[0].label
+                }}</span>
+              </div>
+            </ng-template>
+          </ng-select>
+        </div>
+      </div>
+    </div>
+    <div class="row pt-2">
+      @if ((paxFormControl?.granularity?.value | paxCheckMonth)) {
+        <div class="col-6 d-flex flex-column">
+          <span class="font-size-14">From<span class="red">*</span></span>
+          <p-calendar #fromCalendar class="pax-calendar" name="startDate" formControlName="startDate" required
+            [panelStyleClass]="(fromCalendar | paxLowerYear) ? 'disabled-panel' : 'monthly-picker-panel'"
+            appendTo="body" readonlyInput="true" view="month" dateFormat="MM/yy"
+            [minDate]="dateValidation.minStartDate" [maxDate]="dateValidation.maxStartDate"
+            [monthNavigator]="true" [yearNavigator]="true" yearRange="2000:2099">
+          </p-calendar>
+        </div>
+        <div class="col-6 d-flex flex-column">
+          <span class="font-size-14">To<span class="red">*</span></span>
+          <p-calendar #toCalendar class="pax-calendar" name="endDate" formControlName="endDate" required
+            [panelStyleClass]="(toCalendar | paxLowerYear) ? 'disabled-panel' : 'monthly-picker-panel'"
+            appendTo="body" readonlyInput="true" view="month" dateFormat="MM/yy"
+            [minDate]="dateValidation.minEndDate" [maxDate]="dateValidation.maxEndDate"
+            [monthNavigator]="true" [yearNavigator]="true" yearRange="2000:2099">
+          </p-calendar>
+        </div>
+      } @else {
+        <div class="col-6 d-flex flex-column">
+          <span>From<span class="red">*</span></span>
+          <p-calendar #fromCalendar class="pax-calendar" name="startDate" formControlName="startDate" required
+            appendTo="body" readonlyInput="true" monthNavigator="true"
+            [dateFormat]="paxFormControl?.startDate?.value | paxWeekNumberFormat" showWeek="true"
+            yearNavigator="true" yearRange="2018:2099"
+            (onSelect)="onDateSelection()" panelStyleClass="weekly-panel"
+            [minDate]="dateValidation.minStartDate" [maxDate]="dateValidation.maxStartDate"
+            [firstDayOfWeek]="1">
+            <ng-template pTemplate="date" let-date>
+              <div
+                [ngClass]="{'selected-date': date | paxSameWeekNumber:paxFormControl?.startDate?.value}">
+              {{date.day}}</div>
+            </ng-template>
+          </p-calendar>
+        </div>
+        <div class="col-6 d-flex flex-column">
+          <span>To<span class="red">*</span></span>
+          <p-calendar #toCalendar class="pax-calendar" name="endDate" formControlName="endDate" required appendTo="body"
+            readonlyInput="true" monthNavigator="true"
+            [dateFormat]="paxFormControl?.endDate?.value | paxWeekNumberFormat" showWeek="true"
+            yearNavigator="true" yearRange="2018:2099"
+            (onSelect)="onDateSelection()" panelStyleClass="weekly-panel"
+            [minDate]="dateValidation.minEndDate" [maxDate]="dateValidation.maxEndDate"
+            [firstDayOfWeek]="1">
+            <ng-template pTemplate="date" let-date>
+              <div
+                [ngClass]="{'selected-date': date | paxSameWeekNumber:paxFormControl?.endDate?.value}">
+                {{date.day}}
+              </div>
+            </ng-template>
+          </p-calendar>
+        </div>
+      }
+      <ng-template #weekly>
+        <div class="col-6 d-flex flex-column">
+          <span>From<span class="red">*</span></span>
+          <p-calendar #fromCalendar class="pax-calendar" name="startDate" formControlName="startDate" required
+            appendTo="body" readonlyInput="true" monthNavigator="true"
+            [dateFormat]="paxFormControl?.startDate?.value | paxWeekNumberFormat" showWeek="true"
+            yearNavigator="true" yearRange="2018:2099"
+            (onSelect)="onDateSelection()" panelStyleClass="weekly-panel"
+            [minDate]="dateValidation.minStartDate" [maxDate]="dateValidation.maxStartDate"
+            [firstDayOfWeek]="1">
+            <ng-template pTemplate="date" let-date>
+              <div
+                [ngClass]="{'selected-date': date | paxSameWeekNumber:paxFormControl?.startDate?.value}">
+              {{date.day}}</div>
+            </ng-template>
+          </p-calendar>
+        </div>
+        <div class="col-6 d-flex flex-column">
+          <span>To<span class="red">*</span></span>
+          <p-calendar #toCalendar class="pax-calendar" name="endDate" formControlName="endDate" required appendTo="body"
+            readonlyInput="true" monthNavigator="true"
+            [dateFormat]="paxFormControl?.endDate?.value | paxWeekNumberFormat" showWeek="true"
+            yearNavigator="true" yearRange="2018:2099"
+            (onSelect)="onDateSelection()" panelStyleClass="weekly-panel"
+            [minDate]="dateValidation.minEndDate" [maxDate]="dateValidation.maxEndDate"
+            [firstDayOfWeek]="1">
+            <ng-template pTemplate="date" let-date>
+              <div
+                [ngClass]="{'selected-date': date | paxSameWeekNumber:paxFormControl?.endDate?.value}">
+                {{date.day}}
+              </div>
+            </ng-template>
+          </p-calendar>
+        </div>
+      </ng-template>
+    </div>
+    @if (doneParsing) {
+      <div>
+        <div>
+          @switch (fileStatus) {
+            @case (FILE_STATUS.SUCCESS) {
+              <p class="mb-0 fw-700 green-text">
+                The file was uploaded successfully!
+              </p>
+            }
+            @case (FILE_STATUS.PARTIAL) {
+              <ng-template [ngTemplateOutlet]="errorFile"></ng-template>
+            }
+            @case (FILE_STATUS.ERROR) {
+              <ng-template [ngTemplateOutlet]="errorFile"></ng-template>
+            }
+            @case (FILE_STATUS.FAILED) {
+              <div>
+                <p class="mb-0 fw-700 text-danger">
+                  The file could not be uploaded!
+                </p>
+                @for (excelError of fileSummary.excelErrors; track excelError) {
+                  <ul>
+                    <li class="text-danger">{{ excelError.error }}</li>
+                  </ul>
+                }
+              </div>
+            }
+          }
+        </div>
+      </div>
+    }
+  </form>
+</div>
+
+<ng-template #errorFile>
+  <div class="d-flex align-items-center">
+    <div class="ps-2 pe-4" matTooltip="Download Errors File" matTooltipPosition="above">
+      <fa-icon icon="download" class="icon-size cursor-pointer href-style"
+      (click)="downloadErrorsFile()" (keydown)="($event.key === 'Enter' || $event.key === ' ') && downloadErrorsFile()"></fa-icon>
+    </div>
+    <div>
+      <p class="fw-700 m-0 pt-1 text-danger">An error has occurred.</p>
+      <p class="fw-700 m-0 pt-1 text-danger">Please download the Errors File for further details.</p>
+    </div>
+  </div>
+</ng-template>
+
+@if (showUpload) {
+  <div class="p-3 pt-0 d-flex justify-content-between">
+    <button mat-raised-button class="fixed-height-action" color="primary" (click)="downloadTemplate()">
+      <fa-icon icon="download" class="icon-size p-2"></fa-icon>Download Template
+    </button>
+    <label for="uploadItems" class="mx-0 mat-primary fixed-height-action font-size-14 mat-raised-button">
+      <fa-icon icon="upload" class="icon-size p-2"></fa-icon>Upload Items
+      <input type="file" class="d-none" #fileInput id="uploadItems" accept=".xls, .xlsm, .xlsx"
+        (change)="uploadTemplate($event, fileInput)" />
+      </label>
+    </div>
+  }

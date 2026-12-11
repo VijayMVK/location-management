@@ -1,0 +1,214 @@
+<div class="tight-container m-3">
+  <div class="d-flex justify-content-between">
+    <h4 class="red-border">
+      {{ backOfficeDescription }}
+    </h4>
+    <div class="d-flex">
+      <button mat-raised-button color="warn" class="action-button" (click)="navigateBack()">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp; Back
+      </button>
+      <div class="ms-1" [matTooltip]="FIELDS_CORRECTLY_FILLED_IN" matTooltipPosition="above" [matTooltipDisabled]="addEditForm?.valid">
+        <button (click)="save()" [disabled]="addEditForm.pristine || !addEditForm?.valid" class="action-button me-0" color="primary" mat-raised-button>
+          <fa-icon icon="save"></fa-icon>&nbsp; Save
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="col-12">
+    <lm-jhi-alert></lm-jhi-alert>
+  </div>
+  @if (backOfficeDescription) {
+    <div class="card widget-card">
+      <form>
+        @for (field of fields; track field) {
+          <div>
+            <div
+              class="row"
+                    [ngClass]="{
+                        'greyed-out': field | isConfigurationFieldDisabled:addEditForm:addEditForm.controls['country']?.value: backOfficeId,
+                        'error-cell': field | hasCellError: formErrors : addEditForm
+                    }"
+              >
+              <div class="d-flex col-4 align-items-end pb-1">
+                <div class="d-flex pe-2" [matTooltip]="field.tooltip" matTooltipPosition="above">
+                  <mat-icon class="info-icon">info</mat-icon>
+                </div>
+                <span class="font-size-14">
+                  {{ field.label }}
+                  @if (field.mandatory) {
+                    <span class="red">*</span>
+                  }
+                </span>
+              </div>
+              <div class="col-5 align-self-center">
+                @if (!field.subFields) {
+                  @switch (field.inputType) {
+                    @case ('autocomplete') {
+                      <mat-form-field class="w-100">
+                        <input
+                          id="{{ field.formControlName }}"
+                          matInput
+                          jhiLMPreventUnwantedKeys
+                          placeholder="Type to Search"
+                          [matAutocomplete]="generalAutocomplete"
+                          [formControl]="field.formControl"
+                          (focus)="onAutocompleteSearch(field, $event)"
+                          (keyup)="onAutocompleteSearch(field, $event)"
+                          (blur)="onFieldBlur(field, $event, field.formControl.value)"
+                          />
+                          <mat-autocomplete
+                            #generalAutocomplete="matAutocomplete"
+                            (optionSelected)="onFieldChange($event, field)"
+                            [displayWith]="configurationFormService.searchDisplayFn"
+                            class="overflow-auto"
+                            >
+                            @for (option of this[field.options]; track locationManagementTrackByService.trackByVariousProperties($index, option)) {
+                              <mat-option
+                                [value]="option"
+                                >
+                                {{ field.labelToDisplay ? option[field.labelToDisplay] : option }}
+                              </mat-option>
+                            }
+                          </mat-autocomplete>
+                          @if (field?.formControl?.value && !(field | isConfigurationFieldDisabled:addEditForm:addEditForm.controls['country']?.value:backOfficeId)) {
+                            <button
+                              matSuffix
+                              mat-icon-button
+                              aria-label="Clear"
+                              (click)="clearField(field, $event); $event.preventDefault(); $event.stopPropagation()"
+                              >
+                              <mat-icon class="close-icon">close</mat-icon>
+                            </button>
+                          }
+                        </mat-form-field>
+                      }
+                      @case ('text') {
+                        <mat-form-field class="w-100" floatLabel="never">
+                          <input
+                            id="text_{{ field.formControlName }}"
+                            matInput
+                            type="text"
+                            [name]="field.formControlName"
+                            placeholder="Type..."
+                            [formControl]="field.formControl"
+                            (blur)="onFieldBlur(field, $event)"
+                            />
+                          </mat-form-field>
+                        }
+                        @case ('number') {
+                          <mat-form-field class="w-100" floatLabel="never">
+                            <input
+                              id="number_{{ field.formControlName }}"
+                              matInput
+                              type="number"
+                              [name]="field.formControlName"
+                              placeholder="Type..."
+                              autocomplete="off"
+                              [formControl]="field.formControl"
+                              (blur)="onFieldBlur(field, $event)"
+                              (keydown)="helperService.preventTypingInvalidCharacters(field, $event)"
+                              />
+                            </mat-form-field>
+                          }
+                        }
+                      }
+                      @if (field.subFields && field.subFields.length) {
+                        <div class="row">
+                          @for (subfield of field.subFields; track locationManagementTrackByService.trackByField($index, subfield)) {
+                            @switch (subfield.inputType) {
+                              @case ('autocomplete') {
+                                <div class="col-9">
+                                  <mat-form-field class="w-100">
+                                    <input
+                                      id="{{ subfield.formControlName }}"
+                                      matInput
+                                      jhiLMPreventUnwantedKeys
+                                      placeholder="Type to Search"
+                                      [matAutocomplete]="generalAutocomplete"
+                                      [formControl]="subfield.formControl"
+                                      (focus)="onAutocompleteSearch(subfield, $event)"
+                                      (keyup)="onAutocompleteSearch(field, $event)"
+                                      (blur)="onFieldBlur(subfield, $event, subfield.formControl.value)"
+                                      />
+                                      <mat-autocomplete
+                                        #generalAutocomplete="matAutocomplete"
+                                        (optionSelected)="onFieldChange($event, subfield)"
+                                        [displayWith]="configurationFormService.searchDisplayFn"
+                                        >
+                                        @for (option of this[subfield.options]; track locationManagementTrackByService.trackByVariousProperties($index, option)) {
+                                          <mat-option
+                                            [value]="option"
+                                            >
+                                            {{ subfield.labelToDisplay ? option[subfield.labelToDisplay] : option }}
+                                          </mat-option>
+                                        }
+                                      </mat-autocomplete>
+                                      @if (subfield?.formControl?.value && !(subfield | isConfigurationFieldDisabled:addEditForm:addEditForm.controls['country']?.value:backOfficeId)) {
+                                        <button
+                                          matSuffix
+                                          mat-icon-button
+                                          aria-label="Clear"
+                                          (click)="clearField(subfield, $event); $event.preventDefault(); $event.stopPropagation()"
+                                          >
+                                          <mat-icon class="close-icon">close</mat-icon>
+                                        </button>
+                                      }
+                                    </mat-form-field>
+                                  </div>
+                                }
+                                @case ('text') {
+                                  <div class="col-9">
+                                    <mat-form-field class="w-100" floatLabel="never">
+                                      <input
+                                        id="text_{{ subfield.formControlName }}"
+                                        matInput
+                                        type="text"
+                                        [name]="subfield.formControlName"
+                                        placeholder="Type..."
+                                        [formControl]="subfield.formControl"
+                                        (blur)="onFieldBlur(subfield, $event, subfield.formControl.value)"
+                                        />
+                                      </mat-form-field>
+                                    </div>
+                                  }
+                                  @case ('number') {
+                                    <div class="col-2">
+                                      <mat-form-field class="w-100" floatLabel="never">
+                                        <input
+                                          id="number_{{ subfield.formControlName }}"
+                                          jhiDigitsOnly
+                                          matInput
+                                          type="text"
+                                          [name]="subfield.formControlName"
+                                          placeholder="Type..."
+                                          [formControl]="subfield.formControl"
+                                          (blur)="onFieldBlur(subfield, $event, subfield.formControl.value)"
+                                          autocomplete="off"
+                                          (keydown)="helperService.preventTypingInvalidCharacters(field, $event)"
+                                          maxlength="3"
+                                          />
+                                        </mat-form-field>
+                                      </div>
+                                      <div class="col-1 hyphen">
+                                        <hr class="hyphen" />
+                                      </div>
+                                    }
+                                  }
+                                }
+                              </div>
+                            }
+                          </div>
+                        </div>
+                        <div class="col-12 error-message">
+                          @if (!(field | isConfigurationFieldDisabled:addEditForm:addEditForm.controls['country']?.value:backOfficeId)) {
+                            <p class="red pt-3 my-auto">
+                              {{ field | getFieldError: formErrors : !!backOfficeId : addEditForm }}
+                            </p>
+                          }
+                        </div>
+                      </div>
+                    }
+                  </form>
+                </div>
+              }
+            </div>

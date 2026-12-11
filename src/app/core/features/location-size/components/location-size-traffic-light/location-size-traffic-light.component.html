@@ -1,0 +1,22 @@
+@switch(tooltip) {
+    @case (DATA_ACCURACY_STATUS.VERIFIED) {
+    <div class="circle verified"
+        matTooltip="Verified" matTooltipPosition="above">
+    </div>
+    }
+    @case (DATA_ACCURACY_STATUS.UNVERIFIED) {
+    <div class="circle unverified"
+        matTooltip="Unverified" matTooltipPosition="above">
+    </div>
+    }
+    @case (DATA_ACCURACY_STATUS.ESTIMATED) {
+    <div class="circle estimated"
+        matTooltip="Estimated" matTooltipPosition="above">
+    </div>
+    }
+    @default {
+        <div class="circle unverified"
+        matTooltip="Unverified" matTooltipPosition="above">
+    </div>
+    }
+}

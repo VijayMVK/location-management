@@ -1,0 +1,186 @@
+<div class="pb-2 d-flex justify-content-end">
+  <button id="clearFiltersButton" mat-button color="warn" class="grid-btn" (click)="clearFilters()">
+    <fa-icon icon="filter"></fa-icon> &nbsp;
+    <span>Clear filters</span>
+  </button>
+</div>
+<p-table
+  #countriesTable
+  class="locations-table"
+  [value]="tableRows"
+  [columns]="allCols"
+  [scrollable]="true"
+  scrollHeight="500px"
+  [paginator]="!!tableRows.length"
+  [rows]="rowsPerPage"
+  [totalRecords]="totalRecords"
+  [rowTrackBy]="rowTrackById"
+  [lazy]="true"
+  (onLazyLoad)="lazyLoad($event)"
+  [resizableColumns]="true"
+  [reorderableColumns]="true"
+  filterDelay="1000"
+  [rowsPerPageOptions]="[10, 20, 50]"
+  [loading]="loading$ | async"
+  >
+
+  <ng-template pTemplate="header" let-columns>
+    <tr class="header-labels-row">
+      @for (col of columns; track locationManagementTrackByService.trackByField($index, col)) {
+        <th
+          class="wrapper-column" scope="col"
+          [pSortableColumn]="col.sortableKey || col.field"
+          [pSortableColumnDisabled]="!col.sortable"
+          pReorderableColumn
+          [pReorderableColumnDisabled]="!col.reorderable"
+          pResizableColumn
+          [pResizableColumnDisabled]="!col.resizable"
+          pFrozenColumn
+          [frozen]="innerWidth &gt; 1400 ? false : col.frozen"
+          [style]="{ 'min-width': col.columnSize ? col.columnSize + 'px' : '40px' }"
+          >
+          @switch (col.field) {
+            @case ('checkbox') {
+              <div class="text-center">
+                <mat-checkbox [(ngModel)]="selectionService.allSelectedOnPage" (change)="selectionService.selectAllOnPage($event, tableRows);" [disabled]="!totalRecords">
+                </mat-checkbox>
+              </div>
+            }
+            @default {
+              <div class="d-flex justify-content-between align-items-center header-wrapper">
+                <div class="header-text">{{ col.header }}</div>
+                @if (col.sortable) {
+                  <p-sortIcon class="float-end" [field]="col.sortableKey || col.field"> </p-sortIcon>
+                }
+              </div>
+            }
+          }
+        </th>
+      }
+    </tr>
+    <tr class="header-filter-row">
+      @for (col of columns; track locationManagementTrackByService.trackByField($index, col)) {
+        <th
+          class="header-height"
+          alignFrozen="left"
+          pFrozenColumn [id]="col.field"
+          [frozen]="innerWidth &gt; 1400 ? false : col.frozen"
+          style="min-width: 40px"
+          >
+          @switch (col.filterType) {
+            @case (FILTER_TYPE.CLEAR_CHECKBOX) {
+              <div class="text-center">
+                <app-clear-selection></app-clear-selection>
+              </div>
+            }
+            @case ('text') {
+              <div>
+                <input
+                  pInputText
+                  class="filter-input"
+                  type="text"
+                  placeholder="Type to Search..."
+                  (input)="configTableFilterService.filter(countriesTable, $event.target.value, col, 'contains'); isSearchFilter = true"
+                  [(ngModel)]="filters[col.filterField]"
+                  />
+                </div>
+              }
+            }
+          </th>
+        }
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-columns="columns" let-country>
+      <tr class="row-height">
+        @for (col of columns; track locationManagementTrackByService.trackByField($index, col)) {
+          <td
+            [ngClass]="{ 'p-resizable-column': col.resizable }"
+            alignFrozen="left"
+            pFrozenColumn
+            [frozen]="innerWidth &gt; 1400 ? false : col.frozen"
+            >
+          @switch (col.type) {
+            @case ('checkbox') {
+              <div class="text-center">
+                <mat-checkbox [checked]="selectionService.selectedIds | rowSelected: country?.id" (change)="selectionService.selectItem($event, country?.id, tableRows);"> </mat-checkbox>
+              </div>
+            }
+            @case ('buttons') {
+              <div>
+                <div class="d-flex justify-content-around">
+                  <button class="icon-btn" [routerLink]="['/configuration/countries/view', country.id]">
+                    <fa-icon icon="eye" matTooltip="View Country" matTooltipPosition="above"> </fa-icon>
+                  </button>
+                  <mat-divider *appConfigurationHiddenForRoles="[LM_CONFIGURATION_GUEST]"
+                  [vertical]="true"></mat-divider>
+                  <button
+                    *appConfigurationHiddenForRoles="[LM_CONFIGURATION_GUEST]"
+                    class="icon-btn"
+                    [routerLink]="['/configuration/countries/edit', country.id]"
+                    matTooltipPosition="above"
+                    matTooltip="Edit Country"
+                    >
+                    <fa-icon icon="edit"></fa-icon>
+                  </button>
+                </div>
+              </div>
+            }
+            @case ('country-name') {
+
+              @if (isCountryFeatureFlagEnabled()) {
+                <div class="flag-name-img px-1">
+                  <span [matTooltip]="country[col.field]"
+                    matTooltipPosition="above">
+                    {{ country[col.field] }}
+                  </span>
+
+                  <img 
+                    alt=""
+                    src="assets/images/flag_placeholder.png"
+                    class="flag"
+                    [ngClass]="country._flagClassCode" />
+                </div> 
+              } @else {
+                <span
+                  [matTooltip]="country[col.field]"
+                  matTooltipPosition="above"
+                  >
+                  {{ country[col.field] }}
+                </span>
+              }
+            }
+            @default {
+              <span
+                [matTooltip]="country[col.field]"
+                matTooltipPosition="above"
+                >
+                {{ country[col.field] }}
+              </span>
+            }
+          }
+        </td>
+      }
+    </tr>
+  </ng-template>
+
+  <ng-template pTemplate="emptymessage" let-frozen="frozen">
+    <tr>
+      @if (!totalRecords) {
+        <td [attr.colspan]="allCols.length">
+          <span class="no-record-text">
+            No requests found.
+          </span>
+        </td>
+      }
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="paginatorright">
+    <app-paginator-table
+      [tableRowsLength]="tableRows.length"
+      [firstRecord]="firstRecord"
+      [lastRecord]="lastRecord"
+      [totalRecords]="totalRecords">
+    </app-paginator-table>
+  </ng-template>
+</p-table>

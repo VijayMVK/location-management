@@ -1,0 +1,48 @@
+<mat-form-field class="w-100">
+	<mat-label>Select...</mat-label>
+	<mat-select
+		id="{{ field().formControlName }}"
+		#dropdown
+		(keyup.tab)="dropdown.open()"
+		class="select-field"
+		[compareWith]="locationFormService.compareObjects"
+		(selectionChange)="onSelectionChange(field(), $event); dropdown.close()"
+		(openedChange)="onOpenedChange(field(), $event)"
+		[formControl]="fc"
+	>
+		<mat-select-trigger>
+			{{
+				field().labelToDisplay && fc.value
+					? fc.value[field().labelToDisplay!]
+					: fc.value
+			}}
+		</mat-select-trigger>
+		<!-- Track by identity so replaced options re-render and mat-select re-syncs its selection with the control value. -->
+		@for (option of locationManagementFormDataService[field().options!]; track option) {
+			<mat-option
+				[value]="option"
+			>
+				<div>
+					{{ field().labelToDisplay ? option[field().labelToDisplay] : option }}
+				</div>
+			</mat-option>
+		}
+	</mat-select>
+	@if (canSwitchInputType) {
+		<button
+			matSuffix
+			mat-icon-button
+			aria-label="Switch"
+			[matTooltip]="'Add' | variableInputTooltip: field()"
+			matTooltipPosition="above"
+			(click)="onSwitchField($event)"
+		>
+			<mat-icon>sync_alt</mat-icon>
+		</button>
+	}
+	@if (isDropdownCloseButtonDisplayed(field())) {
+		<button matSuffix mat-icon-button aria-label="Clear" (click)="onClearField(field(), $event)">
+			<mat-icon class="close-icon">close</mat-icon>
+		</button>
+	}
+</mat-form-field>

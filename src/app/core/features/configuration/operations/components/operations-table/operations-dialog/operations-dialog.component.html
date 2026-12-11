@@ -1,0 +1,86 @@
+<div>
+  <div mat-dialog-title class="p-3 d-flex justify-content-between">
+    <h4 class="mb-0 modal-title">
+      <b>{{operation.name}}</b> operation is mapped to:
+    </h4>
+    <button type="button" class="btn-close" mat-dialog-close></button>
+  </div>
+
+  <div mat-dialog-content>
+    <p-table
+      #dialogTable
+      [value]="tableRows"
+      [columns]="tableColumns"
+      [scrollable]="true"
+      scrollHeight="200px"
+      [class.has-vertical-scrollbar]="hasVerticalScrollbar"
+      [resizableColumns]="true"
+      [reorderableColumns]="true"
+      [rowTrackBy]="rowTrackById"
+      [loading]="loading$ | async"
+      >
+
+      <ng-template pTemplate="colgroup" let-columns>
+        <colgroup>
+        @for (col of columns; track locationManagementTrackByService.trackByField($index, col)) {
+          <col>
+          }
+        </colgroup>
+      </ng-template>
+
+      <ng-template pTemplate="header" let-columns>
+        <tr class="header-height">
+          @for (col of columns; track locationManagementTrackByService.trackByField($index, col)) {
+            <th class="wrapper-column"
+              pReorderableColumn [pReorderableColumnDisabled]="!col.reorderable" pResizableColumn
+              [pResizableColumnDisabled]="!col.resizable" scope="col">
+              <div class="d-flex justify-content-between header-wrapper">
+                <div class="header-text">{{col.header}}</div>
+              </div>
+            </th>
+          }
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-columns="columns" let-operation>
+        <tr class="row-height">
+          @for (col of columns; track locationManagementTrackByService.trackByField($index, col)) {
+            <td
+              [ngClass]="{ 'p-resizable-column': col.resizable }">
+              @switch (col.type) {
+                @case ('string') {
+                  <span [matTooltip]="col.shouldBeTitleCase ? (operation[col.field] | titlecase) : operation[col.field]"
+                    matTooltipPosition="above">
+                    {{col.shouldBeTitleCase ? (operation[col.field] | titlecase) : operation[col.field] }}
+                  </span>
+                }
+                @case ('object') {
+                  <div>
+                    {{col.labelToDisplay ? operation[col.field][col.labelToDisplay] : operation[col.field]}}
+                  </div>
+                }
+              }
+            </td>
+          }
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="emptymessage" let-columns>
+        <tr>
+          <td [attr.colspan]="columns.length">
+            <span class="no-record-text">
+              No rows found.
+            </span>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+
+  </div>
+
+  <div mat-dialog-actions class="p-3 justify-content-end">
+    <button mat-button color="primary" mat-dialog-close>
+      <fa-icon icon="check"></fa-icon>&nbsp;<span>OK</span>
+    </button>
+  </div>
+</div>

@@ -1,0 +1,145 @@
+<div class="pb-2 d-flex justify-content-between">
+  <p>{{infoMsg}}</p>
+  <div>
+    <button id="clearFiltersButton" mat-button color="warn" class="grid-btn mr-2" (click)="clearFilters()">
+      <fa-icon icon="filter"></fa-icon> &nbsp;
+      <span>Clear filters</span>
+    </button>
+  </div>
+</div>
+<p-table #reportingTable class="locations-table" [value]="tableRows" [columns]="gridScrollableCols"
+  [scrollable]="true" scrollHeight="500px" [paginator]="!!tableRows.length" [rows]="rowsPerPage"
+  [totalRecords]="totalRecords" [rowTrackBy]="rowTrackById" [lazy]="true" (onLazyLoad)="lazyLoad($event)"
+  gridScrollbar horizontalClass="has-orizontal-scrollbar" verticalClass="has-vertical-scrollbar-unfrozen"
+  [resizableColumns]="true" [reorderableColumns]="true" filterDelay="1000" [rowsPerPageOptions]="[10,20,50]"
+  [loading]="loading$ | async" [sortOrder]="1" [sortField]="INITIAL_SORTING">
+  <ng-template pTemplate="colgroup" let-columns>
+    <colgroup>
+    @for (col of columns; track locationManagementTrackByService.trackByField($index, col)) {
+      <col
+        [ngStyle]="{'width.px': col.columnSize ? col.columnSize : 200}">
+    }
+  </colgroup>
+</ng-template>
+
+<ng-template pTemplate="header" let-columns>
+  <tr class="header-labels-row">
+    @for (col of columns; track locationManagementTrackByService.trackByField($index, col)) {
+      <th class="wrapper-column"
+        [pSortableColumn]="col.sortField || col.field" [pSortableColumnDisabled]="!col.sortable" pReorderableColumn
+        [pReorderableColumnDisabled]="!col.reorderable" pResizableColumn [pResizableColumnDisabled]="!col.resizable" scope="col">
+        <div class="d-flex align-items-center header-wrapper"
+          [ngClass]="col.type === 'buttons' ? 'justify-content-center' : 'justify-content-between'">
+          <div class="header-text">{{col.header}}</div>
+          @if (col.sortable) {
+            <p-sortIcon class="float-right" [field]="col.field">
+            </p-sortIcon>
+          }
+        </div>
+      </th>
+    }
+  </tr>
+  <tr class="header-filter-row">
+    @for (col of columns; track locationManagementTrackByService.trackByField($index, col)) {
+      <th
+        class="header-height" scope="col">
+        @switch (col.filterType) {
+          @case ('multiselect') {
+            <div class="aligned-filter">
+              <p-multiSelect #multiselectFilters [options]="this[col.filterOptions]" optionLabel="label"
+                placeholder="Select..." appendTo="body" [style]="{'width': '100%'}" dataKey="id"
+                [(ngModel)]="filters[col.filterField]" filterPlaceholder="Type To Search"
+                class="location-management-multiselect"
+                panelStyleClass="location-module-multiselect"
+                (onChange)="resetSelectedLocations(); reportingTable.filter($event.value, col.filterField, 'equals'); isSearchFilter = true"
+                [virtualScroll]="true" [virtualScrollItemSize]="28" maxSelectedLabels="0">
+                <ng-template let-item pTemplate="item">
+                  <span>{{item.label}}</span>
+                </ng-template>
+              </p-multiSelect>
+            </div>
+          }
+          @case ('text') {
+            <div>
+              <input pInputText class="filter-input" type="text" placeholder="Type to Search..."
+                (input)="resetSelectedLocations(); reportingTable.filter($event.target.value, col.filterField, 'contains'); isSearchFilter = true;"
+                [(ngModel)]="filters[col.filterField]">
+              </div>
+            }
+          }
+        </th>
+      }
+    </tr>
+  </ng-template>
+
+  <ng-template pTemplate="body" let-columns="columns" let-reporting>
+    <tr class="row-height">
+      @for (col of columns; track locationManagementTrackByService.trackByField($index, col)) {
+        <td
+          [ngClass]="{ 'p-resizable-column': col.resizable }">
+        @switch (col.type) {
+          @case ('object') {
+            <span [matTooltip]="reporting[col.field][col.labelToDisplay]"
+              matTooltipPosition="above">
+              {{ reporting[col.field][col.labelToDisplay] }}
+          </span>
+          }
+          @default {
+            <span
+              [ngClass]="{ 'text-end': col.type === 'number' }"
+              [matTooltip]="reporting[col.field]"
+              matTooltipPosition="above"
+              >
+              @if (col.icon) {
+                <mat-icon class="me-2 info-icon"
+                [ngClass]="reporting[col.iconClass] ? reporting[col.iconClass] : ''">{{reporting[col.icon]}}</mat-icon>
+              }
+              {{ col.shouldBeTitleCase ? (reporting[col.field] | titlecase) : reporting[col.field] }}
+            </span>
+          }
+          @case ('buttons') {
+            <div>
+              <div class="d-flex justify-content-around action-btn">
+                <button id="previewButton" mat-button class="preview" matTooltip="Preview" matTooltipPosition="above"
+                  (click)="preview(reporting[col.field])">
+                  <fa-icon icon="search" class="pe-1 icon-size"></fa-icon>
+                  @if (!showPanel) {
+                    <span>Preview</span>
+                  }
+                </button>
+                <button id="downloadButton" mat-button class="download" matTooltip="Download" matTooltipPosition="above" 
+                  (click)="download(reporting)">
+                  <fa-icon icon="file-excel" class="pe-1 icon-size"></fa-icon>
+                  @if (!showPanel) {
+                    <span>Download</span>
+                  }
+                </button>
+              </div>
+            </div>
+          }
+        }
+      </td>
+    }
+  </tr>
+</ng-template>
+
+<ng-template pTemplate="emptymessage" let-frozen="frozen">
+  <tr>
+    @if (!totalRecords) {
+      <td [attr.colspan]="gridScrollableCols.length">
+        <span class="no-record-text">
+          No requests found.
+        </span>
+      </td>
+    }
+  </tr>
+</ng-template>
+<ng-template pTemplate="paginatorright">
+  @if (tableRows && tableRows.length) {
+    <div>
+      <b>{{firstRecord}} - {{lastRecord}}</b> out of <b>{{totalRecords}}</b>
+      records
+    </div>
+  }
+</ng-template>
+</p-table>

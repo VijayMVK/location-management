@@ -1,0 +1,40 @@
+<div class="mat-simple-snackbar">
+  @if (messageType === 'warning') {
+    <div class="me-3">
+      <fa-icon icon="exclamation-triangle"></fa-icon>
+    </div>
+  }
+
+  @for (message of _snackbarService.getMessages(); track message) {
+    <div>
+      <span>{{ message }}</span>
+    </div>
+  }
+
+  @if (messageType === 'warning') {
+    <button
+      type="button"
+      class="btn-close ms-3"
+      data-dismiss="modal"
+      (click)="close()"
+    ></button>
+  }
+
+  @if (messageType === 'dismissable') {
+    <button
+      type="button"
+      class="btn-close ms-3 close"
+      color="warn"
+      data-dismiss="modal"
+      (click)="close()"
+    ></button>
+  }
+
+  @if (messageType === 'acknowledge') {
+    <div class="mat-simple-snackbar-action">
+      <button mat-raised-button class="float-end" color="warn" (click)="close()">
+        OK
+      </button>
+    </div>
+  }
+</div>

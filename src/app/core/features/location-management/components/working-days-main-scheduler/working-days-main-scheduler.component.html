@@ -1,0 +1,16 @@
+<form class="d-flex align-items-center form" [formGroup]="mainSchedulerFormGroup">
+    <mat-slide-toggle formControlName="open" [matTooltip]="togglerTooltip"
+        matTooltipPosition="above"></mat-slide-toggle>
+    @if(mainSchedulerFormGroup.get('open')?.value) {
+    <ngx-timepicker-field class="no-border-bottom time-field from-picker-alignment" format="12" [controlOnly]="true"
+        formControlName="openingHour"></ngx-timepicker-field>
+    <span class="font-size-12 to-alignment">To</span>
+    <ngx-timepicker-field class="no-border-bottom time-field to-picker-alignment" format="12" [controlOnly]="true"
+        formControlName="closingHour"></ngx-timepicker-field>
+        @if(mainSchedulerFormGroup.get('nextDay').value) {
+            <span class="d-flex font-size-14 next-day-alignment">
+                <mat-icon class="calendar">calendar_today</mat-icon><span>Next Day</span>
+            </span>
+        }
+    }
+</form>

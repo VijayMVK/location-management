@@ -1,0 +1,16 @@
+<div class="row">
+    @for (property of properties; track property.property.id) {
+    <div class="col-sm-12 col-md-4 col-lg-4 d-flex font-size-14">
+        <div class="col-sm-6 col-md-6 col-lg-6 text-start fw-500"
+            [matTooltip]="property | getDescription:'fbProperty'" matTooltipPosition="above"
+            [matTooltipDisabled]="!(property | getDescription:'fbProperty')">
+            {{ property?.property?.name }}:
+        </div>
+        &nbsp;&nbsp;
+        <div class="col-sm-6 col-md-6 col-lg-6 fw-700">
+            {{ property?.propertyValue || 0 | number: '1.2-2' }}
+            <span [innerHTML]="'m<sup>2</sup>' | unitSymbol: unitOfMeasure"></span>
+        </div>
+    </div>
+    }
+</div>

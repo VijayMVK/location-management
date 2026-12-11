@@ -1,0 +1,22 @@
+@mixin scrollbar {
+    overflow: scroll !important;
+    &::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+        background-color: $white;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        border-radius: 5px;
+        -webkit-box-shadow: inset 0 0 2px $dufry-rgba-04d;
+        background-color: $dufry-grey;
+    }
+}
+
+@media (max-width: 1200px) {
+    ::ng-deep.withdata-table {
+        .ui-table-scrollable-wrapper {
+            @include scrollbar;
+        }
+    }
+}
